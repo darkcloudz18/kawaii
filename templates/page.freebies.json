@@ -171,41 +171,45 @@
         "freebie_card_JiDeQ7": {
           "type": "freebie_card",
           "settings": {
-            "card_title": "Freebie 1",
+            "card_image": "shopify://shop_images/KS_Freebies_-_Cold_weather_essentials.png",
+            "card_title": "Cold Weather Essentials",
             "button_text": "Get This Freebie",
-            "pdf_url": "",
-            "download_filename": "freebie.pdf",
-            "open_new_tab": false
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0656/0959/6995/files/Cold_Weather_Essentials.pdf?v=1767922976",
+            "download_filename": "cold-weather-Essentials.pdf",
+            "open_new_tab": true
           }
         },
         "freebie_card_b6PhjG": {
           "type": "freebie_card",
           "settings": {
-            "card_title": "Freebie 2",
+            "card_image": "shopify://shop_images/KS_Freebies_-_Snowy_skies.png",
+            "card_title": "Snowy Skies",
             "button_text": "Get This Freebie",
-            "pdf_url": "",
-            "download_filename": "freebie.pdf",
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0656/0959/6995/files/Snowy_Skies.pdf?v=1767922976",
+            "download_filename": "Snowy Skies",
             "open_new_tab": false
           }
         },
         "freebie_card_9PVUmk": {
           "type": "freebie_card",
           "settings": {
-            "card_title": "Freebie 3",
+            "card_image": "shopify://shop_images/KS_Freebies_-_Warm_winter_treats.png",
+            "card_title": "Warm Winter Treats",
             "button_text": "Get This Freebie",
-            "pdf_url": "",
-            "download_filename": "freebie.pdf",
-            "open_new_tab": false
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0656/0959/6995/files/Warm_Winter_Treats.pdf?v=1767922604",
+            "download_filename": "warm-winter-treats.pfd",
+            "open_new_tab": true
           }
         },
         "freebie_card_kaAHiA": {
           "type": "freebie_card",
           "settings": {
-            "card_title": "Freebie 4",
+            "card_image": "shopify://shop_images/KS_Freebies_-_Cozy_winter_days.png",
+            "card_title": "Cozy Winter Days",
             "button_text": "Get This Freebie",
-            "pdf_url": "",
-            "download_filename": "freebie.pdf",
-            "open_new_tab": false
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0656/0959/6995/files/Cozy_Winter_Days.pdf?v=1767922976",
+            "download_filename": "cozy-winter-days.pdf",
+            "open_new_tab": true
           }
         }
       },
@@ -229,7 +233,13 @@
         "columns_tablet": 2,
         "columns_mobile": 1,
         "mobile_grid_gap": 30,
-        "card_aspect_ratio": "1/1",
+        "use_fixed_height": false,
+        "card_aspect_ratio": "3/4",
+        "card_height_desktop": 500,
+        "card_max_height_desktop": 600,
+        "card_height_mobile": 400,
+        "card_max_height_mobile": 500,
+        "image_fit": "fill",
         "card_border_radius": 20,
         "card_placeholder_color": "#e8a0b0",
         "button_spacing": 20,

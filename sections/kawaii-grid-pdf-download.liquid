@@ -166,20 +166,11 @@
               {{ block.settings.button_text }}
             </a>
           {% else %}
-            {% liquid
-              if block.settings.download_filename != blank
-                assign final_filename = block.settings.download_filename
-              elsif block.settings.card_title != blank
-                assign final_filename = block.settings.card_title | handleize | append: '.pdf'
-              else
-                assign final_filename = 'freebie.pdf'
-              endif
-            %}
             <button
               type="button"
               class="kfg-button kfg-download-btn"
               data-url="{{ block.settings.pdf_url }}"
-              data-filename="{{ final_filename }}"
+              data-filename="{{ block.settings.download_filename | default: 'download.pdf' }}"
               aria-label="{{ block.settings.button_text }}"
             >
               {{ block.settings.button_text }}
@@ -640,9 +631,8 @@
         {
           "type": "text",
           "id": "card_title",
-          "label": "Card Title",
-          "default": "Freebie",
-          "info": "Used for accessibility and as the download filename (e.g., Cold Weather Essentials)"
+          "label": "Card Title (for accessibility)",
+          "default": "Freebie"
         },
         {
           "type": "text",
@@ -659,9 +649,9 @@
         {
           "type": "text",
           "id": "download_filename",
-          "label": "Download Filename (optional)",
-          "default": "",
-          "info": "Leave blank to use Card Title as filename. Or enter a custom name (e.g., my-freebie.pdf)"
+          "label": "Download Filename",
+          "default": "freebie.pdf",
+          "info": "The filename users will see when downloading (e.g., my-awesome-freebie.pdf)"
         },
         {
           "type": "checkbox",

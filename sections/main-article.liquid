@@ -1,5 +1,14 @@
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 
+<style>
+  .article-template__content img {
+    border-radius: 30px;
+    border: none;
+    box-shadow: none;
+    outline: none;
+  }
+</style>
+
 <article class="article-template">
   {%- for block in section.blocks -%}
     {%- case block.type -%}
@@ -44,6 +53,7 @@
       {%- when 'title' -%}
         <header
           class="page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          style="text-align: {{ block.settings.title_alignment }};"
           {{ block.shopify_attributes }}
         >
           <h1
@@ -60,6 +70,9 @@
             <span class="caption-with-letter-spacing">
               <span>{{ article.author }}</span>
             </span>
+          {%- endif -%}
+          {%- if block.settings.show_title_underline -%}
+            <hr style="width: 100%; border: none; border-top: 1px solid #AB3E5B; margin-top: 1.5rem;">
           {%- endif -%}
         </header>
 
@@ -348,6 +361,32 @@
           "id": "blog_show_author",
           "default": false,
           "label": "t:sections.main-article.blocks.title.settings.blog_show_author.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_title_underline",
+          "default": false,
+          "label": "Show underline below title"
+        },
+        {
+          "type": "select",
+          "id": "title_alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left",
+          "label": "Title alignment"
         }
       ]
     },

@@ -4630,3 +4630,6 @@ details-disclosure > details {
     text-wrap: balance !important;
   }
 
+body > div:nth-child(16) > div > div:nth-child(2) > div > div > div > div > div:nth-child(1) > form > div:nth-child(2) {
+  padding-right: 20px !important;
+}
