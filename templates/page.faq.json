@@ -1,0 +1,449 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_teqTRy": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_K4rMkh": {
+          "type": "heading",
+          "settings": {
+            "heading": "Frequently Asked Questions",
+            "heading_size": "hxl"
+          }
+        }
+      },
+      "block_order": [
+        "heading_K4rMkh"
+      ],
+      "custom_css": [
+        "h2 {font-size: 52px !important; font-weight: 400 !important;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "kawaii_separator_L8hRbh": {
+      "type": "kawaii-separator",
+      "name": "Kawaii Separator",
+      "settings": {
+        "color_scheme": "",
+        "full_bleed": true,
+        "line_style": "solid",
+        "line_color": "#000000",
+        "line_opacity": 100,
+        "line_thickness_desktop": 1,
+        "line_thickness_mobile": 1,
+        "line_radius": 100,
+        "line_width_desktop": 90,
+        "line_width_mobile": 90,
+        "custom_width_desktop": "",
+        "custom_width_mobile": "",
+        "alignment": "center",
+        "margin_top_desktop": 24,
+        "margin_bottom_desktop": 24,
+        "margin_top_mobile": 20,
+        "margin_bottom_mobile": 20,
+        "show_label": false,
+        "label_text": "cute things inside",
+        "label_bg": "#ffffff",
+        "label_color": "#333333",
+        "label_size": 14,
+        "label_weight": "700",
+        "label_uppercase": false,
+        "label_letterspace": 0,
+        "label_radius": 12,
+        "label_pad_x": 10,
+        "label_pad_y": 6,
+        "label_gap": 12
+      }
+    },
+    "kawaii_faqs_Ngbkdq": {
+      "type": "kawaii-faqs",
+      "blocks": {
+        "group_heading_gaJKaF": {
+          "type": "group_heading",
+          "settings": {
+            "title": "Kawaii Sprouts Physical Coloring Books"
+          }
+        },
+        "faq_item_Cw8H9W": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Where can I get a Kawaii Sprouts physical coloring book?",
+            "answer": "<p>You can get our books from our official shop or on Amazon! Each coloring book is made with lots of love to bring you calm, cozy, and extra cuteness every day ✨</p>"
+          }
+        },
+        "faq_item_pp93tx": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "What kind of paper do you use for printing?",
+            "answer": "<p>Our books are printed through Amazon on smooth, medium-weight paper (around 80gsm), which works great with alcohol markers, colored pencils and crayons 🎨 If you’re using markers or other wet mediums, we suggest placing an extra sheet underneath to keep the next page safe and clean ✨</p>"
+          }
+        },
+        "faq_item_eaYEfN": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Are Kawaii Sprouts pages drawn by hand?",
+            "answer": "<p>Yes! Every illustration starts as a hand-drawn sketch, lovingly created by our artists before being carefully polished for printing ✨</p>"
+          }
+        },
+        "faq_item_8Fb6Dc": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Is your coloring book good for beginners and experienced colorists?",
+            "answer": "<p>Definitely! Our pages are designed to be fun and relaxing for everyone, whether it’s your very first coloring book or your 50th 🌸</p>"
+          }
+        },
+        "faq_item_4FLtEb": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "What kind of cover do the books have?",
+            "answer": "<p>Each book features a smooth, glossy finish with a soft and cozy feel, perfect for comfy coloring moments 💖</p>"
+          }
+        },
+        "faq_item_zjQXyG": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Can I take the pages out easily?",
+            "answer": "<p>Our pages aren’t tear-out style, but each design is printed on one side, so you can easily cut them out to frame, share, or hang wherever you like ✨</p>"
+          }
+        },
+        "faq_item_8gDFUk": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "What tools work best for Kawaii Sprouts coloring books?",
+            "answer": "<p>Our pages love alcohol markers, colored pencils, gel pens, and Crayolas! 🎨 If you’re using wet markers, just tuck another sheet behind your page to keep everything neat and tidy ✨ </p>"
+          }
+        },
+        "faq_item_fBt73M": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "How are the coloring books bound?",
+            "answer": "<p>Kawaii Sprouts coloring books printed through Amazon usually use perfect (glued) binding for a sleek, book-style finish ✨</p>"
+          }
+        },
+        "group_heading_KXpNrm": {
+          "type": "group_heading",
+          "settings": {
+            "title": "Kawaii Sprouts Digital Coloring Pages"
+          }
+        },
+        "faq_item_bU3Aef": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Where can I purchase Kawaii Sprouts digital coloring pages?",
+            "answer": "<p>You can get our digital books from our official website 🖍️ Instantly download and enjoy coloring your favorite pages whenever you want 💖</p>"
+          }
+        },
+        "faq_item_BJy4JF": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "What file format do your digital pages come in?",
+            "answer": "<p>Our digital coloring bundles are super high-quality PDFs 💕 Print them out or color on your tablet anytime you like 🎨 </p>"
+          }
+        },
+        "faq_item_w8EKBN": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "How do I open or print my digital pages?",
+            "answer": "<p>Just download the PDF, open it on your device, and print your favorite pages 🌸 It’s super quick, easy, and fun ✨</p>"
+          }
+        },
+        "faq_item_r7NrwX": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "What type of paper should I print on?",
+            "answer": "<p>If you’re using colored pencils, 80–100gsm paper is just right 🌸 For alcohol markers, 120–140gsm paper works best to keep your colors neat and prevent bleed-through ✨ </p>"
+          }
+        },
+        "faq_item_LHwdPD": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Can I color digitally on my tablet or app?",
+            "answer": "<p>Yes! You can import our PDF pages into apps like Procreate or other drawing apps that support layering. 🌸</p><p><strong>Step 1:</strong> Download your coloring page (PDF or image format).<br/> \t<strong>Step 2:</strong> Open your favorite digital art app like Procreate, Photoshop, or Medibang.<br/>\t<strong>Step 3:</strong> Import the file by choosing “Add Image” or “Import File.”<br/> \t<strong>Step 4:</strong> (Optional) Change the line art layer to “Multiply” so the outlines stay clear.<br/>\t<strong>Step 5:</strong> Add a new layer underneath and start bringing your artwork to life with color!</p>"
+          }
+        },
+        "faq_item_V7Ht4j": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "When will I get my digital download?",
+            "answer": "<p>Right away! 🌸 Once your payment is complete, your files are ready to download instantly, no waiting needed ✨</p>"
+          }
+        },
+        "group_heading_kk7FAj": {
+          "type": "group_heading",
+          "settings": {
+            "title": "Coloring Tools"
+          }
+        },
+        "faq_item_CpAHh7": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Which coloring tools work best with Kawaii Sprouts books?",
+            "answer": "<p>Coloring can be super fun! 💖 Use colored pencils, crayons, or gel pens for soft, easy shading 🌸For alcohol, acrylic, or water-based markers, slip a sheet of scrap paper behind your page to stop any sneaky bleed-through ✨ Pastels or watercolor pencils are great too, just be gentle with the water 💕</p>"
+          }
+        },
+        "faq_item_RT9bx8": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "How can I stop colors from bleeding through the pages?",
+            "answer": "<p>Keep your pages looking perfect! 💕Place a sheet of paper or thin cardboard behind your page, and color with soft, gentle strokes to prevent any sneaky bleed-through 🎨</p>"
+          }
+        },
+        "group_heading_wn6L6P": {
+          "type": "group_heading",
+          "settings": {
+            "title": "Return or Exchange Policy"
+          }
+        },
+        "faq_item_KfKeNm": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "What is your return or exchange policy?",
+            "answer": "<p>Our return policy depends on where you order from 🌸</p><ul><li>Amazon: If your book arrives damaged or has a printing issue, you can request a replacement or refund ✨</li><li>Shopify: Digital products are instant downloads, so they’re non-refundable 💕 But don’t worry! If you have any trouble with your files, just reach out and we’ll happily help 🎀</li></ul>"
+          }
+        },
+        "faq_item_V7kdww": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "What should I do if my book arrives damaged or has an issue?",
+            "answer": "<p>Please contact us right away with a photo of the problem 🌸 We’ll check it out and send a replacement or find the best solution for you ✨ Your happiness means the world to us 💕</p>"
+          }
+        },
+        "group_heading_zpaaJX": {
+          "type": "group_heading",
+          "settings": {
+            "title": "Contact & Kawaii Sprouts Community"
+          }
+        },
+        "faq_item_gCKHQz": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Where can I share my finished Kawaii Sprouts pages?",
+            "answer": "<p>We love seeing your creations come to life! 🖍️</p><p>Tag us on Instagram <strong>@kawaiisproutscoloring</strong> and use <strong>#KawaiiSproutsColoring</strong> so we can cheer for you and share your art 💕</p>"
+          }
+        },
+        "faq_item_L6wDDy": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Need help or have a question?",
+            "answer": "<p>Our team loves helping Sprouts like you! 🖍️ Reach us through our Contact Us page, and we’ll get back to you quickly 💖 </p>"
+          }
+        },
+        "group_heading_Ujiwbm": {
+          "type": "group_heading",
+          "settings": {
+            "title": "When Coloring Feels a Bit Overwhelming"
+          }
+        },
+        "faq_item_GTmm7V": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "I’m just starting out, can I still enjoy coloring?",
+            "answer": "<p>Absolutely! Kawaii Sprouts pages are made for everyone, whether you’re new to coloring or have been doing it for years. There’s no “right” way to color, just relax, experiment, and have fun! 💖 </p>"
+          }
+        },
+        "faq_item_F9EJGj": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "Is it okay if I don’t finish every page?",
+            "answer": "<p>Of course! Coloring isn’t a race, it’s meant to help you slow down and unwind. Even a few colored spots can bring calm and joy. You can always come back to it when you’re in the mood. ✨</p>"
+          }
+        },
+        "faq_item_37jhDH": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "What if my colors don’t seem to match well?",
+            "answer": "<p>That’s totally fine! Every color choice tells its own story. Sometimes the most unexpected combinations turn out the cutest. Just enjoy the process, art is about expression, not perfection! 💕</p>"
+          }
+        },
+        "faq_item_6Xdqri": {
+          "type": "faq_item",
+          "settings": {
+            "icon": "shopify://shop_images/LIST_OF_TASKS_-_2026-01-02T232950.361.png",
+            "question": "What can I do if I make a mistake while coloring?",
+            "answer": "<p>Don’t worry, little “mistakes” can become part of your art’s charm! You can blend, shade, or add stickers and doodles to cover them up. What matters most is that you’re creating something that feels <em>yours. </em></p>"
+          }
+        }
+      },
+      "block_order": [
+        "group_heading_gaJKaF",
+        "faq_item_Cw8H9W",
+        "faq_item_pp93tx",
+        "faq_item_eaYEfN",
+        "faq_item_8Fb6Dc",
+        "faq_item_4FLtEb",
+        "faq_item_zjQXyG",
+        "faq_item_8gDFUk",
+        "faq_item_fBt73M",
+        "group_heading_KXpNrm",
+        "faq_item_bU3Aef",
+        "faq_item_BJy4JF",
+        "faq_item_w8EKBN",
+        "faq_item_r7NrwX",
+        "faq_item_LHwdPD",
+        "faq_item_V7Ht4j",
+        "group_heading_kk7FAj",
+        "faq_item_CpAHh7",
+        "faq_item_RT9bx8",
+        "group_heading_wn6L6P",
+        "faq_item_KfKeNm",
+        "faq_item_V7kdww",
+        "group_heading_zpaaJX",
+        "faq_item_gCKHQz",
+        "faq_item_L6wDDy",
+        "group_heading_Ujiwbm",
+        "faq_item_GTmm7V",
+        "faq_item_F9EJGj",
+        "faq_item_37jhDH",
+        "faq_item_6Xdqri"
+      ],
+      "custom_css": [
+        "@media (min-width: 1200px) {section {margin-inline: 200px; }}"
+      ],
+      "name": "Kawaii FAQs",
+      "settings": {
+        "a11y_label": "Frequently asked questions",
+        "color_scheme": "",
+        "max_width": 980,
+        "pad_x": 16,
+        "pad_y": 40,
+        "enable_search": true,
+        "search_placeholder": "Search FAQs…",
+        "search_bg": "#ffffff",
+        "search_border_color": "#000000",
+        "search_fg": "#000000",
+        "radius": 30,
+        "default_group_title": "",
+        "heading_color": "#ab3e5b",
+        "heading_size": 36,
+        "icon_size": 24,
+        "q_color": "#454545",
+        "q_size": 22,
+        "a_color": "#5b5b5b",
+        "a_size": 16,
+        "show_dividers": true,
+        "divider_color": "#000000",
+        "accent_color": "#c72c57"
+      }
+    },
+    "rich_text_krmnR3": {
+      "type": "rich-text",
+      "blocks": {
+        "text_cqMDAK": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We’re always happy to help! Our goal is to make your Kawaii Sprouts experience as smooth, fun, and stress-free as possible. Whether you have a question, need a little guidance, or just want to share your feedback, we’d love to hear from you!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_cqMDAK"
+      ],
+      "custom_css": [
+        ".rich-text__buttons a {background-color: #b3cc57;}",
+        ".rich-text__buttons a:hover {background-color: #454545;}",
+        "p {font-size: 20px !important;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "kawaii_cta_button_A3xHXj": {
+      "type": "kawaii-cta-button",
+      "name": "Kawaii CTA Button",
+      "settings": {
+        "btn_text": "Contact Us",
+        "btn_link": "shopify://pages/contact",
+        "open_new_tab": false,
+        "btn_bg_color": "#b3cc57",
+        "btn_text_color": "#ffffff",
+        "btn_font_size": 16,
+        "mobile_btn_font_size": 16,
+        "btn_font_weight": "400",
+        "btn_radius": 100,
+        "btn_shadow": false,
+        "btn_text_transform": "none",
+        "btn_letter_spacing": 1,
+        "btn_hover_bg": "#f5cfe0",
+        "btn_hover_text": "#ffffff",
+        "btn_padding_y": 6,
+        "btn_padding_x": 60,
+        "mobile_full_width": false,
+        "mobile_btn_padding_y": 6,
+        "mobile_btn_padding_x": 60,
+        "show_border": false,
+        "border_color": "#c9d99a",
+        "border_offset": 6,
+        "border_offset_x": 0,
+        "alignment": "center",
+        "section_bg": "rgba(0,0,0,0)",
+        "padding_top": 0,
+        "padding_bottom": 30,
+        "padding_side": 20,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 20,
+        "mobile_padding_side": 15
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_teqTRy",
+    "kawaii_separator_L8hRbh",
+    "kawaii_faqs_Ngbkdq",
+    "rich_text_krmnR3",
+    "kawaii_cta_button_A3xHXj"
+  ]
+}

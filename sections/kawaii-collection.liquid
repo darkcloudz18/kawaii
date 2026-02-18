@@ -1,0 +1,678 @@
+{% comment %}
+  Kawaii Best Seller Bundles — Filters + Sorting + Pagination
+  v4 — adds Sort By (price/title/best-selling) + sticky filter bar toggle
+
+  Works in:
+   • Collection mode: items come from the selected collection (respects its Sort order).
+     “Best selling (collection order)” = original DOM order from Liquid (so if the collection
+     is sorted to Best selling in Admin, this option mirrors that).
+   • Manual mode: items follow the blocks’ order for “Best selling (collection order)”.
+{% endcomment %}
+
+<section id="kbundles-{{ section.id }}" class="kbundles color-{{ section.settings.color_scheme }} gradient" aria-label="{{ section.settings.heading | escape | default: 'Best sellers' }}">
+  {%- style -%}
+  #kbundles-{{ section.id }}{
+    --tile-bg: {{ section.settings.tile_bg }};
+    --tile-check: color-mix(in srgb, var(--tile-bg), #ffffff 65%);
+    --tile-radius: {{ section.settings.tile_radius }}px;
+    --tile-pad: {{ section.settings.tile_padding }}px;
+    --ribbon-bg: {{ section.settings.ribbon_bg }};
+    --ribbon-color: {{ section.settings.ribbon_color }};
+    --strip-bg: {{ section.settings.strip_bg }};
+    --strip-color: {{ section.settings.strip_color }};
+    --title-col: {{ section.settings.title_color }};
+    --meta-col: {{ section.settings.meta_color }};
+    --price-col: {{ section.settings.price_color }};
+    --stars-col: {{ section.settings.stars_color }};
+    --gap: {{ section.settings.grid_gap }}px;
+    --image-fit: {{ section.settings.image_fit }};
+    --image-radius: {{ section.settings.image_radius | default: 0 }}px;
+    --img-size: 450px;
+    --sticky-top: {{ section.settings.sticky_offset | default: 0 }}px;
+    --surface: var(--color-background, #fff);
+  }
+
+  #kbundles-{{ section.id }} .kb-wrap{
+    max-width: var(--page-width, 120rem);
+    margin-inline: auto;
+    padding: clamp(16px, 4vw, 28px);
+  }
+  #kbundles-{{ section.id }} .kb-head{ text-align:center; margin-bottom: clamp(14px, 2.5vw, 22px); }
+  #kbundles-{{ section.id }} .kb-title{ margin:0 0 4px; font-weight:800; font-size: clamp(18px, 2.4vw, 34px); }
+  #kbundles-{{ section.id }} .kb-sub{ margin:0; opacity:.85; }
+
+  /* Controls */
+  #kbundles-{{ section.id }} .kb-controls{
+    display:grid; grid-template-columns: repeat(12, 1fr);
+    gap:10px; align-items:end; margin: 12px 0 16px;
+    {% if section.settings.sticky_filters %}
+      position: sticky; top: var(--sticky-top); z-index: 4;
+      background: var(--surface);
+      padding-top: 10px; padding-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.04);
+      backdrop-filter: saturate(1.1);
+    {% endif %}
+  }
+  #kbundles-{{ section.id }} .kb-controls .ctrl{ display:flex; flex-direction:column; gap:6px; }
+  #kbundles-{{ section.id }} .kb-controls .ctrl label{ font-size:12px; opacity:.85; }
+  #kbundles-{{ section.id }} .kb-controls input[type="text"],
+  #kbundles-{{ section.id }} .kb-controls input[type="number"],
+  #kbundles-{{ section.id }} .kb-controls select{
+    width:100%; padding:8px 10px; border:1px solid rgba(0,0,0,.1); border-radius:10px; background:#fff; font-size:13px;
+  }
+  #kbundles-{{ section.id }} .kb-controls .kb-reset{
+    justify-self:end; padding:8px 10px; border-radius:999px; border:1px solid rgba(0,0,0,.08); background:#fff; font-size:12px; cursor:pointer;
+  }
+  @media (max-width: 989px){
+    #kbundles-{{ section.id }} .kb-controls{ grid-template-columns: 1fr 1fr; }
+    #kbundles-{{ section.id }} .span-3{ grid-column: span 2; }
+    #kbundles-{{ section.id }} .span-2{ grid-column: span 1; }
+    #kbundles-{{ section.id }} .span-1{ grid-column: span 1; }
+  }
+  @media (min-width: 990px){
+    #kbundles-{{ section.id }} .span-3{ grid-column: span 3; }
+    #kbundles-{{ section.id }} .span-2{ grid-column: span 2; }
+    #kbundles-{{ section.id }} .span-1{ grid-column: span 1; }
+  }
+
+  /* Grid */
+  #kbundles-{{ section.id }} .kb-grid{
+    display:grid; gap: var(--gap);
+    grid-template-columns: repeat({{ section.settings.cols_desktop }}, 1fr);
+    visibility:hidden;
+  }
+  @media (max-width: 989px){
+    #kbundles-{{ section.id }} .kb-grid{ grid-template-columns: repeat({{ section.settings.cols_mobile }}, 1fr); }
+  }
+
+  /* Card / tile */
+  #kbundles-{{ section.id }} .kb-item{
+    position: relative;
+    border-radius: var(--tile-radius);
+    overflow: visible;
+    padding: var(--tile-pad);
+    background: none;
+    box-shadow: none;
+    isolation:isolate;
+  }
+
+  /* media */
+  #kbundles-{{ section.id }} .kb-media{ position:relative; z-index:1; display:flex; justify-content:center; align-items:center; }
+  #kbundles-{{ section.id }} .kb-imgwrap{
+    position:relative; width: var(--img-size); height: var(--img-size); aspect-ratio:1/1; border-radius: var(--image-radius); overflow:hidden; background:none;
+  }
+  #kbundles-{{ section.id }} .kb-imgwrap img{ width:100%; height:100%; object-fit: var(--image-fit); display:block; }
+
+  /* ribbons */
+  #kbundles-{{ section.id }} .kb-ribbon{
+    position:absolute; left:8px; top:8px; z-index:2;
+    background: var(--ribbon-bg); color: var(--ribbon-color);
+    font-weight:800; font-size:12px; letter-spacing:.3px; padding:6px 10px; border-radius:8px;
+  }
+  #kbundles-{{ section.id }} .kb-strip{
+    position:absolute; right:8px; top:8px; z-index:2;
+    background: var(--strip-bg); color: var(--strip-color);
+    font-weight:800; font-size:11px; letter-spacing:.3px; padding:6px 10px; border-radius:8px; max-width:70%; text-align:center;
+  }
+
+  /* meta */
+  #kbundles-{{ section.id }} .kb-meta{ position:relative; z-index:1; text-align:center; }
+  #kbundles-{{ section.id }} .kb-prod-title{ margin:.65rem 0 .35rem; color: var(--title-col); font-size: clamp(14px, 1.8vw, 16px); font-weight:700; }
+  #kbundles-{{ section.id }} .kb-vendor{ margin:0; color: var(--meta-col); font-size: 12px; }
+
+  /* rating */
+  #kbundles-{{ section.id }} .kb-stars{ display:flex; gap:2px; justify-content:center; align-items:center; margin:.25rem 0 .35rem; }
+  #kbundles-{{ section.id }} .kb-stars i{ display:inline-block; width:13px; height:13px; color: var(--stars-col); }
+  #kbundles-{{ section.id }} .kb-stars i svg{ width:100%; height:100%; display:block; }
+  #kbundles-{{ section.id }} .kb-rating-count{ color: var(--meta-col); font-size: 12px; margin-left:6px; }
+
+  /* price */
+  #kbundles-{{ section.id }} .kb-price{ color: var(--price-col); font-weight:800; }
+
+  /* Meta row + pager */
+  #kbundles-{{ section.id }} .kb-meta-row{ display:flex; gap:10px; align-items:center; justify-content:space-between; font-size:12px; margin: 6px 0 8px; opacity:.85; }
+  #kbundles-{{ section.id }} .kb-empty{ display:none; text-align:center; opacity:.75; }
+
+  #kbundles-{{ section.id }} .kb-pager{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin-top:16px;
+  }
+  #kbundles-{{ section.id }} .kb-pager button{
+    border:1px solid rgba(0,0,0,.1); background:#fff; padding:6px 10px; border-radius:8px; cursor:pointer; font-size:13px;
+  }
+  #kbundles-{{ section.id }} .kb-pager button[disabled]{ opacity:.4; cursor:not-allowed; }
+  #kbundles-{{ section.id }} .kb-pager .is-active{ font-weight:800; border-color: rgba(0,0,0,.2); }
+
+  /* Mobile */
+  @media (max-width: 768px){
+    #kbundles-{{ section.id }}{ --img-size: 100%; }
+    #kbundles-{{ section.id }} .kb-imgwrap{ max-width: 100%; width: 100%; height: auto; }
+    #kbundles-{{ section.id }} .kb-item{ padding:max(8px, calc(var(--tile-pad) * .75)); }
+    #kbundles-{{ section.id }} .kb-title{ font-size: clamp(18px, 5.6vw, 28px); }
+    #kbundles-{{ section.id }} .kb-ribbon{ font-size:11px; padding:5px 8px; left:6px; top:6px; }
+    #kbundles-{{ section.id }} .kb-strip{ font-size:10px; padding:5px 8px; right:6px; top:6px; }
+    #kbundles-{{ section.id }} .kb-vendor, #kbundles-{{ section.id }} .kb-rating-count{ font-size:11px; }
+  }
+  {%- endstyle -%}
+
+  <div class="kb-wrap">
+    {% if section.settings.heading != blank %}
+      <div class="kb-head">
+        <h2 class="kb-title">{{ section.settings.heading }}</h2>
+        {% if section.settings.subheading != blank %}
+          <p class="kb-sub">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.enable_filters %}
+    <div class="kb-controls" aria-label="Filters">
+     
+     
+   
+
+      {% if section.settings.show_sort %}
+        <div class="ctrl span-2">
+          <label for="kb-sort-{{ section.id }}">{{ section.settings.label_sort }}</label>
+          <select id="kb-sort-{{ section.id }}">
+            <option value="best">{{ section.settings.sort_opt_best }}</option>
+            <option value="price_asc">{{ section.settings.sort_opt_price_asc }}</option>
+            <option value="price_desc">{{ section.settings.sort_opt_price_desc }}</option>
+            <option value="title_asc">{{ section.settings.sort_opt_title_asc }}</option>
+            <option value="title_desc">{{ section.settings.sort_opt_title_desc }}</option>
+          </select>
+        </div>
+      {% endif %}
+
+      <div class="ctrl span-1">
+        <label for="kb-pagesize-{{ section.id }}">{{ section.settings.label_page_size }}</label>
+        <select id="kb-pagesize-{{ section.id }}"></select>
+      </div>
+      <button class="kb-reset span-1" id="kb-reset-{{ section.id }}" type="button">{{ section.settings.label_reset }}</button>
+    </div>
+    {% endif %}
+
+    <div class="kb-meta-row" aria-live="polite" id="kb-meta-{{ section.id }}" style="display:none">
+      <div><span id="kb-count-{{ section.id }}">0</span> {{ section.settings.label_results }}</div>
+      <div>{{ section.settings.label_page }} <span id="kb-page-{{ section.id }}">1</span>/<span id="kb-pages-{{ section.id }}">1</span></div>
+    </div>
+
+    <div class="kb-grid" id="kb-grid-{{ section.id }}">
+      {%- if section.settings.mode == 'collection' and section.settings.source_collection != blank -%}
+        {%- assign coll = section.settings.source_collection -%}
+        {%- assign shown = 0 -%}
+        {%- assign lim = section.settings.source_limit | default: 12 -%}
+        {%- for p in coll.products -%}
+          {%- if section.settings.filter_tag != blank -%}
+            {%- unless p.tags contains section.settings.filter_tag -%}{% continue %}{%- endunless -%}
+          {%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <article class="kb-item"
+            data-title="{{ p.title | escape }}"
+            data-vendor="{{ p.vendor | escape }}"
+            data-type="{{ p.type | default: p.product_type | escape }}"
+            data-tags="{{ p.tags | join: '|' | escape }}"
+            data-price="{{ p.price_min }}"
+            data-available="{{ p.available }}"
+          >
+            <div class="kb-media">
+              {%- if section.settings.auto_ribbon -%}
+                <span class="kb-ribbon">{{ section.settings.ribbon_prefix }} {{ shown }}</span>
+              {%- elsif section.settings.ribbon_global != blank -%}
+                <span class="kb-ribbon">{{ section.settings.ribbon_global }}</span>
+              {%- endif -%}
+              {%- if section.settings.strip_global != blank -%}
+                <span class="kb-strip">{{ section.settings.strip_global }}</span>
+              {%- endif -%}
+              <a class="kb-imgwrap" href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+                {% if p.featured_media %}
+                  <img
+                    src="{{ p.featured_media | image_url: width: 450, height: 450 }}"
+                    alt="{{ p.featured_media.alt | escape }}"
+                    loading="lazy"
+                    width="{{ p.featured_media.width }}"
+                    height="{{ p.featured_media.height }}"
+                  >
+                {% endif %}
+              </a>
+            </div>
+
+            <div class="kb-meta">
+              <h3 class="kb-prod-title">{{ p.title }}</h3>
+              {% if section.settings.show_vendor and p.vendor %}<p class="kb-vendor">{{ p.vendor }}</p>{% endif %}
+              {% if section.settings.show_rating and p.metafields.reviews.rating.value %}
+                {%- assign rating_val = p.metafields.reviews.rating.value.rating | default: p.metafields.reviews.rating.value -%}
+                {%- assign rating_count = p.metafields.reviews.rating_count | default: 0 -%}
+                <div class="kb-stars" aria-label="{{ rating_val }} out of 5 stars, {{ rating_count }} reviews">
+                  {%- for star in (1..5) -%}
+                    <i aria-hidden="true">
+                      {% if star <= rating_val %}
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      {% endif %}
+                    </i>
+                  {%- endfor -%}
+                  <span class="kb-rating-count">({{ rating_count }})</span>
+                </div>
+              {% endif %}
+              {% if section.settings.show_price %}
+                <div class="kb-price">{% render 'price', product: p %}</div>
+              {% endif %}
+            </div>
+          </article>
+          {%- if shown >= lim -%}{% break %}{%- endif -%}
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          <article class="kb-item"
+            {{ block.shopify_attributes }}
+            data-title="{{ p.title | default: 'Bundle' | escape }}"
+            data-vendor="{{ p.vendor | default: '' | escape }}"
+            data-type="{{ p.type | default: p.product_type | default: '' | escape }}"
+            data-tags="{% if p != blank %}{{ p.tags | join: '|' | escape }}{% endif %}"
+            data-price="{% if p != blank %}{{ p.price_min }}{% else %}0{% endif %}"
+            data-available="{% if p != blank %}{{ p.available }}{% else %}false{% endif %}"
+          >
+            <div class="kb-media">
+              {% if block.settings.ribbon_text != blank %}
+                <span class="kb-ribbon" style="{% if block.settings.ribbon_bg_override != blank %}background: {{ block.settings.ribbon_bg_override }};{% endif %}{% if block.settings.ribbon_color_override != blank %} color: {{ block.settings.ribbon_color_override }};{% endif %}">{{ block.settings.ribbon_text }}</span>
+              {% endif %}
+              {% if block.settings.strip_text != blank %}
+                <span class="kb-strip" style="{% if block.settings.strip_bg_override != blank %}background: {{ block.settings.strip_bg_override }};{% endif %}{% if block.settings.strip_color_override != blank %} color: {{ block.settings.strip_color_override }};{% endif %}">{{ block.settings.strip_text }}</span>
+              {% endif %}
+
+              <a class="kb-imgwrap" href="{{ p.url | default: '#' }}" aria-label="{{ p.title | default: 'Bundle' | escape }}">
+                {% if p != blank and p.featured_media %}
+                  <img
+                    src="{{ p.featured_media | image_url: width: 450, height: 450 }}"
+                    alt="{{ p.featured_media.alt | escape }}"
+                    loading="lazy"
+                    width="{{ p.featured_media.width }}"
+                    height="{{ p.featured_media.height }}"
+                  >
+                {% else %}
+                  <img src="{{ 'placeholder-image.png' | asset_url }}" alt="" loading="lazy" width="450" height="450">
+                {% endif %}
+              </a>
+            </div>
+
+            <div class="kb-meta">
+              <h3 class="kb-prod-title">{{ p.title | default: 'Bundle' }}</h3>
+              {% if section.settings.show_vendor and p.vendor %}<p class="kb-vendor">{{ p.vendor }}</p>{% endif %}
+              {% if section.settings.show_rating and p.metafields.reviews.rating.value %}
+                {%- assign rating_val = p.metafields.reviews.rating.value.rating | default: p.metafields.reviews.rating.value -%}
+                {%- assign rating_count = p.metafields.reviews.rating_count | default: 0 -%}
+                <div class="kb-stars" aria-label="{{ rating_val }} out of 5 stars, {{ rating_count }} reviews">
+                  {%- for star in (1..5) -%}
+                    <i aria-hidden="true">
+                      {% if star <= rating_val %}
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      {% endif %}
+                    </i>
+                  {%- endfor -%}
+                  <span class="kb-rating-count">({{ rating_count }})</span>
+                </div>
+              {% endif %}
+              {% if section.settings.show_price and p != blank %}
+                <div class="kb-price">{% render 'price', product: p %}</div>
+              {% endif %}
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <p class="kb-empty" id="kb-empty-{{ section.id }}">{{ section.settings.empty_text }}</p>
+    <nav class="kb-pager" id="kb-pager-{{ section.id }}" aria-label="Pagination" style="display:none"></nav>
+  </div>
+
+  <script>
+  (function(){
+    const ROOT = document.getElementById("kbundles-{{ section.id }}");
+    if (!ROOT) return;
+
+    const ENABLE = {{ section.settings.enable_filters | json }};
+    const PAGE_SIZE_DEFAULT = {{ section.settings.page_size_default | default: 8 | json }};
+    const PAGE_SIZE_OPTIONS = ({{ section.settings.page_size_options | json }} || "8,12,16,24")
+      .split(",").map(s => parseInt(s.trim(),10)).filter(n => !isNaN(n) && n>0);
+
+    const grid = ROOT.querySelector("#kb-grid-{{ section.id }}");
+    const empty = ROOT.querySelector("#kb-empty-{{ section.id }}");
+    const pager = ROOT.querySelector("#kb-pager-{{ section.id }}");
+    const metaRow = ROOT.querySelector("#kb-meta-{{ section.id }}");
+    const countEl = ROOT.querySelector("#kb-count-{{ section.id }}");
+    const pageEl  = ROOT.querySelector("#kb-page-{{ section.id }}");
+    const pagesEl = ROOT.querySelector("#kb-pages-{{ section.id }}");
+
+    const $ = (sel) => ROOT.querySelector(sel);
+    const inpSearch = $("#kb-search-{{ section.id }}");
+    const selVendor = $("#kb-vendor-{{ section.id }}");
+    const selType   = $("#kb-type-{{ section.id }}");
+    const selTags   = $("#kb-tags-{{ section.id }}");
+    const inpMin    = $("#kb-min-{{ section.id }}");
+    const inpMax    = $("#kb-max-{{ section.id }}");
+    const chkStock  = $("#kb-instock-{{ section.id }}");
+    const selPageSz = $("#kb-pagesize-{{ section.id }}");
+    const btnReset  = $("#kb-reset-{{ section.id }}");
+    const selSort   = $("#kb-sort-{{ section.id }}");
+
+    /* Collect items */
+    const rawEls = Array.from(grid.querySelectorAll('.kb-item'));
+    const items = rawEls.map((el, idx) => {
+      const ds = el.dataset;
+      const tags = (ds.tags || '').split('|').map(t=>t.trim()).filter(Boolean);
+      return {
+        el,
+        index: idx, // original order = "best-selling (collection order)"
+        title: (ds.title || '').toLowerCase(),
+        vendor: ds.vendor || '',
+        type: ds.type || '',
+        tags,
+        tagsSet: new Set(tags),
+        price: parseInt(ds.price || '0', 10) || 0, // cents
+        available: (ds.available === 'true')
+      };
+    });
+
+    if (!items.length){
+      empty.style.display = "block";
+      grid.style.display = "none";
+      return;
+    }
+
+    /* Populate controls */
+    const uniqueSorted = (arr) => Array.from(new Set(arr.filter(Boolean))).sort((a,b)=> String(a).localeCompare(String(b)));
+    const vendors = uniqueSorted(items.map(i => i.vendor));
+    const types   = uniqueSorted(items.map(i => i.type));
+    const tags    = uniqueSorted(items.flatMap(i => i.tags));
+
+    if (ENABLE){
+      if (selPageSz){
+        selPageSz.innerHTML = '';
+        PAGE_SIZE_OPTIONS.forEach(n => {
+          const opt = document.createElement('option');
+          opt.value = String(n); opt.textContent = String(n);
+          selPageSz.appendChild(opt);
+        });
+      }
+      if (selVendor){
+        selVendor.innerHTML = '';
+        const optAll = document.createElement('option'); optAll.value = ""; optAll.textContent = {{ section.settings.option_all | default: 'All' | json }};
+        selVendor.appendChild(optAll);
+        vendors.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=v; selVendor.appendChild(o); });
+      }
+      if (selType){
+        selType.innerHTML = '';
+        const optAll = document.createElement('option'); optAll.value = ""; optAll.textContent = {{ section.settings.option_all | default: 'All' | json }};
+        selType.appendChild(optAll);
+        types.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=v; selType.appendChild(o); });
+      }
+      if (selTags){
+        selTags.innerHTML = '';
+        tags.forEach(t => { const o=document.createElement('option'); o.value=t; o.textContent=t; selTags.appendChild(o); });
+      }
+    }
+
+    /* State */
+    const state = {
+      search: '',
+      vendor: '',
+      type: '',
+      tags: new Set(),
+      min: null,
+      max: null,
+      instock: false,
+      page: 1,
+      pageSize: PAGE_SIZE_OPTIONS.includes(PAGE_SIZE_DEFAULT) ? PAGE_SIZE_DEFAULT : (PAGE_SIZE_OPTIONS[0] || 8),
+      sort: {{ section.settings.sort_default | json }}
+    };
+    if (selPageSz) selPageSz.value = String(state.pageSize);
+    if (selSort) selSort.value = state.sort;
+
+    /* Filter logic (AND) */
+    const matchesAND = (i) => {
+      if (state.search){
+        const q = state.search;
+        if (!i.title.includes(q.toLowerCase())) return false;
+      }
+      if (state.vendor && i.vendor !== state.vendor) return false;
+      if (state.type && i.type !== state.type) return false;
+      if (state.tags.size){ for (const t of state.tags){ if (!i.tagsSet.has(t)) return false; } }
+      if (state.instock && !i.available) return false;
+      if (state.min != null && i.price < state.min) return false;
+      if (state.max != null && i.price > state.max) return false;
+      return true;
+    };
+
+    /* Sorting */
+    const sortFiltered = (arr) => {
+      const a = arr.slice();
+      switch (state.sort){
+        case 'price_asc':  a.sort((x,y)=> (x.price - y.price) || (x.index - y.index)); break;
+        case 'price_desc': a.sort((x,y)=> (y.price - x.price) || (x.index - y.index)); break;
+        case 'title_asc':  a.sort((x,y)=> x.title.localeCompare(y.title) || (x.index - y.index)); break;
+        case 'title_desc': a.sort((x,y)=> y.title.localeCompare(x.title) || (x.index - y.index)); break;
+        case 'best':
+        default:           a.sort((x,y)=> x.index - y.index); break; // original DOM order
+      }
+      return a;
+    };
+
+    /* Pager rendering */
+    const renderPager = (pages) => {
+      pager.innerHTML = '';
+      if (pages <= 1){ pager.style.display='none'; return; }
+      pager.style.display = '';
+
+      const addBtn = (label, to, disabled=false, active=false) => {
+        const b=document.createElement('button');
+        b.type='button'; b.textContent=label;
+        if (disabled) b.disabled = true;
+        if (active) b.classList.add('is-active');
+        b.addEventListener('click', () => {
+          if (disabled) return;
+          state.page = to; render(true);
+          grid.scrollIntoView({ behavior:'smooth', block:'start' });
+        });
+        pager.appendChild(b);
+      };
+
+      addBtn('«', Math.max(1, state.page-1), state.page===1, false);
+      for (let i=1; i<=pages; i++){ addBtn(String(i), i, false, i===state.page); }
+      addBtn('»', Math.min(pages, state.page+1), state.page===pages, false);
+    };
+
+    /* Main render */
+    const render = () => {
+      const filtered = items.filter(matchesAND);
+      const sorted = sortFiltered(filtered);
+      const total = sorted.length;
+
+      // hide all
+      items.forEach(i => i.el.style.display = 'none');
+
+      if (!total){
+        empty.style.display = 'block';
+        metaRow.style.display = 'none';
+        pager.style.display = 'none';
+        grid.style.visibility = 'visible';
+        return;
+      } else {
+        empty.style.display = 'none';
+      }
+
+      const pages = Math.max(1, Math.ceil(total / state.pageSize));
+      if (state.page > pages) state.page = pages;
+      const start = (state.page - 1) * state.pageSize;
+      const slice = sorted.slice(start, start + state.pageSize);
+
+      slice.forEach(i => i.el.style.display = '');
+      grid.style.visibility = 'visible';
+
+      metaRow.style.display = '';
+      countEl && (countEl.textContent = String(total));
+      pageEl && (pageEl.textContent = String(state.page));
+      pagesEl && (pagesEl.textContent = String(pages));
+
+      renderPager(pages);
+    };
+
+    /* Events */
+    if (ENABLE){
+      inpSearch && inpSearch.addEventListener('input', () => { state.search = inpSearch.value.trim(); state.page=1; render(); });
+      selVendor && selVendor.addEventListener('change', () => { state.vendor = selVendor.value; state.page=1; render(); });
+      selType && selType.addEventListener('change', () => { state.type = selType.value; state.page=1; render(); });
+      selTags && selTags.addEventListener('change', () => { state.tags = new Set(Array.from(selTags.selectedOptions).map(o=>o.value)); state.page=1; render(); });
+      inpMin && inpMin.addEventListener('input', () => { state.min = inpMin.value ? Math.round(parseFloat(inpMin.value)*100) : null; state.page=1; render(); });
+      inpMax && inpMax.addEventListener('input', () => { state.max = inpMax.value ? Math.round(parseFloat(inpMax.value)*100) : null; state.page=1; render(); });
+      chkStock && chkStock.addEventListener('change', () => { state.instock = !!chkStock.checked; state.page=1; render(); });
+      selPageSz && selPageSz.addEventListener('change', () => { state.pageSize = parseInt(selPageSz.value,10) || state.pageSize; state.page=1; render(); });
+      selSort && selSort.addEventListener('change', () => { state.sort = selSort.value; state.page=1; render(); });
+
+      btnReset && btnReset.addEventListener('click', () => {
+        if (inpSearch) inpSearch.value='';
+        if (selVendor) selVendor.value='';
+        if (selType) selType.value='';
+        if (selTags) Array.from(selTags.options).forEach(o=>o.selected=false);
+        if (inpMin) inpMin.value='';
+        if (inpMax) inpMax.value='';
+        if (chkStock) chkStock.checked=false;
+        if (selPageSz) selPageSz.value = String(PAGE_SIZE_OPTIONS.includes(PAGE_SIZE_DEFAULT)?PAGE_SIZE_DEFAULT:PAGE_SIZE_OPTIONS[0]||8);
+        if (selSort) selSort.value = {{ section.settings.sort_default | json }};
+        state.search=''; state.vendor=''; state.type=''; state.tags=new Set(); state.min=null; state.max=null; state.instock=false; state.page=1;
+        state.pageSize = parseInt(selPageSz.value,10);
+        state.sort = selSort ? selSort.value : 'best';
+        render();
+      });
+    }
+
+    render();
+  })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Collections",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Best Seller Digital Bundles" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" },
+
+    { "type": "header", "content": "Data source" },
+    { "type": "select", "id": "mode", "label": "Mode", "default": "collection",
+      "options": [
+        { "value": "manual", "label": "Manual (blocks)" },
+        { "value": "collection", "label": "Collection (auto top sellers)" }
+      ]
+    },
+    { "type": "collection", "id": "source_collection", "label": "Collection (for Collection mode)" },
+    { "type": "text", "id": "filter_tag", "label": "Only include products with this tag (optional)" },
+    { "type": "range", "id": "source_limit", "min": 2, "max": 20, "step": 1, "label": "Max products to render (Collection)", "default": 12 },
+    { "type": "checkbox", "id": "auto_ribbon", "label": "Auto “Bundle #” ribbon (Collection mode)", "default": true },
+    { "type": "text", "id": "ribbon_prefix", "label": "Auto ribbon prefix", "default": "Bundle" },
+    { "type": "text", "id": "ribbon_global", "label": "Static ribbon text (overrides auto; optional)" },
+    { "type": "text", "id": "strip_global", "label": "Top strip text (same for all; optional)", "default": "DIGITAL COLORING PAGES" },
+
+    { "type": "header", "content": "Grid" },
+    { "type": "range", "id": "cols_desktop", "min": 2, "max": 4, "step": 1, "label": "Columns (desktop)", "default": 2 },
+    { "type": "range", "id": "cols_mobile", "min": 1, "max": 4, "step": 1, "label": "Columns (mobile)", "default": 2 },
+    { "type": "range", "id": "grid_gap", "min": 8, "max": 40, "step": 1, "unit": "px", "label": "Grid gap", "default": 18 },
+    { "type": "select", "id": "image_fit", "label": "Image fit", "default": "contain",
+      "options": [ { "label": "Contain", "value": "contain" }, { "label": "Cover", "value": "cover" } ]
+    },
+    { "type": "range", "id": "image_radius", "min": 0, "max": 50, "step": 1, "unit": "px", "label": "Image border radius", "default": 30 },
+
+    { "type": "header", "content": "Tile styling" },
+    { "type": "color", "id": "tile_bg", "label": "Tile base color", "default": "#F5CFE0" },
+    { "type": "range", "id": "tile_radius", "min": 8, "max": 32, "step": 1, "unit": "px", "label": "Tile corner radius", "default": 16 },
+    { "type": "range", "id": "tile_padding", "min": 8, "max": 28, "step": 1, "unit": "px", "label": "Tile padding", "default": 12 },
+
+    { "type": "header", "content": "Texts & price" },
+    { "type": "color", "id": "title_color", "label": "Product title color", "default": "#3c3c3c" },
+    { "type": "color", "id": "meta_color", "label": "Vendor / meta color", "default": "#7a7a7a" },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
+    { "type": "checkbox", "id": "show_rating", "label": "Show rating (metafields)", "default": true },
+    { "type": "color", "id": "stars_color", "label": "Stars color", "default": "#F6D46B" },
+    { "type": "color", "id": "price_color", "label": "Price color", "default": "#3c3c3c" },
+
+    { "type": "header", "content": "Filters, Sorting & Pagination" },
+    { "type": "checkbox", "id": "enable_filters", "label": "Enable filters, sorting & pagination", "default": true },
+
+    { "type": "checkbox", "id": "show_search", "label": "Search (title)", "default": true },
+    { "type": "checkbox", "id": "filter_vendor", "label": "Filter by vendor", "default": true },
+    { "type": "checkbox", "id": "filter_type", "label": "Filter by product type", "default": true },
+    { "type": "checkbox", "id": "filter_tags", "label": "Filter by tags (multi-select)", "default": true },
+    { "type": "checkbox", "id": "filter_price", "label": "Filter by price (min/max)", "default": true },
+    { "type": "checkbox", "id": "filter_available", "label": "In-stock only toggle", "default": true },
+
+    { "type": "checkbox", "id": "show_sort", "label": "Show Sort By", "default": true },
+    { "type": "select", "id": "sort_default", "label": "Default sort",
+      "default": "best",
+      "options": [
+        { "value": "best", "label": "Best selling (collection order)" },
+        { "value": "price_asc", "label": "Price: Low to High" },
+        { "value": "price_desc", "label": "Price: High to Low" },
+        { "value": "title_asc", "label": "Title: A–Z" },
+        { "value": "title_desc", "label": "Title: Z–A" }
+      ]
+    },
+
+    { "type": "text", "id": "page_size_options", "label": "Page size options (comma-separated)", "default": "8,12,16,24" },
+    { "type": "range", "id": "page_size_default", "min": 4, "max": 32, "step": 1, "label": "Default page size", "default": 8 },
+
+    { "type": "header", "content": "Labels" },
+    { "type": "text", "id": "option_all", "label": "\"All\" option label", "default": "All" },
+    { "type": "text", "id": "label_search", "label": "Search label", "default": "Search" },
+    { "type": "text", "id": "placeholder_search", "label": "Search placeholder", "default": "Search titles..." },
+    { "type": "text", "id": "label_vendor", "label": "Vendor label", "default": "Vendor" },
+    { "type": "text", "id": "label_type", "label": "Type label", "default": "Type" },
+    { "type": "text", "id": "label_tags", "label": "Tags label", "default": "Tags" },
+    { "type": "text", "id": "label_price_min", "label": "Price min label", "default": "Min price" },
+    { "type": "text", "id": "label_price_max", "label": "Max price", "default": "Max price" },
+    { "type": "text", "id": "label_instock", "label": "In stock only", "default": "In stock only" },
+    { "type": "text", "id": "label_page_size", "label": "Per page", "default": "Per page" },
+    { "type": "text", "id": "label_reset", "label": "Reset button", "default": "Reset" },
+    { "type": "text", "id": "label_results", "label": "Results label", "default": "results" },
+    { "type": "text", "id": "label_page", "label": "Page label", "default": "Page" },
+    { "type": "text", "id": "label_sort", "label": "Sort By", "default": "Sort By" },
+    { "type": "text", "id": "sort_opt_best", "label": "Sort option: Best selling", "default": "Best selling (collection order)" },
+    { "type": "text", "id": "sort_opt_price_asc", "label": "Sort option: Price Low→High", "default": "Price: Low to High" },
+    { "type": "text", "id": "sort_opt_price_desc", "label": "Sort option: Price High→Low", "default": "Price: High to Low" },
+    { "type": "text", "id": "sort_opt_title_asc", "label": "Sort option: Title A→Z", "default": "Title: A–Z" },
+    { "type": "text", "id": "sort_opt_title_desc", "label": "Sort option: Title Z→A", "default": "Title: Z–A" },
+
+    { "type": "header", "content": "Sticky filters" },
+    { "type": "checkbox", "id": "sticky_filters", "label": "Make filter bar sticky", "default": false },
+    { "type": "range", "id": "sticky_offset", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Sticky top offset", "default": 0 },
+
+    { "type": "header", "content": "Empty state" },
+    { "type": "text", "id": "empty_text", "label": "Empty state text", "default": "No matches. Try adjusting the filters." }
+  ],
+  "blocks": [
+    {
+      "type": "bundle",
+      "name": "Bundle (manual)",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "ribbon_text", "label": "Left ribbon text", "default": "Bundle 1" },
+        { "type": "text", "id": "strip_text", "label": "Top strip text", "default": "10 DIGITAL COLORING PAGES" },
+        { "type": "color", "id": "ribbon_bg_override", "label": "Ribbon background (override)" },
+        { "type": "color", "id": "ribbon_color_override", "label": "Ribbon text (override)" },
+        { "type": "color", "id": "strip_bg_override", "label": "Top strip background (override)" },
+        { "type": "color", "id": "strip_color_override", "label": "Top strip text (override)" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Kawaii Collections", "settings": { "mode": "collection" } }
+  ]
+}
+{% endschema %}

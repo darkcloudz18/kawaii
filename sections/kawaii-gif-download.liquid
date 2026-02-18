@@ -1,0 +1,429 @@
+{% comment %}
+  Kawaii Gift Download Section
+  A cute gift box button that triggers a PDF download when clicked
+{% endcomment %}
+
+<section class="kgd-section" id="gift-download-{{ section.id }}">
+  <style>
+    .kgd-section {
+      padding: {{ section.settings.padding_top }}px {{ section.settings.padding_horizontal }}px {{ section.settings.padding_bottom }}px;
+      margin: {{ section.settings.margin_top }}px auto {{ section.settings.margin_bottom }}px;
+      background-color: {{ section.settings.bg_color }};
+      text-align: center;
+    }
+
+    .kgd-container {
+      max-width: {{ section.settings.max_width }}px;
+      margin: 0 auto;
+    }
+
+    .kgd-title {
+      font-size: {{ section.settings.title_size }}px;
+      color: {{ section.settings.title_color }};
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .kgd-subtitle {
+      font-size: {{ section.settings.subtitle_size }}px;
+      color: {{ section.settings.subtitle_color }};
+      margin-bottom: 30px;
+    }
+
+    .kgd-gift-wrapper {
+      display: inline-block;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .kgd-gift-wrapper:hover {
+      transform: scale(1.05);
+    }
+
+    .kgd-gift-wrapper:active {
+      transform: scale(0.98);
+    }
+
+    .kgd-gift-image {
+      width: {{ section.settings.gift_size }}px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+      transition: filter 0.3s ease;
+    }
+
+    .kgd-gift-wrapper:hover .kgd-gift-image {
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+    }
+
+    /* Sparkle animation */
+    .kgd-sparkles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .kgd-sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: {{ section.settings.sparkle_color }};
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      animation: kgd-sparkle-anim 1.5s ease-in-out infinite;
+    }
+
+    .kgd-sparkle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .kgd-sparkle:nth-child(2) { top: 5%; right: 10%; animation-delay: 0.3s; }
+    .kgd-sparkle:nth-child(3) { bottom: 20%; left: 5%; animation-delay: 0.6s; }
+    .kgd-sparkle:nth-child(4) { bottom: 15%; right: 5%; animation-delay: 0.9s; }
+
+    @keyframes kgd-sparkle-anim {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .kgd-download-text {
+      margin-top: 15px;
+      font-size: {{ section.settings.button_text_size }}px;
+      color: {{ section.settings.button_text_color }};
+      font-weight: 500;
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+
+    .kgd-gift-wrapper:hover .kgd-download-text {
+      opacity: 1;
+    }
+
+    /* Bounce animation on load */
+    .kgd-bounce {
+      animation: kgd-bounce-anim 2s ease infinite;
+    }
+
+    @keyframes kgd-bounce-anim {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    @media screen and (max-width: 749px) {
+      .kgd-title {
+        font-size: calc({{ section.settings.title_size }}px * 0.8);
+      }
+      .kgd-subtitle {
+        font-size: calc({{ section.settings.subtitle_size }}px * 0.9);
+      }
+      .kgd-gift-image {
+        width: calc({{ section.settings.gift_size }}px * 0.8);
+      }
+    }
+  </style>
+
+  <div class="kgd-container">
+    {% if section.settings.title != blank %}
+      <h2 class="kgd-title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    {% if section.settings.subtitle != blank %}
+      <p class="kgd-subtitle">{{ section.settings.subtitle }}</p>
+    {% endif %}
+
+    <a
+      href="{{ section.settings.pdf_file }}"
+      class="kgd-gift-wrapper {% if section.settings.enable_bounce %}kgd-bounce{% endif %}"
+      download="{{ section.settings.download_filename }}"
+      {% if section.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+      aria-label="{{ section.settings.aria_label }}"
+    >
+      {% if section.settings.enable_sparkles %}
+        <div class="kgd-sparkles">
+          <div class="kgd-sparkle"></div>
+          <div class="kgd-sparkle"></div>
+          <div class="kgd-sparkle"></div>
+          <div class="kgd-sparkle"></div>
+        </div>
+      {% endif %}
+
+      {% if section.settings.gift_image != blank %}
+        <img
+          src="{{ section.settings.gift_image | image_url: width: 400 }}"
+          alt="{{ section.settings.image_alt }}"
+          class="kgd-gift-image"
+          loading="lazy"
+        >
+      {% else %}
+        <!-- Default gift box SVG if no image uploaded -->
+        <svg class="kgd-gift-image" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="40" width="70" height="50" rx="5" fill="#FFB6C1"/>
+          <rect x="10" y="35" width="80" height="15" rx="3" fill="#FF69B4"/>
+          <rect x="45" y="35" width="10" height="55" fill="#FFD700"/>
+          <path d="M50 35 C50 20, 30 15, 30 25 C30 35, 50 35, 50 35" fill="#FFD700"/>
+          <path d="M50 35 C50 20, 70 15, 70 25 C70 35, 50 35, 50 35" fill="#FFD700"/>
+          <circle cx="20" cy="20" r="3" fill="#FFD700"/>
+          <circle cx="80" cy="25" r="2" fill="#FFD700"/>
+          <circle cx="15" cy="60" r="2" fill="#FFD700"/>
+          <circle cx="85" cy="55" r="3" fill="#FFD700"/>
+        </svg>
+      {% endif %}
+
+      {% if section.settings.button_text != blank %}
+        <span class="kgd-download-text">{{ section.settings.button_text }}</span>
+      {% endif %}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gift Download Button",
+  "tag": "section",
+  "class": "kawaii-gift-download",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Get Your Free Gift!"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Click the gift box to download"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text (below image)",
+      "default": "Click to Download"
+    },
+    {
+      "type": "header",
+      "content": "GIF / Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "gift_image",
+      "label": "Gift Box Image / GIF",
+      "info": "Upload your GIF or image. Supports PNG, JPG, GIF. Leave empty for default."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image Alt Text",
+      "default": "Gift box - Click to download"
+    },
+    {
+      "type": "range",
+      "id": "gift_size",
+      "label": "GIF / Image Size",
+      "min": 50,
+      "max": 600,
+      "step": 10,
+      "default": 200,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Download Settings"
+    },
+    {
+      "type": "url",
+      "id": "pdf_file",
+      "label": "PDF File URL",
+      "info": "Upload your PDF to Shopify Files and paste the URL here"
+    },
+    {
+      "type": "text",
+      "id": "download_filename",
+      "label": "Download Filename",
+      "default": "gift.pdf",
+      "info": "The filename when downloaded"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_new_tab",
+      "label": "Open in new tab instead of download",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Accessibility Label",
+      "default": "Download free PDF gift"
+    },
+    {
+      "type": "header",
+      "content": "Animations"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sparkles",
+      "label": "Enable sparkle effects",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "sparkle_color",
+      "label": "Sparkle Color",
+      "default": "#FFD700"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_bounce",
+      "label": "Enable bounce animation",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Subtitle Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "label": "Button Text Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FF69B4"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFF5F8"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Width",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "default": 800,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Padding Left/Right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Margin"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Gift Download Button",
+      "settings": {
+        "title": "Get Your Free Gift!",
+        "subtitle": "Click the gift box to download your special surprise",
+        "button_text": "Click to Download",
+        "enable_sparkles": true,
+        "enable_bounce": true
+      }
+    }
+  ]
+}
+{% endschema %}

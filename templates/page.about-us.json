@@ -1,0 +1,364 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_RYyFHd": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_ERxCQE": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Us",
+            "heading_size": "h0"
+          }
+        }
+      },
+      "block_order": [
+        "heading_ERxCQE"
+      ],
+      "custom_css": [
+        "h2 {font-size: 52px !important; font-weight: 400 !important;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "kawaii_separator_GigNUb": {
+      "type": "kawaii-separator",
+      "name": "Kawaii Separator",
+      "settings": {
+        "color_scheme": "",
+        "full_bleed": true,
+        "line_style": "solid",
+        "line_color": "#000000",
+        "line_opacity": 100,
+        "line_thickness_desktop": 1,
+        "line_thickness_mobile": 1,
+        "line_radius": 100,
+        "line_width_desktop": 90,
+        "line_width_mobile": 100,
+        "custom_width_desktop": "",
+        "custom_width_mobile": "",
+        "alignment": "center",
+        "margin_top_desktop": 24,
+        "margin_bottom_desktop": 50,
+        "margin_top_mobile": 20,
+        "margin_bottom_mobile": 8,
+        "show_label": false,
+        "label_text": "cute things inside",
+        "label_bg": "#ffffff",
+        "label_color": "#333333",
+        "label_size": 14,
+        "label_weight": "700",
+        "label_uppercase": false,
+        "label_letterspace": 0,
+        "label_radius": 12,
+        "label_pad_x": 10,
+        "label_pad_y": 6,
+        "label_gap": 12
+      }
+    },
+    "video_NmKfYY": {
+      "type": "video",
+      "custom_css": [
+        "img {border-radius:20px;}",
+        "deferred-media {border: none;}",
+        "h2 {font-weight: 400 !important; font-size: 40px !important;}"
+      ],
+      "name": "t:sections.video.presets.name",
+      "settings": {
+        "heading": "Meet the Creator",
+        "heading_size": "h0",
+        "enable_video_looping": true,
+        "video": "shopify://files/videos/Hana with bg musicc.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "description": "",
+        "full_width": false,
+        "color_scheme": "",
+        "padding_top": 52,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_xH8j7w": {
+      "type": "rich-text",
+      "blocks": {
+        "text_MBwJ6E": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We’re building Kawaii Sprouts with so much love, and we need your help to make it grow! Help us to achieve Hana’s dream, you can donate to our GoFundMe campaign and help bring more cozy, happy moments to people’s life.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_MBwJ6E"
+      ],
+      "custom_css": [
+        ".button {background-color: #b3cc57;}",
+        "p {font-size: 20px;}",
+        "h2 {font-size: 48px;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "kawaii_cta_button_kbcrrN": {
+      "type": "kawaii-cta-button",
+      "name": "Kawaii CTA Button",
+      "settings": {
+        "btn_text": "Support Our Dream",
+        "btn_link": "https://www.gofundme.com/f/help-hana-li-bring-kawaii-sprouts-to-life",
+        "open_new_tab": false,
+        "btn_bg_color": "#b3cc57",
+        "btn_text_color": "#ffffff",
+        "btn_font_size": 16,
+        "mobile_btn_font_size": 18,
+        "btn_font_weight": "400",
+        "btn_radius": 100,
+        "btn_shadow": false,
+        "btn_text_transform": "none",
+        "btn_letter_spacing": 1,
+        "btn_hover_bg": "#f5cfe0",
+        "btn_hover_text": "#ffffff",
+        "btn_padding_y": 6,
+        "btn_padding_x": 60,
+        "mobile_full_width": false,
+        "mobile_btn_padding_y": 8,
+        "mobile_btn_padding_x": 40,
+        "show_border": false,
+        "border_color": "#c9d99a",
+        "border_offset": 6,
+        "border_offset_x": 0,
+        "alignment": "center",
+        "section_bg": "rgba(0,0,0,0)",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_side": 20,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 30,
+        "mobile_padding_side": 15
+      }
+    },
+    "kawaii_small_team_HJXzDj": {
+      "type": "kawaii-small-team",
+      "custom_css": [
+        "h2 {font-weight: 400 !important;}",
+        "@media screen and (max-width: 767px) {p {font-size: 20px; }}"
+      ],
+      "name": "Kawaii Image Text",
+      "settings": {
+        "a11y_label": "About section",
+        "bg_color": "rgba(0,0,0,0)",
+        "enable_stripes": false,
+        "stripe_color": "#ffe8ed",
+        "stripe_spacing": 40,
+        "stripe_width": 3,
+        "bg_image": "shopify://shop_images/Pink_Background.png",
+        "bg_size": "contain",
+        "bg_size_mobile": "cover",
+        "bg_position": "center center",
+        "bg_position_mobile": "center center",
+        "bg_repeat": "no-repeat",
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 85,
+        "full_width": false,
+        "desktop_order": "image-left",
+        "max_width": 1200,
+        "gap": 28,
+        "pad_x": 64,
+        "pad_y": 60,
+        "stack_order": "image-first",
+        "image": "shopify://shop_images/Banner_1.png",
+        "ar_w": 1,
+        "ar_h": 1,
+        "object_fit": "cover",
+        "object_position": "center",
+        "thumb_radius": 0,
+        "thumb_shadow": false,
+        "title": "A Small Team with Big Hearts",
+        "body": "<p>Hi there! We’re a tiny team of dreamers, artists, colorists, editors, and storytellers, all brought together by one simple wish: to sprinkle a bit of calm and happiness through art.</p>",
+        "text_align": "center",
+        "title_size": 40,
+        "body_size": 20,
+        "title_weight": "600",
+        "title_color": "#ab3e5b",
+        "body_color": "#454545",
+        "color_scheme": ""
+      }
+    },
+    "kawaii_small_team_eMqhRj": {
+      "type": "kawaii-small-team",
+      "custom_css": [
+        "@media screen and (max-width: 767px) {p {font-size: 20px; }}"
+      ],
+      "name": "Kawaii Image Text",
+      "settings": {
+        "a11y_label": "About section",
+        "bg_color": "rgba(0,0,0,0)",
+        "enable_stripes": false,
+        "stripe_color": "#ffe8ed",
+        "stripe_spacing": 40,
+        "stripe_width": 3,
+        "bg_size": "contain",
+        "bg_size_mobile": "cover",
+        "bg_position": "center center",
+        "bg_position_mobile": "center center",
+        "bg_repeat": "no-repeat",
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 70,
+        "full_width": false,
+        "desktop_order": "text-left",
+        "max_width": 1200,
+        "gap": 28,
+        "pad_x": 64,
+        "pad_y": 60,
+        "stack_order": "image-first",
+        "image": "shopify://shop_images/Banner_2.png",
+        "ar_w": 1,
+        "ar_h": 1,
+        "object_fit": "cover",
+        "object_position": "center",
+        "thumb_radius": 0,
+        "thumb_shadow": false,
+        "title": "Art That Feels Like a Hug",
+        "body": "<p>We know life can sometimes feel a little heavy or confusing. That’s why we create pages that help you pause, breathe, and feel cozy again. Each drawing is made with love,  a soft reminder that comfort can come from the smallest, silliest, or sweetest moments.</p>",
+        "text_align": "center",
+        "title_size": 40,
+        "body_size": 20,
+        "title_weight": "400",
+        "title_color": "#ab3e5b",
+        "body_color": "#454545",
+        "color_scheme": ""
+      }
+    },
+    "kawaii_small_team_b8qdCe": {
+      "type": "kawaii-small-team",
+      "custom_css": [
+        "@media screen and (max-width: 767px) {p {font-size: 20px; }}"
+      ],
+      "name": "Kawaii Image Text",
+      "settings": {
+        "a11y_label": "About section",
+        "bg_color": "rgba(0,0,0,0)",
+        "enable_stripes": false,
+        "stripe_color": "#ffe8ed",
+        "stripe_spacing": 40,
+        "stripe_width": 3,
+        "bg_image": "shopify://shop_images/Green_Background.png",
+        "bg_size": "contain",
+        "bg_size_mobile": "cover",
+        "bg_position": "center center",
+        "bg_position_mobile": "center center",
+        "bg_repeat": "no-repeat",
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 80,
+        "full_width": false,
+        "desktop_order": "image-left",
+        "max_width": 1200,
+        "gap": 28,
+        "pad_x": 64,
+        "pad_y": 60,
+        "stack_order": "image-first",
+        "image": "shopify://shop_images/Banner_3.png",
+        "ar_w": 1,
+        "ar_h": 1,
+        "object_fit": "cover",
+        "object_position": "center",
+        "thumb_radius": 0,
+        "thumb_shadow": false,
+        "title": "Where Magic and Mess Meet",
+        "body": "<p>Our workspace? A happy chaos of pencils, screens, color palettes, and giggles! It’s not perfect, but it’s where every little idea blooms into something special.</p>",
+        "text_align": "center",
+        "title_size": 40,
+        "body_size": 20,
+        "title_weight": "400",
+        "title_color": "#ab3e5b",
+        "body_color": "#454545",
+        "color_scheme": ""
+      }
+    },
+    "kawaii_small_team_6EMPM9": {
+      "type": "kawaii-small-team",
+      "custom_css": [
+        "@media screen and (max-width: 767px) {p {font-size: 20px; }}"
+      ],
+      "name": "Kawaii Image Text",
+      "settings": {
+        "a11y_label": "About section",
+        "bg_color": "rgba(0,0,0,0)",
+        "enable_stripes": false,
+        "stripe_color": "#ffe8ed",
+        "stripe_spacing": 40,
+        "stripe_width": 3,
+        "bg_size": "contain",
+        "bg_size_mobile": "cover",
+        "bg_position": "center center",
+        "bg_position_mobile": "center center",
+        "bg_repeat": "no-repeat",
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 70,
+        "full_width": false,
+        "desktop_order": "text-left",
+        "max_width": 1200,
+        "gap": 28,
+        "pad_x": 64,
+        "pad_y": 60,
+        "stack_order": "image-first",
+        "image": "shopify://shop_images/Banner_4.png",
+        "ar_w": 1,
+        "ar_h": 1,
+        "object_fit": "cover",
+        "object_position": "center",
+        "thumb_radius": 0,
+        "thumb_shadow": false,
+        "title": "Always Growing, Always Grateful",
+        "body": "<p>We’re learning and improving with every page we make. Thank you for being part of our journey, your support means the world to us!  If you’d like to share your thoughts or just say hi, we’d love to hear from you.</p>",
+        "text_align": "center",
+        "title_size": 40,
+        "body_size": 20,
+        "title_weight": "400",
+        "title_color": "#ab3e5b",
+        "body_color": "#454545",
+        "color_scheme": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_RYyFHd",
+    "kawaii_separator_GigNUb",
+    "video_NmKfYY",
+    "rich_text_xH8j7w",
+    "kawaii_cta_button_kbcrrN",
+    "kawaii_small_team_HJXzDj",
+    "kawaii_small_team_eMqhRj",
+    "kawaii_small_team_b8qdCe",
+    "kawaii_small_team_6EMPM9"
+  ]
+}

@@ -1,0 +1,651 @@
+{% comment %}
+  Kawaii What's Inside Section
+  A feature box with title, icon list, and bottom note
+{% endcomment %}
+
+<section class="kwi-section" id="whats-inside-{{ section.id }}">
+  <style>
+    .kwi-section {
+      padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_horizontal }}px {{ section.settings.section_padding_bottom }}px;
+      margin: {{ section.settings.section_margin_top }}px auto {{ section.settings.section_margin_bottom }}px;
+      background-color: {{ section.settings.section_bg_color }};
+    }
+
+    .kwi-container {
+      max-width: {{ section.settings.max_width }}px;
+      margin: 0 auto;
+    }
+
+    .kwi-box {
+      background-color: {{ section.settings.box_bg_color }};
+      border-radius: {{ section.settings.box_border_radius }}px;
+      padding: {{ section.settings.box_padding_top }}px {{ section.settings.box_padding_horizontal }}px {{ section.settings.box_padding_bottom }}px;
+    }
+
+    .kwi-title {
+      font-size: {{ section.settings.title_size }}px;
+      color: {{ section.settings.title_color }};
+      text-align: center;
+      margin: 0 0 {{ section.settings.title_spacing }}px 0;
+      font-weight: {{ section.settings.title_weight }};
+      font-family: {{ section.settings.title_font }};
+    }
+
+    .kwi-features {
+      display: grid;
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+      gap: {{ section.settings.features_gap_vertical }}px {{ section.settings.features_gap_horizontal }}px;
+      margin-bottom: {{ section.settings.features_bottom_spacing }}px;
+    }
+
+    .kwi-feature {
+      display: flex;
+      align-items: center;
+      gap: {{ section.settings.icon_text_gap }}px;
+    }
+
+    .kwi-feature-icon {
+      font-size: {{ section.settings.icon_size }}px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .kwi-feature-text {
+      font-size: {{ section.settings.feature_text_size }}px;
+      color: {{ section.settings.feature_text_color }};
+      font-weight: {{ section.settings.feature_text_weight }};
+      line-height: 1.4;
+    }
+
+    .kwi-note {
+      font-size: {{ section.settings.note_size }}px;
+      color: {{ section.settings.note_color }};
+      text-align: center;
+      font-style: {{ section.settings.note_style }};
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Tablet */
+    @media screen and (max-width: 989px) {
+      .kwi-features {
+        grid-template-columns: repeat({{ section.settings.columns_tablet }}, 1fr);
+      }
+
+      .kwi-title {
+        font-size: calc({{ section.settings.title_size }}px * 0.85);
+      }
+
+      .kwi-box {
+        padding: {{ section.settings.box_padding_top | times: 0.8 }}px {{ section.settings.box_padding_horizontal | times: 0.8 }}px {{ section.settings.box_padding_bottom | times: 0.8 }}px;
+      }
+    }
+
+    /* Mobile */
+    @media screen and (max-width: 749px) {
+      .kwi-section {
+        padding: {{ section.settings.mobile_section_padding_top }}px {{ section.settings.mobile_section_padding_horizontal }}px {{ section.settings.mobile_section_padding_bottom }}px;
+      }
+
+      .kwi-features {
+        grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+        gap: {{ section.settings.mobile_features_gap }}px;
+      }
+
+      .kwi-title {
+        font-size: calc({{ section.settings.title_size }}px * 0.7);
+        margin-bottom: {{ section.settings.title_spacing | times: 0.7 }}px;
+      }
+
+      .kwi-box {
+        padding: {{ section.settings.mobile_box_padding_top }}px {{ section.settings.mobile_box_padding_horizontal }}px {{ section.settings.mobile_box_padding_bottom }}px;
+        border-radius: {{ section.settings.mobile_box_border_radius }}px;
+      }
+
+      .kwi-feature-text {
+        font-size: calc({{ section.settings.feature_text_size }}px * 0.9);
+      }
+
+      .kwi-note {
+        font-size: calc({{ section.settings.note_size }}px * 0.9);
+      }
+    }
+  </style>
+
+  <div class="kwi-container">
+    <div class="kwi-box">
+      {% if section.settings.title != blank %}
+        <h2 class="kwi-title">{{ section.settings.title }}</h2>
+      {% endif %}
+
+      {% if section.blocks.size > 0 %}
+        <div class="kwi-features">
+          {%- for block in section.blocks -%}
+            {% if block.type == 'feature' %}
+              <div class="kwi-feature" {{ block.shopify_attributes }}>
+                {% if block.settings.icon != blank %}
+                  <span class="kwi-feature-icon">{{ block.settings.icon }}</span>
+                {% endif %}
+                <span class="kwi-feature-text">{{ block.settings.text }}</span>
+              </div>
+            {% endif %}
+          {%- endfor -%}
+        </div>
+      {% endif %}
+
+      {% if section.settings.note != blank %}
+        <p class="kwi-note">{{ section.settings.note }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "What's Inside Box",
+  "tag": "section",
+  "class": "kawaii-whats-inside",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "What's Inside Your Birthday PDF?"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Bottom Note",
+      "default": "Note: Everything is printable, giftable, and 100% yours to enjoy."
+    },
+    {
+      "type": "header",
+      "content": "Title Styling"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Size",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Title Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "title_font",
+      "label": "Title Font Style",
+      "options": [
+        { "value": "inherit", "label": "Theme Default" },
+        { "value": "serif", "label": "Serif" },
+        { "value": "sans-serif", "label": "Sans Serif" },
+        { "value": "'Comic Sans MS', cursive", "label": "Playful" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "title_spacing",
+      "label": "Title Bottom Spacing",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Features Grid - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (Desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "features_gap_horizontal",
+      "label": "Horizontal Gap",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "features_gap_vertical",
+      "label": "Vertical Gap",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "features_bottom_spacing",
+      "label": "Features Bottom Spacing",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Features Grid - Tablet"
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns (Tablet)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Features Grid - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "mobile_features_gap",
+      "label": "Gap Between Features (Mobile)",
+      "min": 10,
+      "max": 30,
+      "step": 5,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Feature Item Styling"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon/Emoji Size",
+      "min": 14,
+      "max": 32,
+      "step": 2,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_text_gap",
+      "label": "Icon to Text Gap",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "feature_text_size",
+      "label": "Feature Text Size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "feature_text_color",
+      "label": "Feature Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "feature_text_weight",
+      "label": "Feature Text Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "header",
+      "content": "Note Styling"
+    },
+    {
+      "type": "range",
+      "id": "note_size",
+      "label": "Note Text Size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "Note Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "note_style",
+      "label": "Note Style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "italic"
+    },
+    {
+      "type": "header",
+      "content": "Box Styling"
+    },
+    {
+      "type": "color",
+      "id": "box_bg_color",
+      "label": "Box Background Color",
+      "default": "#9E2A4A"
+    },
+    {
+      "type": "range",
+      "id": "box_border_radius",
+      "label": "Box Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Box Padding - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "box_padding_top",
+      "label": "Box Padding Top",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "box_padding_bottom",
+      "label": "Box Padding Bottom",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "box_padding_horizontal",
+      "label": "Box Padding Left/Right",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Box Padding - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "mobile_box_padding_top",
+      "label": "Box Padding Top (Mobile)",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_box_padding_bottom",
+      "label": "Box Padding Bottom (Mobile)",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_box_padding_horizontal",
+      "label": "Box Padding Left/Right (Mobile)",
+      "min": 15,
+      "max": 50,
+      "step": 5,
+      "default": 25,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_box_border_radius",
+      "label": "Box Border Radius (Mobile)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal",
+      "label": "Section Padding Left/Right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "mobile_section_padding_top",
+      "label": "Section Padding Top (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_section_padding_bottom",
+      "label": "Section Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_section_padding_horizontal",
+      "label": "Section Padding Left/Right (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Margin"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "label": "Margin Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section Background",
+      "default": "transparent"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Content Width",
+      "min": 400,
+      "max": 1400,
+      "step": 50,
+      "default": 900,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon/Emoji",
+          "default": "💕",
+          "info": "Paste an emoji or icon character"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature Text",
+          "default": "A cute Kawaii Sprouts birthday artwork"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Info Box",
+      "settings": {
+        "title": "What's Inside Your Birthday PDF?",
+        "note": "Note: Everything is printable, giftable, and 100% yours to enjoy."
+      },
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "💕",
+            "text": "A cute Kawaii Sprouts birthday artwork"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🎀",
+            "text": "A special birthday message from the Sprouts"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🌱",
+            "text": "A printable coloring page"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🧁",
+            "text": "And a little surprise note!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

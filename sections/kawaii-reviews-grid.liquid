@@ -1,0 +1,280 @@
+{% comment %}
+  Kawaii Reviews Grid – rows + load-more
+  - Fixed Liquid range math
+  - No bullet dots
+  - Star color forced via currentColor
+  - Separate style settings for Card Button and Bottom CTA Button
+{% endcomment %}
+
+<section id="kr-{{ section.id }}" class="kr color-{{ section.settings.color_scheme }} gradient">
+  {%- style -%}
+  #kr-{{ section.id }}{
+    --card-bg: {{ section.settings.card_bg }};
+    --card-text: {{ section.settings.card_text }};
+
+    --star-col: {{ section.settings.star_color }};
+    --name-col: {{ section.settings.name_color }};
+    --name-size: {{ section.settings.name_size }}px;
+
+    /* Card button */
+    --btn-bg: {{ section.settings.card_btn_bg }};
+    --btn-text: {{ section.settings.card_btn_text }};
+    --btn-bg-h: {{ section.settings.card_btn_bg_hover }};
+    --btn-text-h: {{ section.settings.card_btn_text_hover }};
+    --btn-px: {{ section.settings.card_btn_px }}px;
+    --btn-py: {{ section.settings.card_btn_py }}px;
+    --btn-radius: {{ section.settings.card_btn_radius }}px;
+
+    /* Bottom CTA button */
+    --cta2-bg: {{ section.settings.cta_btn_bg }};
+    --cta2-text: {{ section.settings.cta_btn_text }};
+    --cta2-bg-h: {{ section.settings.cta_btn_bg_hover }};
+    --cta2-text-h: {{ section.settings.cta_btn_text_hover }};
+    --cta2-px: {{ section.settings.cta_btn_px }}px;
+    --cta2-py: {{ section.settings.cta_btn_py }}px;
+    --cta2-radius: {{ section.settings.cta_btn_radius }}px;
+
+    --gap: clamp(16px, 2.5vw, 28px);
+    --radius: 18px;
+  }
+
+  .kr-wrap{ max-width: var(--page-width, 120rem); margin-inline:auto; padding:clamp(16px,3vw,28px); }
+
+  /* Grid (no bullets anywhere) */
+  .kr-grid{ display:grid; gap:var(--gap); grid-template-columns: repeat({{ section.settings.cols_desktop }}, minmax(0,1fr)); list-style:none; padding:0; margin:0; }
+  .kr-grid > li{ list-style:none; }
+  .kr-grid > li::marker{ content:''; }
+
+  @media (max-width: 990px){
+    .kr-grid{ grid-template-columns: repeat({{ section.settings.cols_tablet }}, minmax(0,1fr)); }
+  }
+  @media (max-width: 640px){
+    .kr-grid{ grid-template-columns: repeat({{ section.settings.cols_mobile }}, minmax(0,1fr)); }
+  }
+
+  /* Cards */
+  .kr-card{
+    background:var(--card-bg); color:var(--card-text);
+    border-radius:var(--radius);
+    padding:clamp(18px, 3.2vw, 26px);
+    text-align:center;
+    box-shadow: 0 8px 22px rgba(0,0,0,.08);
+  }
+  .kr-card[hidden]{ display:none !important; }
+
+  .kr-name{
+    margin:0 0 .6rem; font-weight:800; letter-spacing:.3px;
+    color:var(--name-col); font-size:var(--name-size); line-height:1.15; opacity:.95;
+  }
+
+  /* Stars (force color) */
+  .kr-stars{ display:flex; justify-content:center; gap:6px; margin-bottom:.9rem; }
+  .kr-stars svg{ width:18px; height:18px; color:var(--star-col); display:block; }
+  .kr-stars svg *, .kr-stars svg [fill]{ fill:currentColor !important; }
+  .kr-stars svg [stroke]{ stroke:currentColor !important; }
+
+  .kr-text{ margin:0 0 1.1rem; line-height:1.55; }
+
+  /* Card button */
+  .kr-btn{
+    display:inline-block;
+    padding: var(--btn-py) var(--btn-px);
+    border-radius: var(--btn-radius);
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-weight:700;
+    text-decoration:none;
+    transition: background .2s ease, color .2s ease, transform .06s ease-in-out;
+  }
+  .kr-btn:hover{ background: var(--btn-bg-h); color: var(--btn-text-h); }
+  .kr-btn:active{ transform: translateY(1px); }
+
+  /* Bottom CTA */
+  .kr-cta2{
+    display:inline-block;
+    padding: var(--cta2-py) var(--cta2-px);
+    border-radius: var(--cta2-radius);
+    background: var(--cta2-bg);
+    color: var(--cta2-text);
+    font-weight:700;
+    text-decoration:none;
+    transition: background .2s ease, color .2s ease, transform .06s ease-in-out;
+  }
+  .kr-cta2:hover{ background: var(--cta2-bg-h); color: var(--cta2-text-h); }
+  .kr-cta2:active{ transform: translateY(1px); }
+
+  .kr-viewmore{ margin-top:clamp(16px,2.5vw,24px); display:inline-block; }
+  {%- endstyle -%}
+
+  <div class="kr-wrap">
+    <ul class="kr-grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="kr-card" {{ block.shopify_attributes }}>
+          <h3 class="kr-name">{{ block.settings.name | escape }}</h3>
+
+          <div class="kr-stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- assign r = block.settings.rating | default: 5 | plus: 0 -%}
+            {%- if r < 0 -%}{% assign r = 0 %}{%- endif -%}
+            {%- if r > 5 -%}{% assign r = 5 %}{%- endif -%}
+
+            {%- for i in (1..r) -%}
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 1.6l2.47 4.99 5.51.8-3.99 3.89.94 5.48L10 14.98 5.07 16.96l.94-5.48L2.02 7.39l5.51-.8L10 1.6z"/>
+              </svg>
+            {%- endfor -%}
+
+            {%- assign empty = 5 | minus: r -%}
+            {%- if empty > 0 -%}
+              {%- for i in (1..empty) -%}
+                <svg viewBox="0 0 20 20" aria-hidden="true" style="opacity:.35">
+                  <path d="M10 1.6l2.47 4.99 5.51.8-3.99 3.89.94 5.48L10 14.98 5.07 16.96l.94-5.48L2.02 7.39l5.51-.8L10 1.6z"/>
+                </svg>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+
+          <p class="kr-text">{{ block.settings.text | escape }}</p>
+
+          {%- if block.settings.cta_label != blank and block.settings.cta_link != blank -%}
+            <a class="kr-btn" href="{{ block.settings.cta_link }}" {% if block.settings.cta_new_tab %}target="_blank" rel="noopener"{% endif %}>
+              {{ block.settings.cta_label }}
+            </a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.show_view_more and section.settings.view_more_label != blank -%}
+      <div style="text-align:center;">
+        {%- if section.settings.view_more_internal -%}
+          <a href="#" class="kr-cta2 kr-viewmore">{{ section.settings.view_more_label }}</a>
+        {%- else -%}
+          <a class="kr-cta2" href="{{ section.settings.view_more_link }}"
+             {% if section.settings.view_more_new_tab %}target="_blank" rel="noopener"{% endif %}>
+            {{ section.settings.view_more_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <script>
+    (function(){
+      const root = document.getElementById('kr-{{ section.id }}');
+      if(!root) return;
+      const grid = root.querySelector('.kr-grid');
+      const cards = grid ? Array.from(grid.children) : [];
+      const btn = root.querySelector('.kr-viewmore');
+      const enableBtn = {{ section.settings.show_view_more | json }};
+      const internalLoad = {{ section.settings.view_more_internal | json }};
+      const initRows = {{ section.settings.rows_initial | default: 2 }};
+      const rowsPerClick = {{ section.settings.rows_per_click | default: 1 }};
+      const colsDesktop = {{ section.settings.cols_desktop }};
+      const colsTablet  = {{ section.settings.cols_tablet }};
+      const colsMobile  = {{ section.settings.cols_mobile }};
+
+      function currentCols(){
+        const w = window.innerWidth;
+        if(w <= 640) return colsMobile;
+        if(w <= 990) return colsTablet;
+        return colsDesktop;
+      }
+
+      let visibleCount = cards.length;
+
+      function applyLimit(initial=false){
+        if(!enableBtn || !internalLoad){
+          cards.forEach(c => c.hidden = false);
+          if(btn && internalLoad) btn.style.display = cards.length ? '' : 'none';
+          return;
+        }
+        const cols = currentCols();
+        if(initial){
+          visibleCount = Math.min(cards.length, Math.max(1, initRows) * cols);
+        } else {
+          const rowsShown = Math.ceil(visibleCount / cols);
+          visibleCount = Math.min(cards.length, rowsShown * cols);
+        }
+        cards.forEach((c, idx) => c.hidden = idx >= visibleCount);
+        if(btn){
+          btn.style.display = (visibleCount >= cards.length) ? 'none' : '';
+        }
+      }
+
+      if(btn && internalLoad){
+        applyLimit(true);
+        btn.addEventListener('click', function(ev){
+          ev.preventDefault();
+          const cols = currentCols();
+          visibleCount = Math.min(cards.length, visibleCount + Math.max(1, rowsPerClick) * cols);
+          cards.forEach((c, idx) => c.hidden = idx >= visibleCount);
+          if(visibleCount >= cards.length){ this.style.display = 'none'; }
+        }, { passive:false });
+        window.addEventListener('resize', () => applyLimit(false));
+      }
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Reviews Grid",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#B75468" },
+    { "type": "color", "id": "card_text", "label": "Card text", "default": "#FFFFFF" },
+
+    { "type": "color", "id": "star_color", "label": "Star color", "default": "#F9DF6D" },
+
+    { "type": "color", "id": "name_color", "label": "Reviewer name color", "default": "#FFFFFF" },
+    { "type": "range", "id": "name_size", "min": 12, "max": 30, "step": 1, "unit": "px", "label": "Reviewer name size", "default": 18 },
+
+    { "type": "range", "id": "cols_desktop", "min": 2, "max": 5, "step": 1, "label": "Columns (desktop)", "default": 4 },
+    { "type": "range", "id": "cols_tablet",  "min": 1, "max": 4, "step": 1, "label": "Columns (tablet)",  "default": 2 },
+    { "type": "range", "id": "cols_mobile",  "min": 1, "max": 3, "step": 1, "label": "Columns (mobile)",  "default": 1 },
+
+    { "type": "header", "content": "Rows & Load more" },
+    { "type": "range", "id": "rows_initial", "min": 1, "max": 10, "step": 1, "label": "Rows visible initially", "default": 2 },
+    { "type": "range", "id": "rows_per_click", "min": 1, "max": 5, "step": 1, "label": "Rows per click", "default": 1 },
+    { "type": "checkbox", "id": "show_view_more", "label": "Show bottom button", "default": true },
+    { "type": "text", "id": "view_more_label", "label": "Bottom button label", "default": "View More" },
+    { "type": "url", "id": "view_more_link", "label": "Bottom button link (used when internal loader is off)" },
+    { "type": "checkbox", "id": "view_more_new_tab", "label": "Open bottom button in new tab", "default": false },
+    { "type": "checkbox", "id": "view_more_internal", "label": "Use button to load more rows (instead of link)", "default": true },
+
+    { "type": "header", "content": "Card button styles" },
+    { "type": "color", "id": "card_btn_bg", "label": "Card button background", "default": "#E8AEB8" },
+    { "type": "color", "id": "card_btn_text", "label": "Card button text", "default": "#2E2E2E" },
+    { "type": "color", "id": "card_btn_bg_hover", "label": "Card button background (hover)", "default": "#D99CA8" },
+    { "type": "color", "id": "card_btn_text_hover", "label": "Card button text (hover)", "default": "#2E2E2E" },
+    { "type": "range", "id": "card_btn_px", "min": 6, "max": 40, "step": 1, "unit": "px", "label": "Card button padding X", "default": 22 },
+    { "type": "range", "id": "card_btn_py", "min": 4, "max": 28, "step": 1, "unit": "px", "label": "Card button padding Y", "default": 12 },
+    { "type": "range", "id": "card_btn_radius", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Card button radius", "default": 99 },
+
+    { "type": "header", "content": "Bottom CTA button styles" },
+    { "type": "color", "id": "cta_btn_bg", "label": "CTA button background", "default": "#E8AEB8" },
+    { "type": "color", "id": "cta_btn_text", "label": "CTA button text", "default": "#2E2E2E" },
+    { "type": "color", "id": "cta_btn_bg_hover", "label": "CTA button background (hover)", "default": "#D99CA8" },
+    { "type": "color", "id": "cta_btn_text_hover", "label": "CTA button text (hover)", "default": "#2E2E2E" },
+    { "type": "range", "id": "cta_btn_px", "min": 6, "max": 40, "step": 1, "unit": "px", "label": "CTA button padding X", "default": 26 },
+    { "type": "range", "id": "cta_btn_py", "min": 4, "max": 28, "step": 1, "unit": "px", "label": "CTA button padding Y", "default": 12 },
+    { "type": "range", "id": "cta_btn_radius", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "CTA button radius", "default": 99 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Kawaii Review card",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Reviewer name", "default": "Anna Silverman" },
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "label": "Rating", "default": 5 },
+        { "type": "textarea", "id": "text", "label": "Review text", "default": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together." },
+        { "type": "text", "id": "cta_label", "label": "Card button label", "default": "Read More" },
+        { "type": "url", "id": "cta_link", "label": "Card button link" },
+        { "type": "checkbox", "id": "cta_new_tab", "label": "Open card button in new tab", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Kawaii Reviews Grid" }]
+}
+{% endschema %}

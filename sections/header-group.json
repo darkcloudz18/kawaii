@@ -1,0 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "top_wave_bar_LhKiwA": {
+      "type": "top-wave-bar",
+      "custom_css": [
+        "h3 {color: #fff; font-size: 15px; padding-bottom: 10px;}"
+      ],
+      "name": "Top Wave Bar",
+      "settings": {
+        "heading": "Welcome to Our World, We’re Happy That You’re Here.",
+        "subtext": "",
+        "show_button": false,
+        "button_label": "Shop now",
+        "button_link": "",
+        "characters_height": 60,
+        "max_width": "standard",
+        "text_align": "center",
+        "pad_y": 10,
+        "pad_y_mobile": 20,
+        "bg_color": "#b3cc57",
+        "wave_color": "#ffffff",
+        "show_bottom_border": false,
+        "border_color": "rgba(0,0,0,0)",
+        "wave_style": "kawaii_soft",
+        "wave_flip": false,
+        "wave_height": 108,
+        "wave_height_mobile": 68
+      }
+    },
+    "header": {
+      "type": "header",
+      "custom_css": [
+        "h2:not(.cart-notification__heading) {font-size: 52px !important; font-weight: 400 !important;}"
+      ],
+      "settings": {
+        "logo_video": "",
+        "video_logo_width": 300,
+        "video_logo_width_mobile": 150,
+        "logo_position": "top-center",
+        "mobile_logo_position": "center",
+        "social_icon_size": 40,
+        "menu": "desktop-menu",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_customer_avatar": true,
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "top_wave_bar_LhKiwA",
+    "header"
+  ]
+}

@@ -1,0 +1,304 @@
+{% comment %}
+  LO — Small Team With Big Hearts
+  • Background with optional stripes, images (desktop + mobile), color + overlay
+  • Left rounded image with aspect ratio control
+  • Right text: heading + body
+  • Fully responsive: grid → stack on mobile
+  • Many style controls (padding, max width, colors, radius, shadow)
+{% endcomment %}
+
+<section
+  id="lo-small-team-{{ section.id }}"
+  class="lo-small-team color-{{ section.settings.color_scheme }} gradient {% if section.settings.desktop_order == 'text-left' %}order-text-left{% endif %}"
+  role="region"
+  aria-label="{{ section.settings.a11y_label | escape | default: 'About section' }}"
+>
+  {%- style -%}
+  #lo-small-team-{{ section.id }}{
+    /* Background tokens */
+    --bg-color: {{ section.settings.bg_color }};
+    --overlay: {{ section.settings.overlay_color }};
+    --overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    --pad-x: {% if section.settings.full_width %}0{% else %}{{ section.settings.pad_x }}px{% endif %};
+    --pad-y: {{ section.settings.pad_y }}px;
+    --wrap-max: {% if section.settings.full_width %}100%{% else %}{{ section.settings.max_width }}px{% endif %};
+
+    /* Image card tokens */
+    --thumb-radius: {{ section.settings.thumb_radius }}px;
+    --thumb-shadow: {% if section.settings.thumb_shadow %}0 10px 30px rgba(0,0,0,.12){% else %}none{% endif %};
+
+    /* Typography tokens */
+    --title-size: clamp(24px, 3vw, {{ section.settings.title_size }}px);
+    --body-size: clamp(15px, 1.6vw, {{ section.settings.body_size }}px);
+    --title-color: {{ section.settings.title_color }};
+    --body-color: {{ section.settings.body_color }};
+  }
+
+  #lo-small-team-{{ section.id }} .lo-bg{
+    position: relative;
+    isolation: isolate;
+    background-color: var(--bg-color);
+    {% if section.settings.bg_image != blank %}
+      background-image: url({{ section.settings.bg_image | image_url: width: 2200 }});
+      background-size: {{ section.settings.bg_size }};
+      background-position: {{ section.settings.bg_position }};
+      background-repeat: {{ section.settings.bg_repeat }};
+    {% endif %}
+    {% if section.settings.enable_stripes %}
+      background-image:
+        {% if section.settings.bg_image != blank %}url({{ section.settings.bg_image | image_url: width: 2200 }}),{% endif %}
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent {{ section.settings.stripe_spacing }}px,
+          {{ section.settings.stripe_color }} {{ section.settings.stripe_spacing }}px,
+          {{ section.settings.stripe_color }} calc({{ section.settings.stripe_spacing }}px + {{ section.settings.stripe_width }}px)
+        );
+    {% endif %}
+  }
+  @media (max-width: 749px){
+    #lo-small-team-{{ section.id }} .lo-bg{
+      {% if section.settings.bg_image_mobile != blank %}
+        background-image: url({{ section.settings.bg_image_mobile | image_url: width: 1200 }});
+      {% endif %}
+      background-size: {{ section.settings.bg_size_mobile }};
+      background-position: {{ section.settings.bg_position_mobile }};
+      {% if section.settings.enable_stripes %}
+        background-image:
+          {% if section.settings.bg_image_mobile != blank %}url({{ section.settings.bg_image_mobile | image_url: width: 1200 }}),{% endif %}
+          repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent {{ section.settings.stripe_spacing }}px,
+            {{ section.settings.stripe_color }} {{ section.settings.stripe_spacing }}px,
+            {{ section.settings.stripe_color }} calc({{ section.settings.stripe_spacing }}px + {{ section.settings.stripe_width }}px)
+          );
+      {% endif %}
+    }
+  }
+
+  #lo-small-team-{{ section.id }} .lo-wrap{
+  position: relative;
+  z-index: 1; /* content above overlay */
+}
+
+/* render overlay only under content */
+{% if section.settings.overlay_opacity > 0 and section.settings.bg_image != blank or section.settings.bg_image_mobile != blank %}
+#lo-small-team-{{ section.id }} .lo-bg::after{
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--overlay);
+  opacity: var(--overlay-opacity);
+  z-index: 0;        /* sits under .lo-wrap */
+  pointer-events: none;
+}
+{% endif %}
+
+  #lo-small-team-{{ section.id }} .lo-bg::after{
+    content: "";
+    position: absolute; inset: 0;
+    background: var(--overlay);
+    opacity: var(--overlay-opacity);
+    pointer-events: none;
+  }
+
+  #lo-small-team-{{ section.id }} .lo-wrap{
+    position: relative;
+    max-width: var(--wrap-max);
+    margin: 0 auto;
+    padding: var(--pad-y) var(--pad-x);
+  }
+
+  #lo-small-team-{{ section.id }} .lo-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: {{ section.settings.gap }}px;
+    align-items: center;
+  }
+
+  @media (min-width: 990px){
+    /* Image on left (default) - image column is smaller */
+    #lo-small-team-{{ section.id }} .lo-grid{
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    /* Text on left - reverse the column sizes so image stays same size */
+    #lo-small-team-{{ section.id }}.order-text-left .lo-grid{
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    #lo-small-team-{{ section.id }}.order-text-left .lo-media{ order: 2; }
+    #lo-small-team-{{ section.id }}.order-text-left .lo-copy{  order: 1; }
+  }
+  @media (max-width: 989px){
+    #lo-small-team-{{ section.id }} .lo-grid{
+      grid-template-columns: 1fr;
+      {% if section.settings.stack_order == 'image-first' %}
+        /* image then text */
+      {% else %}
+        /* text then image */
+      {% endif %}
+    }
+    {% if section.settings.stack_order == 'text-first' %}
+      #lo-small-team-{{ section.id }} .lo-media{ order: 2; }
+      #lo-small-team-{{ section.id }} .lo-copy{ order: 1; }
+    {% endif %}
+  }
+
+  /* Rounded-square media card */
+  #lo-small-team-{{ section.id }} .lo-media{
+    width: 100%;
+    aspect-ratio: {{ section.settings.ar_w }} / {{ section.settings.ar_h }};
+    border-radius: var(--thumb-radius);
+    box-shadow: var(--thumb-shadow);
+    overflow: hidden;
+  }
+
+  #lo-small-team-{{ section.id }} .lo-media img{
+    width: 100%; height: 100%;
+    object-fit: {{ section.settings.object_fit }};
+    object-position: {{ section.settings.object_position }};
+    display: block;
+  }
+
+  /* Copy */
+  #lo-small-team-{{ section.id }} .lo-copy{
+    text-align: {{ section.settings.text_align }};
+  }
+  #lo-small-team-{{ section.id }} .lo-title{
+    margin: 0 0 16px 0;
+    font-size: var(--title-size);
+    line-height: 1.25;
+    color: var(--title-color);
+    font-weight: {{ section.settings.title_weight }};
+    letter-spacing: -0.5px;
+  }
+  #lo-small-team-{{ section.id }} .lo-body{
+    margin: 0;
+    font-size: var(--body-size);
+    line-height: 1.75;
+    color: var(--body-color);
+  }
+  {%- endstyle -%}
+
+  <div class="lo-bg">
+    <div class="lo-wrap">
+      <div class="lo-grid">
+        <div class="lo-media">
+          {%- if section.settings.image != blank -%}
+            {{ section.settings.image
+              | image_url: width: 1600
+              | image_tag:
+                widths: '400,600,800,1200,1600',
+                alt: section.settings.image.alt | escape
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+
+        <div class="lo-copy">
+          {%- if section.settings.title != blank -%}
+            <h2 class="lo-title">{{ section.settings.title | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.body != blank -%}
+            <div class="lo-body rte">{{ section.settings.body }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Image Text",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "a11y_label", "label": "ARIA label", "default": "About section" },
+
+    { "type": "header", "content": "Background" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#FFF5F7" },
+    { "type": "checkbox", "id": "enable_stripes", "label": "Enable horizontal stripes", "default": true },
+    { "type": "color", "id": "stripe_color", "label": "Stripe color", "default": "#FFE8ED" },
+    { "type": "range", "id": "stripe_spacing", "label": "Stripe spacing (px)", "min": 10, "max": 100, "step": 2, "default": 40 },
+    { "type": "range", "id": "stripe_width", "label": "Stripe width (px)", "min": 1, "max": 10, "step": 1, "default": 3 },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image (desktop)" },
+    { "type": "image_picker", "id": "bg_image_mobile", "label": "Background image (mobile)" },
+    { "type": "select", "id": "bg_size", "label": "Background size (desktop)", "default": "cover", "options": [
+      { "value": "cover", "label": "Cover" },
+      { "value": "contain", "label": "Contain" }
+    ]},
+    { "type": "select", "id": "bg_size_mobile", "label": "Background size (mobile)", "default": "cover", "options": [
+      { "value": "cover", "label": "Cover" },
+      { "value": "contain", "label": "Contain" }
+    ]},
+    { "type": "text", "id": "bg_position", "label": "Background position (desktop)", "default": "center center" },
+    { "type": "text", "id": "bg_position_mobile", "label": "Background position (mobile)", "default": "center center" },
+    { "type": "select", "id": "bg_repeat", "label": "Background repeat", "default": "no-repeat", "options": [
+      { "value": "no-repeat", "label": "No repeat" },
+      { "value": "repeat", "label": "Repeat" }
+    ]},
+    { "type": "color", "id": "overlay_color", "label": "Overlay color", "default": "#ffffff" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity (%)", "min": 0, "max": 100, "step": 5, "default": 0 },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "full_width", "label": "Enable full width (no side padding)", "default": false },
+    { "type": "select", "id": "desktop_order", "label": "Desktop layout", "default": "image-left",
+  "options": [
+    { "value": "image-left", "label": "Image on left, text on right" },
+    { "value": "text-left",  "label": "Text on left, image on right" }
+  ]
+},
+    { "type": "range", "id": "max_width", "label": "Content max width (px)", "min": 800, "max": 1600, "step": 20, "default": 1400, "info": "Ignored when full width is enabled" },
+    { "type": "range", "id": "gap", "label": "Column gap (px)", "min": 8, "max": 120, "step": 2, "default": 60 },
+    { "type": "range", "id": "pad_x", "label": "Padding X (px)", "min": 0, "max": 80, "step": 2, "default": 40, "info": "Ignored when full width is enabled" },
+    { "type": "range", "id": "pad_y", "label": "Padding Y (px)", "min": 12, "max": 160, "step": 4, "default": 80 },
+    { "type": "select", "id": "stack_order", "label": "Mobile stack order", "default": "image-first", "options": [
+      { "value": "image-first", "label": "Image then text" },
+      { "value": "text-first", "label": "Text then image" }
+    ]},
+
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "range", "id": "ar_w", "label": "Aspect ratio – width", "min": 1, "max": 3, "step": 1, "default": 1 },
+    { "type": "range", "id": "ar_h", "label": "Aspect ratio – height", "min": 1, "max": 3, "step": 1, "default": 1 },
+    { "type": "select", "id": "object_fit", "label": "Image fit", "default": "cover", "options": [
+      { "value": "cover", "label": "Cover" },
+      { "value": "contain", "label": "Contain" }
+    ]},
+    { "type": "text", "id": "object_position", "label": "Image focal position", "default": "center" },
+    { "type": "range", "id": "thumb_radius", "label": "Corner radius (px)", "min": 0, "max": 48, "step": 1, "default": 24 },
+    { "type": "checkbox", "id": "thumb_shadow", "label": "Enable soft shadow", "default": true },
+
+    { "type": "header", "content": "Text Content" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "A Small Team with Big Hearts" },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Hi there! We’re a tiny team of dreamers, artists, colorists, editors, and storytellers, all brought together by one simple wish: to sprinkle a bit of calm and happiness through art.</p>" },
+    { "type": "select", "id": "text_align", "label": "Text alignment", "default": "left", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "right", "label": "Right" }
+    ]},
+    { "type": "range", "id": "title_size", "label": "Max heading size (px)", "min": 20, "max": 56, "step": 1, "default": 38 },
+    { "type": "range", "id": "body_size", "label": "Max body size (px)", "min": 12, "max": 22, "step": 1, "default": 17 },
+    { "type": "select", "id": "title_weight", "label": "Heading weight", "default": "800", "options": [
+       { "value": "400", "label": "Normal (400)" },
+      { "value": "500", "label": "Semibold (500)" },
+      { "value": "700", "label": "Bold (700)" },
+      { "value": "800", "label": "Extra Bold (800)" }
+    ]},
+    { "type": "color", "id": "title_color", "label": "Heading color", "default": "#B8305D" },
+    { "type": "color", "id": "body_color", "label": "Body color", "default": "#4A4A4A" },
+
+    { "type": "header", "content": "Theme" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Image Text",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

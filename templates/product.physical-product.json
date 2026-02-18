@@ -1,0 +1,218 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "klaviyo_reviews_average_rating_DEzkrQ": {
+          "type": "shopify://apps/klaviyo-reviews/blocks/average-rating/db20e365-d984-4ac4-9655-e1588d951ca9",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "custom_liquid_zXK3g8": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "{% liquid\n  assign amazon_url = product.metafields.custom.amazon_pdp_url\n%}\n\n{% if amazon_url != blank %}\n  <a\n    href=\"{{ amazon_url }}\"\n    class=\"button button--full-width\"\n    target=\"_blank\"\n    rel=\"noopener nofollow sponsored\"\n    style=\"margin-top:0.5rem\"\n  >\n    Buy physical copy\n  </a>\n{% endif %}"
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "description",
+        "klaviyo_reviews_average_rating_DEzkrQ",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "custom_liquid_zXK3g8",
+        "share"
+      ],
+      "custom_css": [
+        ".shopify-payment-button__button--unbranded,.shopify-payment-button__button {color: #000000 !important;}",
+        ".shopify-payment-button__button--unbranded,.shopify-payment-button__button {background-color: #000000 !important; color: #ffffff !important;}"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-2",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "kawaii_product_details_QEr4ip": {
+      "type": "kawaii-product-details",
+      "name": "Kawaii Product Gallery",
+      "settings": {
+        "a11y_label": "Product details",
+        "metafield_namespace": "custom",
+        "metafield_key": "physical_product_images",
+        "heading": "",
+        "heading_size": 32,
+        "heading_weight": "700",
+        "heading_align": "center",
+        "heading_color": "#4a4a4a",
+        "heading_spacing": 40,
+        "layout": "grid",
+        "columns_desktop": 1,
+        "columns_mobile": "1",
+        "stack_max_width": 800,
+        "gap": 24,
+        "max_width": 1200,
+        "pad_x": 40,
+        "pad_y": 60,
+        "image_radius": 16,
+        "image_shadow": true,
+        "image_border": 0,
+        "border_color": "#dddddd",
+        "image_bg": "",
+        "image_padding": 0,
+        "show_captions": false,
+        "caption_size": 14,
+        "caption_color": "#666666",
+        "bg_color": "#ffffff",
+        "color_scheme": ""
+      }
+    },
+    "17597438909e4cc934": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "custom_css": [
+        "h2 {text-align: center;}"
+      ],
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h1",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "kawaii_recently_viewed_NFHVDA": {
+      "type": "kawaii-recently-viewed",
+      "name": "Kawaii Recently Viewed",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Recently viewed",
+        "empty_text": "Start exploring and your recently viewed goodies will show up here.",
+        "cols_desktop": 4,
+        "cols_mobile": 2,
+        "grid_gap": 10,
+        "limit": 8,
+        "exclude_current": true,
+        "card_bg": "#ffffff",
+        "card_radius": 12,
+        "card_padding": 10,
+        "title_color": "#2e2e2e",
+        "meta_color": "#7a7a7a",
+        "price_color": "#2e2e2e",
+        "card_shadow": true,
+        "image_fit": "contain",
+        "image_ratio": "1/1",
+        "image_width": 600,
+        "show_vendor": false,
+        "show_price": true,
+        "enable_slider": false,
+        "storage_key": "ks_recently_viewed",
+        "ttl_days": 30
+      }
+    },
+    "1761380887be9ef922": {
+      "type": "apps",
+      "blocks": {
+        "klaviyo_reviews_product_reviews_7dhTeD": {
+          "type": "shopify://apps/klaviyo-reviews/blocks/product-reviews/db20e365-d984-4ac4-9655-e1588d951ca9",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "klaviyo_reviews_product_reviews_7dhTeD"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "kawaii_product_details_QEr4ip",
+    "17597438909e4cc934",
+    "related-products",
+    "kawaii_recently_viewed_NFHVDA",
+    "1761380887be9ef922"
+  ]
+}

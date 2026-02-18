@@ -1,0 +1,872 @@
+{% comment %}
+  Kawaii Video Section
+  Display video with custom thumbnail and play button
+{% endcomment %}
+
+<section class="kawaii-video-section-{{ section.id }}">
+  <style>
+    .kawaii-video-section-{{ section.id }} {
+      padding: {{ section.settings.padding_top }}px {{ section.settings.padding_side }}px {{ section.settings.padding_bottom }}px;
+      background-color: {{ section.settings.section_bg }};
+    }
+
+    .kawaii-video-section-{{ section.id }} .video-wrapper {
+      max-width: {{ section.settings.max_width }}px;
+      margin: 0 auto;
+    }
+
+    .kawaii-video-section-{{ section.id }} .video-container {
+      position: relative;
+      width: 100%;
+      max-width: {{ section.settings.video_width }}px;
+      {% if section.settings.use_viewport_height %}
+      height: {{ section.settings.viewport_height }}vh;
+      {% elsif section.settings.auto_height %}
+      aspect-ratio: {{ section.settings.aspect_ratio }};
+      {% else %}
+      height: {{ section.settings.video_height }}px;
+      {% endif %}
+      margin: 0 auto;
+      background-color: transparent;
+      border-radius: {{ section.settings.border_radius }}px;
+      overflow: hidden;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    .kawaii-video-section-{{ section.id }} video,
+    .kawaii-video-section-{{ section.id }} iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1.02);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: block;
+      border-radius: {{ section.settings.border_radius }}px;
+      {% if section.settings.video_shadow %}
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      {% endif %}
+    }
+
+    /* Center video controls */
+    .kawaii-video-section-{{ section.id }} video::-webkit-media-controls-panel {
+      width: auto;
+      max-width: 500px;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+
+    .kawaii-video-section-{{ section.id }} video::-webkit-media-controls-enclosure {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .kawaii-video-section-{{ section.id }} .video-thumbnail {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1.02);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      transition: opacity 0.3s ease;
+      border-radius: {{ section.settings.border_radius }}px;
+      border: none;
+      outline: none;
+    }
+
+    .kawaii-video-section-{{ section.id }} .video-thumbnail.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .kawaii-video-section-{{ section.id }} .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.3s ease;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .kawaii-video-section-{{ section.id }} .play-button:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .kawaii-video-section-{{ section.id }} .play-button.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .kawaii-video-section-{{ section.id }} .play-button-circle {
+      width: {{ section.settings.play_btn_size }}px;
+      height: {{ section.settings.play_btn_size }}px;
+      {% if section.settings.show_play_btn_bg %}
+      background-color: {{ section.settings.play_btn_bg }};
+      {% else %}
+      background-color: transparent;
+      {% endif %}
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      {% if section.settings.play_btn_shadow and section.settings.show_play_btn_bg %}
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      {% endif %}
+    }
+
+    .kawaii-video-section-{{ section.id }} .play-button-circle svg {
+      width: {{ section.settings.play_icon_size }}px;
+      height: {{ section.settings.play_icon_size }}px;
+      fill: {{ section.settings.play_icon_color }};
+      margin-left: 4px;
+    }
+
+    {% if section.settings.custom_play_icon != blank %}
+    .kawaii-video-section-{{ section.id }} .play-button-custom {
+      width: {{ section.settings.play_btn_size }}px;
+      height: {{ section.settings.play_btn_size }}px;
+    }
+
+    .kawaii-video-section-{{ section.id }} .play-button-custom img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    {% endif %}
+
+    /* Heading styles */
+    .kawaii-video-section-{{ section.id }} .video-heading {
+      text-align: {{ section.settings.heading_alignment }};
+      margin-bottom: {{ section.settings.heading_spacing }}px;
+    }
+
+    .kawaii-video-section-{{ section.id }} .video-heading h2 {
+      color: {{ section.settings.heading_color }};
+      font-size: {{ section.settings.heading_size }}px;
+      font-weight: {{ section.settings.heading_weight }};
+      margin: 0 0 8px 0;
+    }
+
+    .kawaii-video-section-{{ section.id }} .video-heading p {
+      color: {{ section.settings.subheading_color }};
+      font-size: {{ section.settings.subheading_size }}px;
+      margin: 0;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 767px) {
+      .kawaii-video-section-{{ section.id }} {
+        padding: {{ section.settings.mobile_padding_top }}px {{ section.settings.mobile_padding_side }}px {{ section.settings.mobile_padding_bottom }}px;
+      }
+
+      {% unless section.settings.auto_height or section.settings.use_viewport_height %}
+      .kawaii-video-section-{{ section.id }} .video-container {
+        height: {{ section.settings.mobile_video_height }}px;
+      }
+      {% endunless %}
+
+      .kawaii-video-section-{{ section.id }} video,
+      .kawaii-video-section-{{ section.id }} iframe,
+      .kawaii-video-section-{{ section.id }} .video-thumbnail {
+        border-radius: {{ section.settings.border_radius }}px !important;
+      }
+
+      .kawaii-video-section-{{ section.id }} .play-button-circle {
+        width: {{ section.settings.mobile_play_btn_size }}px;
+        height: {{ section.settings.mobile_play_btn_size }}px;
+      }
+
+      .kawaii-video-section-{{ section.id }} .play-button-circle svg {
+        width: {{ section.settings.mobile_play_icon_size }}px;
+        height: {{ section.settings.mobile_play_icon_size }}px;
+      }
+
+      {% if section.settings.custom_play_icon != blank %}
+      .kawaii-video-section-{{ section.id }} .play-button-custom {
+        width: {{ section.settings.mobile_play_btn_size }}px;
+        height: {{ section.settings.mobile_play_btn_size }}px;
+      }
+      {% endif %}
+
+      .kawaii-video-section-{{ section.id }} .video-heading h2 {
+        font-size: {{ section.settings.mobile_heading_size }}px;
+      }
+
+      .kawaii-video-section-{{ section.id }} .video-heading p {
+        font-size: {{ section.settings.mobile_subheading_size }}px;
+      }
+    }
+  </style>
+
+  <div class="video-wrapper">
+    {% if section.settings.heading != blank or section.settings.subheading != blank %}
+    <div class="video-heading">
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.subheading != blank %}
+        <p>{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="video-container" data-section-id="{{ section.id }}">
+      {% case section.settings.video_type %}
+        {% when 'hosted' %}
+          {% if section.settings.video_file != blank %}
+            <video
+              id="video-{{ section.id }}"
+              {% if section.settings.show_controls %}controls{% endif %}
+              {% if section.settings.autoplay %}autoplay{% endif %}
+              {% if section.settings.loop %}loop{% endif %}
+              {% if section.settings.muted or section.settings.autoplay %}muted{% endif %}
+              playsinline
+              preload="metadata"
+              {% if section.settings.thumbnail == blank and section.settings.video_file.preview_image %}
+                poster="{{ section.settings.video_file.preview_image | image_url: width: 1920 }}"
+              {% endif %}
+            >
+              {{ section.settings.video_file | video_tag }}
+            </video>
+          {% endif %}
+
+        {% when 'url' %}
+          {% if section.settings.video_url != blank %}
+            {% comment %}Note: video_url accepts external URLs which cannot use asset_url filters{% endcomment %}
+            <video
+              id="video-{{ section.id }}"
+              {% if section.settings.show_controls %}controls{% endif %}
+              {% if section.settings.autoplay %}autoplay{% endif %}
+              {% if section.settings.loop %}loop{% endif %}
+              {% if section.settings.muted or section.settings.autoplay %}muted{% endif %}
+              playsinline
+              preload="metadata"
+            >
+              <source src="{{ section.settings.video_url | escape }}" type="video/mp4">
+            </video>
+          {% endif %}
+
+        {% when 'youtube' %}
+          {% if section.settings.youtube_url != blank %}
+            {% assign youtube_id = section.settings.youtube_url | split: 'v=' | last | split: '&' | first %}
+            {% if section.settings.youtube_url contains 'youtu.be' %}
+              {% assign youtube_id = section.settings.youtube_url | split: 'youtu.be/' | last | split: '?' | first %}
+            {% endif %}
+            <iframe
+              id="video-{{ section.id }}"
+              src="https://www.youtube.com/embed/{{ youtube_id }}?enablejsapi=1&rel=0{% if section.settings.autoplay %}&autoplay=1&mute=1{% endif %}{% if section.settings.loop %}&loop=1&playlist={{ youtube_id }}{% endif %}"
+              title="YouTube video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {% endif %}
+
+        {% when 'vimeo' %}
+          {% if section.settings.vimeo_url != blank %}
+            {% assign vimeo_id = section.settings.vimeo_url | split: 'vimeo.com/' | last | split: '?' | first | split: '/' | first %}
+            <iframe
+              id="video-{{ section.id }}"
+              src="https://player.vimeo.com/video/{{ vimeo_id }}?{% if section.settings.autoplay %}autoplay=1&muted=1{% endif %}{% if section.settings.loop %}&loop=1{% endif %}"
+              title="Vimeo video player"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {% endif %}
+      {% endcase %}
+
+      {% unless section.settings.autoplay %}
+        {% if section.settings.thumbnail != blank %}
+          <img
+            class="video-thumbnail"
+            srcset="{{ section.settings.thumbnail | image_url: width: 480 }} 480w,
+                    {{ section.settings.thumbnail | image_url: width: 768 }} 768w,
+                    {{ section.settings.thumbnail | image_url: width: 1200 }} 1200w,
+                    {{ section.settings.thumbnail | image_url: width: 1920 }} 1920w"
+            sizes="(max-width: 768px) 100vw, {{ section.settings.video_width }}px"
+            src="{{ section.settings.thumbnail | image_url: width: 1200 }}"
+            alt="{{ section.settings.thumbnail.alt | default: 'Video thumbnail' }}"
+            width="{{ section.settings.thumbnail.width | default: 1200 }}"
+            height="{{ section.settings.thumbnail.height | default: 675 }}"
+            fetchpriority="high"
+            loading="eager"
+          >
+        {% endif %}
+
+        <button class="play-button" aria-label="Play video">
+          {% if section.settings.custom_play_icon != blank %}
+            <div class="play-button-custom">
+              <img src="{{ section.settings.custom_play_icon | image_url: width: 200 }}" alt="Play">
+            </div>
+          {% else %}
+            <div class="play-button-circle">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+          {% endif %}
+        </button>
+      {% endunless %}
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    const section = document.querySelector('.kawaii-video-section-{{ section.id }}');
+    const container = section.querySelector('.video-container');
+    const playBtn = container.querySelector('.play-button');
+    const thumbnail = container.querySelector('.video-thumbnail');
+    const video = container.querySelector('video');
+    const iframe = container.querySelector('iframe');
+
+    // Click to play/pause video (works when controls are hidden)
+    if (video) {
+      video.addEventListener('click', function() {
+        if (video.paused) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+    }
+
+    if (!playBtn) return;
+
+    playBtn.addEventListener('click', function() {
+      // Hide thumbnail and play button
+      if (thumbnail) thumbnail.classList.add('hidden');
+      playBtn.classList.add('hidden');
+
+      // Play the video
+      if (video) {
+        {% unless section.settings.muted %}
+        video.muted = false;
+        {% endunless %}
+        video.play();
+      }
+
+      // For YouTube/Vimeo, we need to reload iframe with autoplay
+      if (iframe) {
+        let src = iframe.src;
+        if (src.includes('youtube.com')) {
+          if (!src.includes('autoplay=1')) {
+            src += (src.includes('?') ? '&' : '?') + 'autoplay=1';
+          }
+          {% unless section.settings.muted %}
+          src = src.replace('mute=1', 'mute=0');
+          {% endunless %}
+        } else if (src.includes('vimeo.com')) {
+          if (!src.includes('autoplay=1')) {
+            src += (src.includes('?') ? '&' : '?') + 'autoplay=1';
+          }
+          {% unless section.settings.muted %}
+          src = src.replace('muted=1', 'muted=0');
+          {% endunless %}
+        }
+        iframe.src = src;
+      }
+    });
+
+    // Optional: Show thumbnail again when video ends
+    if (video && {{ section.settings.show_thumbnail_on_end | json }}) {
+      video.addEventListener('ended', function() {
+        if (thumbnail) thumbnail.classList.remove('hidden');
+        playBtn.classList.remove('hidden');
+      });
+    }
+  })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Video",
+  "tag": "section",
+  "class": "kawaii-video-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Video Source"
+    },
+    {
+      "type": "select",
+      "id": "video_type",
+      "label": "Video type",
+      "options": [
+        { "value": "hosted", "label": "Shopify hosted video" },
+        { "value": "url", "label": "Video URL (MP4)" },
+        { "value": "youtube", "label": "YouTube" },
+        { "value": "vimeo", "label": "Vimeo" }
+      ],
+      "default": "hosted"
+    },
+    {
+      "type": "video",
+      "id": "video_file",
+      "label": "Video file",
+      "info": "Upload a video file (for Shopify hosted)"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL",
+      "info": "Direct link to MP4 file"
+    },
+    {
+      "type": "text",
+      "id": "youtube_url",
+      "label": "YouTube URL",
+      "info": "e.g. https://www.youtube.com/watch?v=xxxxx"
+    },
+    {
+      "type": "text",
+      "id": "vimeo_url",
+      "label": "Vimeo URL",
+      "info": "e.g. https://vimeo.com/xxxxx"
+    },
+    {
+      "type": "header",
+      "content": "Thumbnail"
+    },
+    {
+      "type": "image_picker",
+      "id": "thumbnail",
+      "label": "Thumbnail image",
+      "info": "Custom thumbnail displayed before video plays"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnail_on_end",
+      "label": "Show thumbnail when video ends",
+      "default": false,
+      "info": "Only works for hosted videos"
+    },
+    {
+      "type": "header",
+      "content": "Video Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": false,
+      "info": "Video will be muted when autoplay is enabled"
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop video",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "muted",
+      "label": "Muted",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_controls",
+      "label": "Show video controls",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Video Size"
+    },
+    {
+      "type": "range",
+      "id": "video_width",
+      "label": "Max width",
+      "min": 300,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_height",
+      "label": "Auto height (use aspect ratio)",
+      "default": true,
+      "info": "When enabled, height adjusts automatically based on aspect ratio"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Aspect ratio",
+      "options": [
+        { "value": "16/9", "label": "16:9 (Widescreen)" },
+        { "value": "4/3", "label": "4:3 (Standard)" },
+        { "value": "3/2", "label": "3:2" },
+        { "value": "2/1", "label": "2:1 (Ultra Wide)" },
+        { "value": "3/1", "label": "3:1 (Banner)" },
+        { "value": "1/1", "label": "1:1 (Square)" },
+        { "value": "9/16", "label": "9:16 (Portrait)" },
+        { "value": "3/4", "label": "3:4 (Portrait)" },
+        { "value": "2/3", "label": "2:3 (Portrait)" },
+        { "value": "21/9", "label": "21:9 (Cinematic)" }
+      ],
+      "default": "16/9",
+      "info": "Only used when auto height is enabled"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_viewport_height",
+      "label": "Use viewport height",
+      "default": false,
+      "info": "Height based on screen size instead of aspect ratio"
+    },
+    {
+      "type": "range",
+      "id": "viewport_height",
+      "label": "Viewport height (%)",
+      "min": 25,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 75,
+      "info": "75% = 3/4 of screen height"
+    },
+    {
+      "type": "range",
+      "id": "video_height",
+      "label": "Fixed height (Desktop)",
+      "min": 200,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 500,
+      "info": "Only used when auto height is disabled"
+    },
+    {
+      "type": "range",
+      "id": "mobile_video_height",
+      "label": "Fixed height (Mobile)",
+      "min": 150,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 300,
+      "info": "Only used when auto height is disabled"
+    },
+    {
+      "type": "header",
+      "content": "Play Button Style"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_play_icon",
+      "label": "Custom play button image",
+      "info": "Upload custom play button (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_play_btn_bg",
+      "label": "Show circle background",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "play_btn_bg",
+      "label": "Play button background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "play_icon_color",
+      "label": "Play icon color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "play_btn_size",
+      "label": "Button size (Desktop)",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "play_icon_size",
+      "label": "Icon size (Desktop)",
+      "min": 14,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_play_btn_size",
+      "label": "Button size (Mobile)",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_play_icon_size",
+      "label": "Icon size (Mobile)",
+      "min": 12,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "play_btn_shadow",
+      "label": "Play button shadow",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Video Container Style"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width",
+      "min": 400,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "video_bg",
+      "label": "Video background",
+      "default": "transparent"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_shadow",
+      "label": "Enable shadow",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (Desktop)",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Heading size (Mobile)",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading size (Desktop)",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_subheading_size",
+      "label": "Subheading size (Mobile)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "label": "Space below heading",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_side",
+      "label": "Left/Right",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Section Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_side",
+      "label": "Left/Right",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Video",
+      "settings": {
+        "video_type": "hosted",
+        "video_width": 1200,
+        "auto_height": true,
+        "aspect_ratio": "16/9",
+        "play_btn_bg": "#FFFFFF",
+        "play_icon_color": "#000000",
+        "border_radius": 24
+      }
+    }
+  ]
+}
+{% endschema %}

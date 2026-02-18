@@ -1,0 +1,859 @@
+{% comment %}
+  Sprout Club Signup Section
+  Responsive section with Klaviyo or Shopify form integration
+{% endcomment %}
+
+<div class="sprout-club-section color-{{ section.settings.color_scheme }} gradient" style="
+  background-image: url('{{ section.settings.desktop_background_image | image_url: width: 1920 }}');
+  background-color: {{ section.settings.background_color }};
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px 20px;
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+  min-height: {{ section.settings.section_min_height | default: 600 }}px;
+">
+  <div class="sprout-club-container" style="max-width: {{ section.settings.max_width }}px; margin: 0 auto;">
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="sprout-club-heading" style="
+        color: {{ section.settings.heading_color }};
+        font-size: {{ section.settings.heading_size }}px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        line-height: 1.2;
+      ">
+        {{ section.settings.heading }}
+      </h2>
+    {%- endif -%}
+
+    {%- if section.settings.subtext != blank -%}
+      <div class="sprout-club-subtext" style="
+        color: {{ section.settings.subtext_color }};
+        font-size: {{ section.settings.subtext_size }}px;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      ">
+        {{ section.settings.subtext }}
+      </div>
+    {%- endif -%}
+
+    <div class="sprout-club-form-container" style="
+      background-color: {{ section.settings.form_background_color }};
+      padding: 40px;
+      border-radius: {{ section.settings.form_border_radius }}px;
+      max-width: 600px;
+      margin: {{ section.settings.form_margin_top }}px auto {{ section.settings.form_margin_bottom }}px auto;
+    ">
+
+      {%- if section.settings.form_type == 'klaviyo' -%}
+        {%- comment -%} Klaviyo Form Integration {%- endcomment -%}
+
+        {%- if section.settings.klaviyo_embed_code != blank -%}
+          {%- comment -%} Using Klaviyo Embed Code {%- endcomment -%}
+          <div class="klaviyo-embed-wrapper" id="klaviyo-embed-{{ section.id }}">
+            {{ section.settings.klaviyo_embed_code }}
+          </div>
+          {%- comment -%} Already Subscribed Message (hidden by default) {%- endcomment -%}
+          <div class="klaviyo-already-subscribed" id="klaviyo-subscribed-{{ section.id }}" style="display: none;">
+            <div class="subscribed-message" style="
+              text-align: center;
+              padding: 20px;
+            ">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px; color: {{ section.settings.already_subscribed_icon_color }};">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <h3 style="margin: 0 0 10px; font-size: 24px; font-weight: bold; color: {{ section.settings.already_subscribed_heading_color }};">{{ section.settings.already_subscribed_heading | default: "You're already subscribed!" }}</h3>
+              <p style="margin: 0; font-size: 16px; opacity: 0.9; color: {{ section.settings.already_subscribed_text_color }};">{{ section.settings.already_subscribed_text | default: "Thank you for being part of our Sprout Club! 🌱" }}</p>
+            </div>
+          </div>
+          {%- comment -%} Load Klaviyo script if not already loaded {%- endcomment -%}
+          <script async type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_forms.js"></script>
+        {%- elsif section.settings.klaviyo_form_id != blank and section.settings.klaviyo_api_key != blank -%}
+          {%- comment -%} Using Custom Form with API {%- endcomment -%}
+          <div class="klaviyo-form-embed" data-klaviyo-form-id="{{ section.settings.klaviyo_form_id }}">
+            <form class="sprout-klaviyo-form" data-form-id="{{ section.settings.klaviyo_form_id }}">
+              <input
+                type="email"
+                name="email"
+                placeholder="{{ section.settings.email_placeholder }}"
+                required
+                style="
+                  width: 100%;
+                  padding: 15px 20px;
+                  font-size: 16px;
+                  border: none;
+                  border-radius: 50px;
+                  margin-bottom: 15px;
+                  box-sizing: border-box;
+                  background-color: {{ section.settings.input_background_color }};
+                  color: {{ section.settings.input_text_color }};
+                  text-align: center;
+                "
+              >
+              <button
+                type="submit"
+                style="
+                  width: 100%;
+                  padding: 15px 20px;
+                  font-size: {{ section.settings.button_text_size }}px;
+                  font-weight: bold;
+                  color: {{ section.settings.button_text_color }};
+                  background-color: {{ section.settings.button_background_color }};
+                  border: none;
+                  border-radius: 50px;
+                  cursor: pointer;
+                  transition: opacity 0.3s ease;
+                "
+                onmouseover="this.style.opacity='0.8'"
+                onmouseout="this.style.opacity='1'"
+              >
+                {{ section.settings.button_text }}
+              </button>
+            </form>
+          </div>
+        {%- else -%}
+          {%- comment -%} Missing Klaviyo Configuration {%- endcomment -%}
+          <div style="color: #ffffff; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+            <p style="margin: 0;"><strong>⚠️ Klaviyo form not configured</strong></p>
+            <p style="margin: 10px 0 0; font-size: 14px;">Please add your Klaviyo embed code OR your List ID and API Key in the theme settings.</p>
+          </div>
+        {%- endif -%}
+
+      {%- else -%}
+        {%- comment -%} Shopify Customer Form {%- endcomment -%}
+        {% form 'customer' %}
+          {%- if form.errors -%}
+            <div class="form-errors" style="color: #d9534f; margin-bottom: 15px;">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          {%- if form.posted_successfully? -%}
+            <div class="form-success" style="color: #5cb85c; margin-bottom: 15px;">
+              {{ section.settings.success_message }}
+            </div>
+          {%- endif -%}
+
+          <input type="hidden" name="contact[tags]" value="newsletter">
+
+          <input
+            type="email"
+            name="contact[email]"
+            placeholder="{{ section.settings.email_placeholder }}"
+            required
+            style="
+              width: 100%;
+              padding: 15px 20px;
+              font-size: 16px;
+              border: none;
+              border-radius: 50px;
+              margin-bottom: 15px;
+              box-sizing: border-box;
+              background-color: {{ section.settings.input_background_color }};
+              color: {{ section.settings.input_text_color }};
+              text-align: center;
+            "
+          >
+
+          <button
+            type="submit"
+            style="
+              width: 100%;
+              padding: 15px 20px;
+              font-size: {{ section.settings.button_text_size }}px;
+              font-weight: bold;
+              color: {{ section.settings.button_text_color }};
+              background-color: {{ section.settings.button_background_color }};
+              border: none;
+              border-radius: 50px;
+              cursor: pointer;
+              transition: opacity 0.3s ease;
+            "
+            onmouseover="this.style.opacity='0.8'"
+            onmouseout="this.style.opacity='1'"
+          >
+            {{ section.settings.button_text }}
+          </button>
+        {% endform %}
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .sprout-club-section {
+    position: relative;
+    overflow: hidden;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-attachment: scroll !important;
+  }
+
+  .sprout-club-container {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Tablet & Small Laptop responsive styles (14-inch laptops, tablets) */
+  @media screen and (max-width: 1440px) and (min-width: 769px) {
+    .sprout-club-heading {
+      font-size: clamp(32px, 4vw, {{ section.settings.heading_size }}px) !important;
+      padding: 0 20px;
+      line-height: 1.3 !important;
+    }
+
+    .sprout-club-subtext {
+      font-size: clamp(15px, 1.5vw, {{ section.settings.subtext_size }}px) !important;
+      margin-bottom: 30px !important;
+      padding: 0 20px;
+      max-width: 900px !important;
+    }
+
+    .sprout-club-form-container {
+      padding: 35px 30px !important;
+      max-width: 550px !important;
+    }
+
+    .sprout-club-section {
+      background-size: cover !important;
+      background-position: center center !important;
+      padding: 60px 20px !important;
+    }
+  }
+
+  /* Mobile responsive styles */
+  @media screen and (max-width: 768px) {
+    .sprout-club-section {
+      background-image: url('{{ section.settings.mobile_background_image | image_url: width: 768 }}') !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      padding: 0 !important;
+      min-height: 100vh !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sprout-club-container {
+      padding: {{ section.settings.mobile_padding_top }}px 15px {{ section.settings.mobile_padding_bottom }}px 15px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .sprout-club-heading {
+      font-size: {{ section.settings.mobile_heading_size }}px !important;
+      padding: 0 10px;
+      margin-bottom: 12px !important;
+      line-height: 1.2 !important;
+    }
+
+    .sprout-club-subtext {
+      font-size: {{ section.settings.mobile_subtext_size }}px !important;
+      margin-bottom: 25px !important;
+      padding: 0 10px;
+      line-height: 1.5 !important;
+    }
+
+    .sprout-club-form-container {
+      padding: 25px 20px !important;
+      margin: {{ section.settings.mobile_form_margin_top }}px 15px {{ section.settings.mobile_form_margin_bottom }}px 15px !important;
+      max-width: 100% !important;
+      width: calc(100% - 30px) !important;
+      box-sizing: border-box !important;
+    }
+
+    .sprout-club-form-container input[type="email"] {
+      padding: 12px 18px !important;
+      font-size: 15px !important;
+      margin-bottom: 12px !important;
+    }
+
+    .sprout-club-form-container button[type="submit"] {
+      padding: 12px 18px !important;
+      font-size: {{ section.settings.button_text_size | minus: 2 }}px !important;
+    }
+  }
+
+  /* Input focus styles */
+  .sprout-club-form-container input[type="email"]:focus {
+    outline: 2px solid {{ section.settings.button_background_color }};
+    outline-offset: 2px;
+  }
+
+  /* Form placeholder styles */
+  .sprout-club-form-container input::placeholder {
+    opacity: 0.6;
+  }
+
+  /* Klaviyo embed wrapper styling */
+  .klaviyo-embed-wrapper {
+    width: 100%;
+  }
+
+  .klaviyo-embed-wrapper form {
+    width: 100%;
+  }
+
+  /* Override Klaviyo's default styles to match our design */
+  .klaviyo-embed-wrapper input[type="email"],
+  .klaviyo-embed-wrapper input[type="text"] {
+    width: 100% !important;
+    padding: 15px 20px !important;
+    font-size: 16px !important;
+    border: none !important;
+    border-radius: 50px !important;
+    margin-bottom: 15px !important;
+    box-sizing: border-box !important;
+    background-color: {{ section.settings.input_background_color }} !important;
+    color: {{ section.settings.input_text_color }} !important;
+    text-align: center !important;
+  }
+
+  .klaviyo-embed-wrapper button[type="submit"],
+  .klaviyo-embed-wrapper input[type="submit"],
+  .klaviyo-embed-wrapper button.klaviyo-submit {
+    width: 100% !important;
+    padding: 15px 20px !important;
+    font-size: {{ section.settings.button_text_size }}px !important;
+    font-weight: bold !important;
+    color: {{ section.settings.button_text_color }} !important;
+    background-color: {{ section.settings.button_background_color }} !important;
+    border: none !important;
+    border-radius: 50px !important;
+    cursor: pointer !important;
+    transition: opacity 0.3s ease !important;
+  }
+
+  .klaviyo-embed-wrapper button[type="submit"]:hover,
+  .klaviyo-embed-wrapper input[type="submit"]:hover,
+  .klaviyo-embed-wrapper button.klaviyo-submit:hover {
+    opacity: 0.8 !important;
+  }
+
+  /* Hide Klaviyo branding if present */
+  .klaviyo-embed-wrapper .klaviyo-branding {
+    display: none !important;
+  }
+
+  /* Mobile Klaviyo form adjustments */
+  @media screen and (max-width: 768px) {
+    .klaviyo-embed-wrapper input[type="email"],
+    .klaviyo-embed-wrapper input[type="text"] {
+      padding: 12px 18px !important;
+      font-size: 15px !important;
+      margin-bottom: 12px !important;
+    }
+
+    .klaviyo-embed-wrapper button[type="submit"],
+    .klaviyo-embed-wrapper input[type="submit"],
+    .klaviyo-embed-wrapper button.klaviyo-submit {
+      padding: 12px 18px !important;
+      font-size: {{ section.settings.button_text_size | minus: 2 }}px !important;
+    }
+  }
+</style>
+
+<script>
+  {%- if section.settings.form_type == 'klaviyo' -%}
+    // Check if Klaviyo form is hidden (user already subscribed)
+    document.addEventListener('DOMContentLoaded', function() {
+      const klaviyoWrapper = document.getElementById('klaviyo-embed-{{ section.id }}');
+      const subscribedMessage = document.getElementById('klaviyo-subscribed-{{ section.id }}');
+
+      if (klaviyoWrapper && subscribedMessage) {
+        let formHasLoaded = false;
+
+        // Function to check if form is hidden by Klaviyo (not just loading)
+        function checkFormVisibility() {
+          // Look for Klaviyo form elements
+          const klaviyoForm = klaviyoWrapper.querySelector('form, .klaviyo-form, [class*="klaviyo-form"], .needsclick');
+
+          // If we find a form, it has loaded
+          if (klaviyoForm) {
+            formHasLoaded = true;
+
+            // Now check if Klaviyo has hidden it
+            const formStyle = window.getComputedStyle(klaviyoForm);
+            const parentDiv = klaviyoForm.closest('div[style*="display"]') || klaviyoForm.parentElement;
+
+            let isHiddenByKlaviyo = false;
+
+            // Check if form itself is hidden
+            if (formStyle.display === 'none' || formStyle.visibility === 'hidden' || formStyle.opacity === '0') {
+              isHiddenByKlaviyo = true;
+            }
+
+            // Check parent containers for display:none
+            if (parentDiv) {
+              const parentStyle = window.getComputedStyle(parentDiv);
+              if (parentStyle.display === 'none') {
+                isHiddenByKlaviyo = true;
+              }
+            }
+
+            // Only show subscribed message if form loaded AND is now hidden
+            if (isHiddenByKlaviyo) {
+              klaviyoWrapper.style.display = 'none';
+              subscribedMessage.style.display = 'block';
+            }
+          }
+        }
+
+        // Check after Klaviyo has time to load and process
+        setTimeout(checkFormVisibility, 2000);
+        setTimeout(checkFormVisibility, 4000);
+        setTimeout(checkFormVisibility, 6000);
+
+        // Observe for Klaviyo hiding the form after it loads
+        const observer = new MutationObserver(function(mutations) {
+          // Only check if form has already loaded
+          if (formHasLoaded) {
+            setTimeout(checkFormVisibility, 500);
+          } else {
+            // Check if form just appeared
+            const klaviyoForm = klaviyoWrapper.querySelector('form, .klaviyo-form, [class*="klaviyo-form"], .needsclick');
+            if (klaviyoForm) {
+              formHasLoaded = true;
+            }
+          }
+        });
+
+        observer.observe(klaviyoWrapper, {
+          attributes: true,
+          childList: true,
+          subtree: true,
+          attributeFilter: ['style', 'class']
+        });
+      }
+    });
+
+    // Klaviyo Form Submission Handler
+    document.addEventListener('DOMContentLoaded', function() {
+      const klaviyoForm = document.querySelector('.sprout-klaviyo-form');
+
+      if (klaviyoForm) {
+        klaviyoForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          const email = this.querySelector('input[name="email"]').value;
+          const formId = this.dataset.formId;
+
+          // Klaviyo API submission
+          fetch('https://a.klaviyo.com/client/subscriptions/?company_id={{ section.settings.klaviyo_api_key }}', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'revision': '2024-07-15'
+            },
+            body: JSON.stringify({
+              data: {
+                type: 'subscription',
+                attributes: {
+                  profile: {
+                    data: {
+                      type: 'profile',
+                      attributes: {
+                        email: email
+                      }
+                    }
+                  },
+                  custom_source: 'Sprout Club Signup'
+                },
+                relationships: {
+                  list: {
+                    data: {
+                      type: 'list',
+                      id: formId
+                    }
+                  }
+                }
+              }
+            })
+          })
+          .then(response => {
+            if (response.ok) {
+              alert('{{ section.settings.success_message }}');
+              klaviyoForm.reset();
+            } else {
+              alert('Something went wrong. Please try again.');
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('Something went wrong. Please try again.');
+          });
+        });
+      }
+    });
+  {%- endif -%}
+</script>
+
+{% schema %}
+{
+  "name": "Sprout Club Signup",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_background_image",
+      "label": "Desktop Background Image",
+      "info": "Recommended: 1920px x 800px"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_background_image",
+      "label": "Mobile Background Image",
+      "info": "Recommended: 768px x 600px"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color (Fallback)",
+      "default": "#B8D180"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join our Sprout Club for freebies + updates!"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size (Desktop)",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Heading Size (Mobile)",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "<p>Coloring isn't just for kids, it's for anyone who wants to relax, smile, and spark a little joy. With every page, the Kawaii Sprouts bring cozy moments, happy vibes, and a touch of cuteness to your day. Let's make the world brighter, one color at a time!</p>"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "subtext_size",
+      "label": "Subtext Size (Desktop)",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "mobile_subtext_size",
+      "label": "Subtext Size (Mobile)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Form Settings"
+    },
+    {
+      "type": "select",
+      "id": "form_type",
+      "label": "Form Type",
+      "options": [
+        {
+          "value": "shopify",
+          "label": "Shopify Customer Form"
+        },
+        {
+          "value": "klaviyo",
+          "label": "Klaviyo Form"
+        }
+      ],
+      "default": "klaviyo"
+    },
+    {
+      "type": "textarea",
+      "id": "klaviyo_embed_code",
+      "label": "Klaviyo Embed Code (Optional)",
+      "info": "Paste your Klaviyo embedded form code here. Get this from Klaviyo > Sign-up Forms > Embedded Forms. If left blank, the custom form below will be used."
+    },
+    {
+      "type": "paragraph",
+      "content": "📝 **How to get Klaviyo embed code:** Go to Klaviyo > Sign-up Forms > Create/Edit an embedded form > Get the embed code. OR use the fields below for a simple API integration."
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_form_id",
+      "label": "Klaviyo List ID (for API method)",
+      "info": "Only needed if not using embed code above. Find this in Lists & Segments in your Klaviyo account."
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_api_key",
+      "label": "Klaviyo Public API Key (for API method)",
+      "info": "Only needed if not using embed code above. Your Klaviyo public/company ID."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email Placeholder Text",
+      "default": "Enter Your Email Here"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Color Me In!"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "Thanks for joining! Check your email for freebies!"
+    },
+    {
+      "type": "header",
+      "content": "Already Subscribed Message"
+    },
+    {
+      "type": "text",
+      "id": "already_subscribed_heading",
+      "label": "Already Subscribed Heading",
+      "default": "You're already subscribed!"
+    },
+    {
+      "type": "text",
+      "id": "already_subscribed_text",
+      "label": "Already Subscribed Text",
+      "default": "Thank you for being part of our Sprout Club! 🌱"
+    },
+    {
+      "type": "color",
+      "id": "already_subscribed_heading_color",
+      "label": "Heading Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "already_subscribed_text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "already_subscribed_icon_color",
+      "label": "Icon Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Form Styling"
+    },
+    {
+      "type": "color",
+      "id": "form_background_color",
+      "label": "Form Container Background",
+      "default": "#B85672"
+    },
+    {
+      "type": "range",
+      "id": "form_border_radius",
+      "label": "Form Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "input_background_color",
+      "label": "Input Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Input Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button Background Color",
+      "default": "#F4C4D4"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "label": "Button Text Size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "section_min_height",
+      "label": "Section Minimum Height",
+      "min": 400,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "default": 600,
+      "info": "Adjust this to ensure form stays within background image"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section Max Width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Form Margin Settings"
+    },
+    {
+      "type": "range",
+      "id": "form_margin_top",
+      "label": "Form Margin Top (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "form_margin_bottom",
+      "label": "Form Margin Bottom (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_form_margin_top",
+      "label": "Form Margin Top (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_form_margin_bottom",
+      "label": "Form Margin Bottom (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sprout Club Signup"
+    }
+  ]
+}
+{% endschema %}

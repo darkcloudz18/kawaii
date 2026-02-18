@@ -1,0 +1,438 @@
+{% comment %}
+  Kawaii Sprouts — Custom Footer for Dawn (IMPROVED)
+  - Uses custom social icons from theme settings
+  - Falls back to default SVG icons if custom icons not provided
+  - Same pattern as Webtoon implementation
+{% endcomment %}
+
+<section id="kawaii-footer" class="color-{{ section.settings.color_scheme }} gradient">
+  {%- style -%}
+    /* ---------- Vars ---------- */
+    #kawaii-footer{
+      --ft-accent: {{ section.settings.accent_color }};
+      --ft-text: var(--color-foreground, #222);
+      --ft-muted: color-mix(in oklab, var(--ft-text) 68%, transparent);
+      --ft-rule: color-mix(in oklab, var(--ft-accent) 38%, transparent);
+    }
+
+    /* ---------- Layout ---------- */
+    #kawaii-footer .ft-wrap{
+      max-width: var(--page-width, 120rem);
+      margin-inline: auto;
+      padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 32px);
+    }
+
+    /* Top level grid: [LOGO] | [FOLLOW + LINKS (2 cols)] */
+    #kawaii-footer .ft-grid{
+      display: grid;
+      align-items: start;
+      gap: clamp(20px, 4vw, 56px);
+      grid-template-columns:
+        minmax(260px, 1fr)            /* logo */
+        minmax(420px, 1.35fr);        /* right side (2 sub-columns inside) */
+      margin-bottom: 30px;
+    }
+
+    /* Right area becomes a 2-column grid: Follow | Links */
+    #kawaii-footer .ft-cols{
+      display: grid;
+      gap: clamp(16px, 2.4vw, 36px);
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    /* ---------- Logo ---------- */
+    #kawaii-footer .ft-logo{
+      justify-self: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #kawaii-footer .ft-logo a{
+      display: inline-block;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    #kawaii-footer .ft-logo a:hover{ opacity: 0.8; }
+    #kawaii-footer .ft-logo img{
+      width: {{ section.settings.logo_width }}px;
+      height: auto;
+      display: block;
+    }
+
+    /* ---------- Email Button ---------- */
+    #kawaii-footer .ft-email-btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: {{ section.settings.email_button_color }};
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 17px;
+      line-height: 1.2;
+      margin-top: 20px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    #kawaii-footer .ft-email-btn:hover{
+      transform: translateY(-2px);
+      opacity: 0.9;
+      background-color: #F5CFE0; 
+    }
+    #kawaii-footer .ft-email-btn svg{
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+      flex-shrink: 0;
+      transform: translateY(6px);
+    }
+
+    /* ---------- Headings ---------- */
+    #kawaii-footer .ft-heading{
+      margin: 0 0 12px;
+      font-weight: 800;
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--ft-accent);
+      letter-spacing: .2px;
+    }
+
+    /* ---------- Social list ---------- */
+    #kawaii-footer .ft-social{
+      list-style: none; padding: 0; margin: 0;
+      display: grid; gap: 10px;
+    }
+    #kawaii-footer .ft-social a{
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      color: var(--ft-text);
+      transition: color 0.2s ease;
+    }
+    #kawaii-footer .ft-social a .ico{
+      width: 18px; height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ft-accent);
+      flex-shrink: 0;
+    }
+    #kawaii-footer .ft-social a .ico img{
+      width: 18px;
+      height: auto;
+      display: block;
+    }
+    #kawaii-footer .ft-social a:hover{ color: var(--ft-accent); }
+
+    /* ---------- Links column ---------- */
+    #kawaii-footer .ft-links{
+      list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;
+    }
+    #kawaii-footer .ft-links a{
+      color: var(--ft-accent);
+      text-decoration: none;
+      transition: text-decoration 0.2s ease;
+    }
+    #kawaii-footer .ft-links a:hover{ text-decoration: underline; }
+
+    /* ---------- Divider + bottom strip ---------- */
+    #kawaii-footer .ft-rule{
+      height: 1px; background: var(--ft-rule);
+      margin: clamp(16px, 3vw, 28px) 0;
+    }
+    #kawaii-footer .ft-bottom{
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; color: var(--ft-muted); font-size: 14px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--ft-rule);
+      padding-top: clamp(10px, 1.5vw, 16px);
+      margin-top: 30px;
+    }
+    #kawaii-footer .ft-bottom p{ margin: 0; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 989px){
+      #kawaii-footer .ft-grid{
+        grid-template-columns: 1fr;       /* stack */
+      }
+      #kawaii-footer .ft-logo{
+        justify-self: center; margin-bottom: 8px;
+        display: flex; flex-direction: column; align-items: center;
+      }
+      #kawaii-footer .ft-logo img{
+        width: clamp(180px, 50vw, {{ section.settings.logo_width }}px);
+      }
+      #kawaii-footer .ft-email-btn{
+        margin-top: 16px;
+        font-size: 14px;
+        padding: 6px 20px 12px 20px;
+      }
+      #kawaii-footer .ft-cols{
+        grid-template-columns: 1fr;       /* Follow above Links */
+      }
+      #kawaii-footer .ft-bottom{
+        justify-content: center; text-align: center;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="ft-wrap">
+    <div class="ft-grid">
+      <!-- Left: Big logo -->
+      <div class="ft-logo">
+        {%- assign logo_img = section.settings.footer_logo | default: settings.logo -%}
+        {%- assign logo_link = section.settings.logo_link | default: "/" -%}
+
+        {%- if logo_link != blank -%}
+          <a href="{{ logo_link }}">
+        {%- endif -%}
+
+        {%- if logo_img != blank -%}
+          {% capture ft_sizes %}(max-width: 989px) 50vw, {{ section.settings.logo_width }}px{% endcapture %}
+          {{
+            logo_img
+            | image_url: width: 1000
+            | image_tag:
+                widths: "280,360,420,560,720,920,1000",
+                sizes: ft_sizes,
+                alt: section.settings.logo_alt | default: shop.name,
+                class: "ft-logo__img"
+          }}
+        {%- else -%}
+          <span class="h1" style="color:var(--ft-accent);">{{ shop.name }}</span>
+        {%- endif -%}
+
+        {%- if logo_link != blank -%}
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.email_address != blank -%}
+          <a href="mailto:{{ section.settings.email_address }}" class="ft-email-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
+              <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+            </svg>
+            {{ section.settings.email_address }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <!-- Right area: Follow | Links (two columns) -->
+      <div class="ft-cols">
+        <!-- Socials -->
+        <div class="ft-col">
+          <h3 class="ft-heading">{{ section.settings.social_heading }}</h3>
+          <ul class="ft-social">
+            {%- if settings.social_instagram_link != blank -%}
+              <li>
+                <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_instagram != blank -%}
+                      {{ settings.icon_instagram | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "Instagram" }}
+                    {%- else -%}
+                      <span class="svg-wrapper">{{ 'icon-instagram.svg' | inline_asset_content }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span>Instagram</span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- if settings.social_facebook_link != blank -%}
+              <li>
+                <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_facebook != blank -%}
+                      {{ settings.icon_facebook | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "Facebook" }}
+                    {%- else -%}
+                      <span class="svg-wrapper">{{ 'icon-facebook.svg' | inline_asset_content }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span>Facebook</span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- if settings.social_youtube_link != blank -%}
+              <li>
+                <a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_youtube != blank -%}
+                      {{ settings.icon_youtube | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "YouTube" }}
+                    {%- else -%}
+                      <span class="svg-wrapper">{{ 'icon-youtube.svg' | inline_asset_content }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span>YouTube</span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- if settings.social_tiktok_link != blank -%}
+              <li>
+                <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_tiktok != blank -%}
+                      {{ settings.icon_tiktok | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "TikTok" }}
+                    {%- else -%}
+                      <span class="svg-wrapper">{{ 'icon-tiktok.svg' | inline_asset_content }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span>TikTok</span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- if settings.social_webtoon_link != blank -%}
+              <li>
+                <a href="{{ settings.social_webtoon_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_webtoon != blank -%}
+                      {{ settings.icon_webtoon | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "Webtoon" }}
+                    {%- else -%}
+                      <span>🎨</span>
+                    {%- endif -%}
+                  </span>
+                  <span>Webtoon</span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- if settings.social_twitter_link != blank -%}
+              <li>
+                <a href="{{ settings.social_twitter_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_twitter != blank -%}
+                      {{ settings.icon_twitter | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "Twitter" }}
+                    {%- else -%}
+                      <span class="svg-wrapper">{{ 'icon-twitter.svg' | inline_asset_content }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span>Twitter</span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- if settings.social_pinterest_link != blank -%}
+              <li>
+                <a href="{{ settings.social_pinterest_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_pinterest != blank -%}
+                      {{ settings.icon_pinterest | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "Pinterest" }}
+                    {%- else -%}
+                      <span class="svg-wrapper">{{ 'icon-pinterest.svg' | inline_asset_content }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span>Pinterest</span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- if settings.social_snapchat_link != blank -%}
+              <li>
+                <a href="{{ settings.social_snapchat_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_snapchat != blank -%}
+                      {{ settings.icon_snapchat | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "Snapchat" }}
+                    {%- else -%}
+                      <span class="svg-wrapper">{{ 'icon-snapchat.svg' | inline_asset_content }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span>Snapchat</span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- if settings.social_tumblr_link != blank -%}
+              <li>
+                <a href="{{ settings.social_tumblr_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_tumblr != blank -%}
+                      {{ settings.icon_tumblr | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "Tumblr" }}
+                    {%- else -%}
+                      <span class="svg-wrapper">{{ 'icon-tumblr.svg' | inline_asset_content }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span>Tumblr</span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- if settings.social_vimeo_link != blank -%}
+              <li>
+                <a href="{{ settings.social_vimeo_link }}" target="_blank" rel="noopener">
+                  <span class="ico">
+                    {%- if settings.icon_vimeo != blank -%}
+                      {{ settings.icon_vimeo | image_url: width: 48 | image_tag: widths: "24,32,48", sizes: "24px", alt: "Vimeo" }}
+                    {%- else -%}
+                      <span class="svg-wrapper">{{ 'icon-vimeo.svg' | inline_asset_content }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span>Vimeo</span>
+                </a>
+              </li>
+            {%- endif -%}
+          </ul>
+        </div>
+
+        <!-- Links -->
+        <div class="ft-col">
+          <h3 class="ft-heading">{{ section.settings.links_heading }}</h3>
+          {%- if section.settings.menu != blank -%}
+            <ul class="ft-links" role="list">
+              {%- for link in section.settings.menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <p style="opacity:.7">Choose a menu in the section settings.</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom strip (with divider line) -->
+    <div class="ft-bottom">
+      <p>© {{ 'now' | date: '%Y' }} {{ shop.name }} | {{ section.settings.copyright_text }} <span aria-hidden="true">🌱</span></p>
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <div class="footer__payment">
+          <ul class="list list-payment" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li class="list-payment__item">
+                {{ type | payment_type_svg_tag }}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Footer",
+  "class": "section-footer",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#AB3E5B" },
+
+    { "type": "image_picker", "id": "footer_logo", "label": "Footer logo (optional)" },
+    { "type": "text", "id": "logo_alt", "label": "Logo alt text", "default": "Kawaii Sprouts" },
+    { "type": "range", "id": "logo_width", "min": 120, "max": 520, "step": 10, "unit": "px", "label": "Logo width (desktop)", "default": 420 },
+    { "type": "url", "id": "logo_link", "label": "Logo link", "default": "/" },
+
+    { "type": "text", "id": "email_address", "label": "Email address", "default": "care@kawaiissprouts.com", "info": "Email address for the contact button under the logo" },
+    { "type": "color", "id": "email_button_color", "label": "Email button color", "default": "#A7C957" },
+
+    { "type": "text", "id": "social_heading", "label": "Social heading", "default": "Follow, Like, Love!" },
+    { "type": "text", "id": "links_heading", "label": "Links", "default": "Links" },
+    { "type": "link_list", "id": "menu", "label": "Links menu" },
+
+    { "type": "text", "id": "copyright_text", "label": "Copyright line", "default": "Our art, our heart — all rights reserved" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": false }
+  ],
+  "presets": [{ "name": "Kawaii Footer" }]
+}
+{% endschema %}

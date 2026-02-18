@@ -1,0 +1,408 @@
+{% comment %}
+  Best Seller Digital Bundles — custom section for Dawn
+  v2 — adds "Collection mode" to auto-pull top sellers
+
+  NOTES
+  • In Collection mode, the order follows the selected collection’s Sort setting.
+    To get “Top sellers”, set the collection’s Sort to “Best selling” in Admin.
+  • Optional tag filter will include only products that contain that tag.
+{% endcomment %}
+
+<section id="kbundles-{{ section.id }}" class="kbundles color-{{ section.settings.color_scheme }} gradient" aria-label="{{ section.settings.heading | escape | default: 'Best sellers' }}">
+  {%- style -%}
+  #kbundles-{{ section.id }}{
+    --tile-bg: {{ section.settings.tile_bg }};
+    --tile-check: color-mix(in srgb, var(--tile-bg), #ffffff 65%);
+    --tile-radius: {{ section.settings.tile_radius }}px;
+    --tile-pad: {{ section.settings.tile_padding }}px;
+    --image-radius: {{ section.settings.image_radius }}px;
+    --ribbon-bg: {{ section.settings.ribbon_bg }};
+    --ribbon-color: {{ section.settings.ribbon_color }};
+    --strip-bg: {{ section.settings.strip_bg }};
+    --strip-color: {{ section.settings.strip_color }};
+    --title-col: {{ section.settings.title_color }};
+    --meta-col: {{ section.settings.meta_color }};
+    --price-col: {{ section.settings.price_color }};
+    --stars-col: {{ section.settings.stars_color }};
+    --gap: {{ section.settings.grid_gap }}px;
+    --image-fit: {{ section.settings.image_fit }};
+    --img-size: 450px; /* desktop default for square image box */
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  #kbundles-{{ section.id }} .kb-wrap{
+    max-width: var(--page-width, 120rem);
+    margin-inline: auto;
+    padding: clamp(16px, 4vw, 28px);
+    overflow-x: hidden;
+    width: 100%;
+  }
+  #kbundles-{{ section.id }} .kb-head{
+    text-align:center; margin-bottom: clamp(14px, 2.5vw, 22px);
+  }
+  #kbundles-{{ section.id }} .kb-title{
+    margin: 0 0 4px; font-weight: 800;
+    font-size: clamp(18px, 2.4vw, 34px);
+  }
+  #kbundles-{{ section.id }} .kb-sub{ margin: 0; opacity:.85; }
+
+  /* Grid */
+  #kbundles-{{ section.id }} .kb-grid{
+    display: grid; gap: var(--gap);
+    grid-template-columns: repeat({{ section.settings.cols_desktop }}, 1fr);
+    width: 100%;
+  }
+  @media (max-width: 989px){
+    #kbundles-{{ section.id }} .kb-grid{
+      grid-template-columns: repeat({{ section.settings.cols_mobile }}, 1fr);
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  /* Card / tile (background removed) */
+  #kbundles-{{ section.id }} .kb-item{
+    position: relative;
+    border-radius: var(--tile-radius);
+    overflow: visible;
+    padding: var(--tile-pad);
+    background: none;            /* remove card background */
+    box-shadow: none;            /* remove drop shadow */
+    isolation:isolate;
+    min-width: 0;                /* prevent grid blowout */
+    content-visibility: auto;    /* improve rendering performance */
+  }
+  /* remove checker overlay entirely */
+  #kbundles-{{ section.id }} .kb-item::before{ content: none; }
+
+  /* media */
+  #kbundles-{{ section.id }} .kb-media{
+    position:relative; z-index:1;
+    display:flex; justify-content:center; align-items:center;
+  }
+  /* square image box */
+  #kbundles-{{ section.id }} .kb-imgwrap{
+    position: relative;
+    width: 100%;
+    max-width: var(--img-size);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--image-radius);
+    overflow: hidden;
+    background: none;
+    margin: 0 auto;
+    transform: translateZ(0);    /* GPU acceleration */
+  }
+  #kbundles-{{ section.id }} .kb-imgwrap img{
+    width: 100%; height: 100%;
+    object-fit: var(--image-fit);
+    display:block;
+    transform: translateZ(0);    /* GPU acceleration */
+  }
+
+  /* ribbons */
+  #kbundles-{{ section.id }} .kb-ribbon{
+    position:absolute; left:8px; top:8px; z-index:2;
+    background: var(--ribbon-bg); color: var(--ribbon-color);
+    font-weight: 800; font-size: 12px; letter-spacing:.3px;
+    padding: 6px 10px; border-radius: 8px;
+  }
+  #kbundles-{{ section.id }} .kb-strip{
+    position:absolute; right:8px; top:8px; z-index:2;
+    background: var(--strip-bg); color: var(--strip-color);
+    font-weight: 800; font-size: 11px; letter-spacing:.3px;
+    padding: 6px 10px; border-radius: 8px;
+    max-width: 70%; text-align:center;
+  }
+
+  /* meta */
+  #kbundles-{{ section.id }} .kb-meta{ position:relative; z-index:1; text-align:center; }
+  #kbundles-{{ section.id }} .kb-prod-title{
+    margin:.65rem 0 .35rem; color: var(--title-col);
+    font-size: clamp(14px, 1.8vw, 16px); font-weight: 700;
+  }
+  #kbundles-{{ section.id }} .kb-vendor{ margin:0; color: var(--meta-col); font-size: 12px; }
+
+  /* rating (metafields) */
+  #kbundles-{{ section.id }} .kb-stars{ display:flex; gap:2px; justify-content:center; align-items:center; margin: .25rem 0 .35rem; }
+  #kbundles-{{ section.id }} .kb-stars i{
+    display:inline-block; width:13px; height:13px; color: var(--stars-col);
+  }
+  #kbundles-{{ section.id }} .kb-stars i svg{ width:100%; height:100%; display:block; }
+  #kbundles-{{ section.id }} .kb-rating-count{ color: var(--meta-col); font-size: 12px; margin-left:6px; }
+
+  /* price */
+  #kbundles-{{ section.id }} .kb-price{ color: var(--price-col); font-weight:800; }
+
+  /* CTA under grid */
+  #kbundles-{{ section.id }} .kb-cta{
+    text-align:center; margin-top: clamp(12px, 3vw, 20px);
+  }
+  #kbundles-{{ section.id }} .kb-btn{
+    display:inline-block; background: {{ section.settings.cta_bg }}; color: {{ section.settings.cta_color }};
+    padding: 6px 60px; border-radius: 999px; text-decoration:none; font-weight:500;
+    transition: transform .06s ease, background .18s ease, color .18s ease;
+  }
+  #kbundles-{{ section.id }} .kb-btn:hover{
+    background: {{ section.settings.cta_bg_hover }}; color: {{ section.settings.cta_color_hover }};
+    transform: translateY(-1px);
+  }
+
+  /* ---------- Mobile tweaks ---------- */
+  @media (max-width: 768px){
+    #kbundles-{{ section.id }}{ --img-size: 100%; }
+    #kbundles-{{ section.id }} .kb-item{ padding: max(8px, calc(var(--tile-pad) * .75)); }
+    #kbundles-{{ section.id }} .kb-title{ font-size: clamp(18px, 5.6vw, 28px); }
+    #kbundles-{{ section.id }} .kb-ribbon{ font-size: 11px; padding: 5px 8px; left:6px; top:6px; }
+    #kbundles-{{ section.id }} .kb-strip{ font-size: 10px; padding: 5px 8px; right:6px; top:6px; }
+    #kbundles-{{ section.id }} .kb-vendor, 
+    #kbundles-{{ section.id }} .kb-rating-count{ font-size: 11px; }
+  }
+  {%- endstyle -%}
+
+  <div class="kb-wrap">
+    {% if section.settings.heading != blank %}
+      <div class="kb-head">
+        <h2 class="kb-title">{{ section.settings.heading }}</h2>
+        {% if section.settings.subheading != blank %}
+          <p class="kb-sub">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="kb-grid">
+      {%- if section.settings.mode == 'collection' and section.settings.source_collection != blank -%}
+        {%- assign coll = section.settings.source_collection -%}
+        {%- assign shown = 0 -%}
+        {%- assign lim = section.settings.source_limit | default: 4 -%}
+        {%- for p in coll.products -%}
+          {%- if section.settings.filter_tag != blank -%}
+            {%- unless p.tags contains section.settings.filter_tag -%}{% continue %}{%- endunless -%}
+          {%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <article class="kb-item">
+            <div class="kb-media">
+              {%- if section.settings.auto_ribbon -%}
+                <span class="kb-ribbon">{{ section.settings.ribbon_prefix }} {{ shown }}</span>
+              {%- elsif section.settings.ribbon_global != blank -%}
+                <span class="kb-ribbon">{{ section.settings.ribbon_global }}</span>
+              {%- endif -%}
+
+              {%- if section.settings.strip_global != blank -%}
+                <span class="kb-strip">{{ section.settings.strip_global }}</span>
+              {%- endif -%}
+
+              <a class="kb-imgwrap" href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+                {% if p.featured_media %}
+                  <img
+                    srcset="{{ p.featured_media | image_url: width: 200 }} 200w,
+                            {{ p.featured_media | image_url: width: 300 }} 300w,
+                            {{ p.featured_media | image_url: width: 450 }} 450w,
+                            {{ p.featured_media | image_url: width: 600 }} 600w"
+                    sizes="(max-width: 768px) 50vw, 450px"
+                    src="{{ p.featured_media | image_url: width: 450 }}"
+                    alt="{{ p.featured_media.alt | escape }}"
+                    {% if shown <= 2 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %}
+                    width="450"
+                    height="450"
+                  >
+                {% endif %}
+              </a>
+            </div>
+
+            <div class="kb-meta">
+              <h3 class="kb-prod-title">{{ p.title }}</h3>
+
+              {% if section.settings.show_vendor and p.vendor %}
+                <p class="kb-vendor">{{ p.vendor }}</p>
+              {% endif %}
+
+              {% if section.settings.show_rating and p.metafields.reviews.rating.value %}
+                {%- assign rating_val = p.metafields.reviews.rating.value.rating | default: p.metafields.reviews.rating.value -%}
+                {%- assign rating_count = p.metafields.reviews.rating_count | default: 0 -%}
+                <div class="kb-stars" aria-label="{{ rating_val }} out of 5 stars, {{ rating_count }} reviews">
+                  {%- for star in (1..5) -%}
+                    <i aria-hidden="true">
+                      {% if star <= rating_val %}
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      {% endif %}
+                    </i>
+                  {%- endfor -%}
+                  <span class="kb-rating-count">({{ rating_count }})</span>
+                </div>
+              {% endif %}
+
+              {% if section.settings.show_price %}
+                <div class="kb-price">{% render 'price', product: p %}</div>
+              {% endif %}
+            </div>
+          </article>
+          {%- if shown >= lim -%}{% break %}{%- endif -%}
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- comment -%} Manual (blocks) mode {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          <article class="kb-item" {{ block.shopify_attributes }}>
+            <div class="kb-media">
+              {% if block.settings.ribbon_text != blank %}
+                <span class="kb-ribbon" style="{% if block.settings.ribbon_bg_override != blank %}background: {{ block.settings.ribbon_bg_override }};{% endif %}{% if block.settings.ribbon_color_override != blank %} color: {{ block.settings.ribbon_color_override }};{% endif %}">{{ block.settings.ribbon_text }}</span>
+              {% endif %}
+              {% if block.settings.strip_text != blank %}
+                <span class="kb-strip" style="{% if block.settings.strip_bg_override != blank %}background: {{ block.settings.strip_bg_override }};{% endif %}{% if block.settings.strip_color_override != blank %} color: {{ block.settings.strip_color_override }};{% endif %}">{{ block.settings.strip_text }}</span>
+              {% endif %}
+
+              <a class="kb-imgwrap" href="{{ p.url | default: '#' }}" aria-label="{{ p.title | escape }}">
+                {% if p != blank and p.featured_media %}
+                  <img
+                    srcset="{{ p.featured_media | image_url: width: 200 }} 200w,
+                            {{ p.featured_media | image_url: width: 300 }} 300w,
+                            {{ p.featured_media | image_url: width: 450 }} 450w,
+                            {{ p.featured_media | image_url: width: 600 }} 600w"
+                    sizes="(max-width: 768px) 50vw, 450px"
+                    src="{{ p.featured_media | image_url: width: 450 }}"
+                    alt="{{ p.featured_media.alt | escape }}"
+                    {% if forloop.index <= 2 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %}
+                    width="450"
+                    height="450"
+                  >
+                {% else %}
+                  <img src="{{ 'placeholder-image.png' | asset_url }}" alt="" loading="lazy" width="450" height="450">
+                {% endif %}
+              </a>
+            </div>
+
+            <div class="kb-meta">
+              <h3 class="kb-prod-title">{{ p.title | default: 'Bundle' }}</h3>
+
+              {% if section.settings.show_vendor and p.vendor %}
+                <p class="kb-vendor">{{ p.vendor }}</p>
+              {% endif %}
+
+              {% if section.settings.show_rating and p.metafields.reviews.rating.value %}
+                {%- assign rating_val = p.metafields.reviews.rating.value.rating | default: p.metafields.reviews.rating.value -%}
+                {%- assign rating_count = p.metafields.reviews.rating_count | default: 0 -%}
+                <div class="kb-stars" aria-label="{{ rating_val }} out of 5 stars, {{ rating_count }} reviews">
+                  {%- for star in (1..5) -%}
+                    <i aria-hidden="true">
+                      {% if star <= rating_val %}
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      {% endif %}
+                    </i>
+                  {%- endfor -%}
+                  <span class="kb-rating-count">({{ rating_count }})</span>
+                </div>
+              {% endif %}
+
+              {% if section.settings.show_price and p != blank %}
+                <div class="kb-price">{% render 'price', product: p %}</div>
+              {% endif %}
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+      <div class="kb-cta">
+        <a class="kb-btn" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Best Seller Bundles",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Best Seller Digital Bundles" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" },
+
+    { "type": "header", "content": "Data source" },
+    { "type": "select", "id": "mode", "label": "Mode", "default": "manual",
+      "options": [
+        { "value": "manual", "label": "Manual (blocks)" },
+        { "value": "collection", "label": "Collection (auto top sellers)" }
+      ]
+    },
+    { "type": "collection", "id": "source_collection", "label": "Collection (for Collection mode)" },
+    { "type": "text", "id": "filter_tag", "label": "Only include products with this tag (optional)" },
+    { "type": "range", "id": "source_limit", "min": 2, "max": 12, "step": 1, "label": "Number of products", "default": 4 },
+    { "type": "checkbox", "id": "auto_ribbon", "label": "Auto “Bundle #” ribbon (Collection mode)", "default": true },
+    { "type": "text", "id": "ribbon_prefix", "label": "Auto ribbon prefix", "default": "Bundle" },
+    { "type": "text", "id": "ribbon_global", "label": "Static ribbon text (overrides auto; optional)" },
+    { "type": "text", "id": "strip_global", "label": "Top strip text (same for all; optional)", "default": "DIGITAL COLORING PAGES" },
+
+    { "type": "header", "content": "Grid" },
+    { "type": "range", "id": "cols_desktop", "min": 2, "max": 4, "step": 1, "label": "Columns (desktop)", "default": 2 },
+    { "type": "range", "id": "cols_mobile", "min": 1, "max": 10, "step": 1, "label": "Columns (mobile)", "default": 2 },
+    { "type": "range", "id": "grid_gap", "min": 8, "max": 40, "step": 1, "unit": "px", "label": "Grid gap", "default": 18 },
+    { "type": "select", "id": "image_fit", "label": "Image fit", "default": "contain",
+      "options": [
+        { "label": "Contain", "value": "contain" },
+        { "label": "Cover",   "value": "cover" }
+      ]
+    },
+
+    { "type": "header", "content": "Tile styling" },
+    { "type": "color", "id": "tile_bg", "label": "Tile base color", "default": "#F5CFE0" },
+    { "type": "range", "id": "tile_radius", "min": 8, "max": 32, "step": 1, "unit": "px", "label": "Tile corner radius", "default": 16 },
+    { "type": "range", "id": "tile_padding", "min": 8, "max": 28, "step": 1, "unit": "px", "label": "Tile padding", "default": 12 },
+    { "type": "range", "id": "image_radius", "min": 0, "max": 32, "step": 1, "unit": "px", "label": "Image corner radius", "default": 16 },
+
+    { "type": "header", "content": "Ribbons (defaults for both modes)" },
+    { "type": "color", "id": "ribbon_bg", "label": "Left ribbon background", "default": "#8AC6E7" },
+    { "type": "color", "id": "ribbon_color", "label": "Left ribbon text", "default": "#ffffff" },
+    { "type": "color", "id": "strip_bg", "label": "Top strip background", "default": "#FF8E9E" },
+    { "type": "color", "id": "strip_color", "label": "Top strip text", "default": "#ffffff" },
+
+    { "type": "header", "content": "Texts & price" },
+    { "type": "color", "id": "title_color", "label": "Product title color", "default": "#3c3c3c" },
+    { "type": "color", "id": "meta_color", "label": "Vendor / meta color", "default": "#7a7a7a" },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
+    { "type": "checkbox", "id": "show_rating", "label": "Show rating (metafields)", "default": true },
+    { "type": "color", "id": "stars_color", "label": "Stars color", "default": "#F6D46B" },
+    { "type": "color", "id": "price_color", "label": "Price color", "default": "#3c3c3c" },
+
+    { "type": "header", "content": "Bottom CTA" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "View More" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "color", "id": "cta_bg", "label": "Button background", "default": "#AB3E5B" },
+    { "type": "color", "id": "cta_color", "label": "Button text", "default": "#ffffff" },
+    { "type": "color", "id": "cta_bg_hover", "label": "Button background (hover)", "default": "#8F324B" },
+    { "type": "color", "id": "cta_color_hover", "label": "Button text (hover)", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "bundle",
+      "name": "Bundle (manual)",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "ribbon_text", "label": "Left ribbon text", "default": "Bundle 1" },
+        { "type": "text", "id": "strip_text", "label": "Top strip text", "default": "10 DIGITAL COLORING PAGES" },
+        { "type": "color", "id": "ribbon_bg_override", "label": "Ribbon background (override)" },
+        { "type": "color", "id": "ribbon_color_override", "label": "Ribbon text (override)" },
+        { "type": "color", "id": "strip_bg_override", "label": "Top strip background (override)" },
+        { "type": "color", "id": "strip_color_override", "label": "Top strip text (override)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Best Seller Bundles",
+      "settings": { "mode": "collection" },
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,282 @@
+{% comment %}
+Collection Hero Carousel — each product is a slide
+- Uses a chosen collection (respects its Sort)
+- Optional tag filter + product limit
+- Thumbnails sync with hero
+- Per-slide Buy button -> product URL (or custom link mode)
+- PERFORMANCE: Optimized images, GPU acceleration, preloading
+{% endcomment %}
+
+{%- comment -%}Preload first product image for better LCP{%- endcomment -%}
+{%- assign coll_preload = section.settings.source_collection -%}
+{%- if coll_preload != blank -%}
+  {%- for p in coll_preload.products limit: 1 -%}
+    {%- if section.settings.filter_tag == blank or p.tags contains section.settings.filter_tag -%}
+      {%- if p.featured_media -%}
+        <link
+          rel="preload"
+          as="image"
+          href="{{ p.featured_media | image_url: width: 600 }}"
+          imagesrcset="
+            {{ p.featured_media | image_url: width: 400 }} 400w,
+            {{ p.featured_media | image_url: width: 600 }} 600w,
+            {{ p.featured_media | image_url: width: 800 }} 800w,
+            {{ p.featured_media | image_url: width: 1000 }} 1000w"
+          imagesizes="(max-width: 740px) 70vw, 505px">
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<section id="chc-{{ section.id }}" class="chc color-{{ section.settings.color_scheme }}">
+  {%- assign coll = section.settings.source_collection -%}
+  {%- assign lim  = section.settings.limit | default: 8 -%}
+
+  {%- style -%}
+  #chc-{{ section.id }}{
+    --gap: clamp(10px,2vw,20px);
+    --thumb-size: 92px;
+    --arrow-size: 44px;
+    --arrow-bg: {{ section.settings.arrow_bg }};
+    --arrow-col: {{ section.settings.arrow_col }};
+    --btn-bg: {{ section.settings.btn_bg }};
+    --btn-col: {{ section.settings.btn_col }};
+    --btn-bg-h: {{ section.settings.btn_bg_h }};
+    --btn-col-h: {{ section.settings.btn_col_h }};
+    --heading-col: {{ section.settings.heading_col }};
+    --text-col: {{ section.settings.text_col }};
+  }
+  #chc-{{ section.id }} .wrap{max-width: var(--page-width,1200px); margin:0 auto; padding:clamp(14px,4vw,28px);}
+  #chc-{{ section.id }} .heading{margin:0 0 .8rem; text-align:center; color:var(--heading-col); font-weight:800; font-size:clamp(22px,3vw,34px);}
+  #chc-{{ section.id }} .slider{position:relative; margin:clamp(8px,2vw,16px) auto;}
+  #chc-{{ section.id }} .track{display:flex; gap:var(--gap); overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; transform:translateZ(0); will-change:scroll-position;}
+  #chc-{{ section.id }} .track::-webkit-scrollbar{display:none;}
+  #chc-{{ section.id }} .slide{flex:0 0 100%; scroll-snap-align:center; display:flex; justify-content:center; align-items:center; content-visibility:auto;}
+  #chc-{{ section.id }} .frame{width:clamp(260px,70vw,820px); aspect-ratio: {{ section.settings.hero_ratio }}; display:grid; place-items:center; transform:translateZ(0);}
+  #chc-{{ section.id }} img.hero{width:100%; height:100%; object-fit:contain; display:block; transform:translateZ(0);}
+  #chc-{{ section.id }} .nav{position:absolute; inset:0; pointer-events:none;}
+  #chc-{{ section.id }} .btn{pointer-events:auto; position:absolute; top:50%; transform:translateY(-50%); width:var(--arrow-size); height:var(--arrow-size); border-radius:999px; display:grid; place-items:center; border:1px solid rgba(0,0,0,.08); background:var(--arrow-bg); color:var(--arrow-col); transition:transform .08s, background .18s, opacity .18s;}
+  #chc-{{ section.id }} .btn:hover{transform:translateY(-50%) scale(1.03);}
+  #chc-{{ section.id }} .btn.prev{left:-6px;}  #chc-{{ section.id }} .btn.next{right:-6px;}
+  @media (max-width:740px){ #chc-{{ section.id }} .btn.prev{left:6px;} #chc-{{ section.id }} .btn.next{right:6px;} }
+  #chc-{{ section.id }} .thumbs{margin-top:clamp(10px,2vw,18px); display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  #chc-{{ section.id }} .thumb{width:var(--thumb-size); height:var(--thumb-size); border-radius:10px; overflow:hidden; border:2px solid transparent; cursor:pointer; background:#fff; transform:translateZ(0);}
+  #chc-{{ section.id }} .thumb img{width:100%; height:100%; object-fit:cover; display:block; transform:translateZ(0);}
+  #chc-{{ section.id }} .thumb[aria-current="true"]{border-color:{{ section.settings.accent }};}
+  #chc-{{ section.id }} .meta{text-align:center; color:var(--text-col); margin-top:8px;}
+  #chc-{{ section.id }} .title{font-weight:800; margin:.4rem 0 .2rem;}
+  #chc-{{ section.id }} .price{opacity:.9; margin:.1rem 0 .4rem;}
+  #chc-{{ section.id }} .cta{margin-top:clamp(8px,2.4vw,16px); text-align:center;}
+  #chc-{{ section.id }} .cta a{display:inline-block; padding:12px 22px; border-radius:999px; font-weight:800; text-decoration:none; background:var(--btn-bg); color:var(--btn-col); transition:background .18s, color .18s, transform .06s;}
+  #chc-{{ section.id }} .cta a:hover{background:var(--btn-bg-h); color:var(--btn-col-h); transform:translateY(-1px);}
+  {%- endstyle -%}
+
+  <div class="wrap">
+    {% if section.settings.heading != blank %}
+      <h2 class="heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if coll != blank and coll.products_count > 0 %}
+      <div class="slider">
+        <div class="track" id="chc-track-{{ section.id }}">
+          {%- assign shown = 0 -%}
+          {%- for p in coll.products -%}
+          {%- if section.settings.filter_tag != blank -%}
+  {%- unless p.tags contains section.settings.filter_tag -%}{% continue %}{%- endunless -%}
+{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <div class="slide" id="chc-slide-{{ section.id }}-{{ forloop.index0 }}">
+              <div class="frame">
+                {% if p.featured_media %}
+                  <img
+                    class="hero"
+                    srcset="
+                      {{ p.featured_media | image_url: width: 400 }} 400w,
+                      {{ p.featured_media | image_url: width: 600 }} 600w,
+                      {{ p.featured_media | image_url: width: 800 }} 800w,
+                      {{ p.featured_media | image_url: width: 1000 }} 1000w"
+                    sizes="(max-width: 740px) 70vw, 505px"
+                    src="{{ p.featured_media | image_url: width: 600 }}"
+                    alt="{{ p.featured_media.alt | escape }}"
+                    width="{{ p.featured_media.width }}"
+                    height="{{ p.featured_media.height }}"
+                    {% if forloop.first %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %}
+                    decoding="async">
+                {% endif %}
+              </div>
+            </div>
+            {%- if shown >= lim -%}{% break %}{%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {% if shown > 1 %}
+          <div class="nav">
+            <button type="button" class="btn prev" aria-label="Previous" data-dir="-1">&#10094;</button>
+            <button type="button" class="btn next" aria-label="Next" data-dir="1">&#10095;</button>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if shown > 1 %}
+        <div class="thumbs" id="chc-thumbs-{{ section.id }}">
+          {%- assign idx = 0 -%}
+          {%- for p in coll.products -%}
+          {%- if section.settings.filter_tag != blank -%}
+  {%- unless p.tags contains section.settings.filter_tag -%}{% continue %}{%- endunless -%}
+{%- endif -%}
+            {%- assign idx = idx | plus: 1 -%}
+            <button class="thumb" type="button" data-index="{{ forloop.index0 }}" aria-current="{% if forloop.index0 == 0 %}true{% else %}false{% endif %}">
+              {% if p.featured_media %}
+                <img
+                  srcset="{{ p.featured_media | image_url: width: 92 }} 92w,
+                          {{ p.featured_media | image_url: width: 180 }} 180w"
+                  sizes="92px"
+                  src="{{ p.featured_media | image_url: width: 92 }}"
+                  alt=""
+                  width="92"
+                  height="92"
+                  {% if forloop.index <= 4 %}loading="eager"{% else %}loading="lazy"{% endif %}
+                  decoding="async">
+              {% endif %}
+            </button>
+            {%- if idx >= lim -%}{% break %}{%- endif -%}
+          {%- endfor -%}
+        </div>
+      {% endif %}
+
+      {% comment %} Meta + Buy for current/visible slide (progressive: we show the 1st product’s info; JS swaps) {% endcomment %}
+      {%- assign first_product = nil -%}
+      {%- for p in coll.products -%}
+       {%- if section.settings.filter_tag != blank -%}
+  {%- unless p.tags contains section.settings.filter_tag -%}{% continue %}{%- endunless -%}
+{%- endif -%}
+        {%- assign first_product = p -%}{% break %}
+      {%- endfor -%}
+
+      <div class="meta" id="chc-meta-{{ section.id }}">
+        {% if first_product %}
+          <div class="title">{{ first_product.title }}</div>
+          {% if section.settings.show_price %}
+            <div class="price">{% render 'price', product: first_product %}</div>
+          {% endif %}
+          <div class="cta">
+            <a id="chc-buy-{{ section.id }}" href="{{ first_product.url }}">{{ section.settings.cta_label }}</a>
+          </div>
+        {% endif %}
+      </div>
+    {% else %}
+      <p style="text-align:center; opacity:.8;">Select a collection with products.</p>
+    {% endif %}
+  </div>
+
+  <script>
+  (() => {
+    const track = document.getElementById('chc-track-{{ section.id }}');
+    const thumbs = document.getElementById('chc-thumbs-{{ section.id }}');
+    const slides = track ? [...track.querySelectorAll('.slide')] : [];
+    const metaWrap = document.getElementById('chc-meta-{{ section.id }}');
+    const buyBtn = document.getElementById('chc-buy-{{ section.id }}');
+    let index = 0;
+
+    // Build product data map (index -> url/title/price HTML) from DOM dataset injected below
+    const DATA = {{- '[' -}}
+      {%- assign count = 0 -%}
+      {%- for p in coll.products -%}
+     {%- if section.settings.filter_tag != blank -%}
+  {%- unless p.tags contains section.settings.filter_tag -%}{% continue %}{%- endunless -%}
+{%- endif -%}
+        {%- capture price_html -%}{% if section.settings.show_price %}{% render 'price', product: p %}{% endif %}{%- endcapture -%}
+        {"url":"{{ p.url | escape }}","title":{{ p.title | json }},"price":{{ price_html | json }}}
+        {%- if count < lim and forloop.index < coll.products_count -%},{%- endif -%}
+        {%- if count >= lim -%}{% break %}{%- endif -%}
+      {%- endfor -%}
+    {{- ']' -}};
+
+    function paintMeta(i){
+      const d = DATA[i]; if(!d) return;
+      metaWrap.querySelector('.title').textContent = d.title || '';
+      const priceEl = metaWrap.querySelector('.price');
+      if(priceEl){ priceEl.innerHTML = d.price || ''; }
+      if(buyBtn){ buyBtn.href = d.url; }
+    }
+
+    function goTo(i){
+      index = Math.max(0, Math.min(i, slides.length - 1));
+      slides[index]?.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      if(thumbs){
+        thumbs.querySelectorAll('.thumb').forEach((t, k) => t.setAttribute('aria-current', k===index ? 'true' : 'false'));
+      }
+      paintMeta(index);
+    }
+
+    document.querySelectorAll('#chc-{{ section.id }} .btn').forEach(btn=>{
+      btn.addEventListener('click', () => goTo(index + (btn.dataset.dir === '1' ? 1 : -1)));
+    });
+
+    thumbs?.addEventListener('click', (e)=>{
+      const b = e.target.closest('.thumb'); if(!b) return;
+      goTo(parseInt(b.dataset.index,10));
+    });
+
+    let ticking = false;
+    track?.addEventListener('scroll', () => {
+      if (!ticking){
+        requestAnimationFrame(() => {
+          const mid = track.scrollLeft + track.clientWidth/2;
+          let best = 0, bestDist = Infinity;
+          slides.forEach((s, i) => {
+            const center = s.offsetLeft + s.clientWidth/2;
+            const d = Math.abs(mid - center);
+            if (d < bestDist){ bestDist = d; best = i; }
+          });
+          if(best !== index){ index = best;
+            thumbs?.querySelectorAll('.thumb').forEach((t, k) => t.setAttribute('aria-current', k===index ? 'true' : 'false'));
+            paintMeta(index);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, {passive:true});
+  })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Carousel",
+  "class": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Physical Coloring Book" },
+    { "type": "collection", "id": "source_collection", "label": "Collection" },
+    { "type": "text", "id": "filter_tag", "label": "Only include products with this tag (optional)" },
+    { "type": "range", "id": "limit", "min": 2, "max": 16, "step": 1, "label": "Max products to show", "default": 8 },
+    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
+    { "type": "select", "id": "hero_ratio", "label": "Hero image ratio", "default": "16/10",
+      "options": [
+        { "value": "1/1", "label": "Square" },
+        { "value": "4/3", "label": "4:3" },
+        { "value": "16/10", "label": "16:10" },
+        { "value": "16/9", "label": "16:9" }
+      ]
+    },
+    { "type": "text", "id": "cta_label", "label": "Buy button label", "default": "Buy Now" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "accent", "label": "Accent (thumb active)", "default": "#ABCE6B" },
+    { "type": "color", "id": "heading_col", "label": "Heading color", "default": "#8D3649" },
+    { "type": "color", "id": "text_col", "label": "Text color", "default": "#333333" },
+    { "type": "color", "id": "arrow_bg", "label": "Arrow background", "default": "#ffffff" },
+    { "type": "color", "id": "arrow_col", "label": "Arrow icon", "default": "#C86B73" },
+    { "type": "color", "id": "btn_bg", "label": "Button background", "default": "#B7D571" },
+    { "type": "color", "id": "btn_col", "label": "Button text", "default": "#1c1c1c" },
+    { "type": "color", "id": "btn_bg_h", "label": "Button background (hover)", "default": "#A4C660" },
+    { "type": "color", "id": "btn_col_h", "label": "Button text (hover)", "default": "#1c1c1c" }
+  ],
+  "blocks": [],
+  "presets": [
+    { "name": "Kawaii Collection Hero Carousel" }
+  ]
+}
+{% endschema %}

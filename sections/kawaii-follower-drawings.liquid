@@ -1,0 +1,2073 @@
+{% comment %}
+  Kawaii Follower Drawings Section
+  Displays follower art/drawings in a square card grid with CTA button
+  Fully responsive with extensive customization options
+{% endcomment %}
+
+<style>
+  .kawaii-drawings-section-{{ section.id }} {
+    padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_side }}px {{ section.settings.section_padding_bottom }}px;
+    margin: {{ section.settings.section_margin_top }}px {{ section.settings.section_margin_side }}px {{ section.settings.section_margin_bottom }}px;
+    background-color: {{ section.settings.background_color }};
+    {% if section.settings.background_image != blank %}
+    background-image: url('{{ section.settings.background_image | image_url: width: 2000 }}');
+    background-size: {{ section.settings.background_size }};
+    background-position: {{ section.settings.background_position }};
+    background-repeat: {{ section.settings.background_repeat }};
+    {% endif %}
+    border-radius: {{ section.settings.section_border_radius }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background overlay for opacity control */
+  .kawaii-drawings-section-{{ section.id }} .kawaii-drawings-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: {{ section.settings.background_overlay_color }};
+    opacity: {% if section.settings.background_overlay_enabled %}{{ section.settings.background_overlay_opacity }}{% else %}0{% endif %};
+    pointer-events: none;
+    z-index: 0;
+    border-radius: inherit;
+  }
+
+  .kawaii-drawings-container-{{ section.id }} {
+    max-width: {{ section.settings.container_max_width }}px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .kawaii-drawings-title-{{ section.id }} {
+    text-align: {{ section.settings.heading_alignment }};
+    font-size: {{ section.settings.heading_size }}px;
+    color: {{ section.settings.heading_color }};
+    margin-bottom: {{ section.settings.heading_margin_bottom }}px;
+    font-weight: {{ section.settings.heading_weight }};
+    line-height: {{ section.settings.heading_line_height }};
+    letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+    {% if section.settings.heading_font_style == 'italic' %}
+    font-style: italic;
+    {% endif %}
+    {% if section.settings.heading_text_transform != 'none' %}
+    text-transform: {{ section.settings.heading_text_transform }};
+    {% endif %}
+  }
+
+  .kawaii-drawings-subtitle-{{ section.id }} {
+    text-align: {{ section.settings.heading_alignment }};
+    font-size: {{ section.settings.subtitle_size }}px;
+    color: {{ section.settings.subtitle_color }};
+    margin-bottom: {{ section.settings.subtitle_margin_bottom }}px;
+    font-weight: {{ section.settings.subtitle_weight }};
+    line-height: 1.5;
+    max-width: 600px;
+    {% if section.settings.heading_alignment == 'center' %}
+    margin-left: auto;
+    margin-right: auto;
+    {% endif %}
+  }
+
+  .kawaii-drawings-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+    gap: {{ section.settings.grid_gap }}px;
+    justify-items: center;
+    align-items: stretch;
+  }
+
+  .kawaii-drawing-card-{{ section.id }} {
+    background-color: {{ section.settings.card_background }};
+    border: {{ section.settings.card_border_width }}px solid {{ section.settings.card_border_color }};
+    border-radius: {{ section.settings.card_border_radius }}px;
+    overflow: hidden;
+    width: 100%;
+    max-width: {{ section.settings.card_max_width }}px;
+    aspect-ratio: {{ section.settings.card_aspect_ratio }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    {% if section.settings.card_shadow_enabled %}
+    box-shadow: {{ section.settings.card_shadow_x }}px {{ section.settings.card_shadow_y }}px {{ section.settings.card_shadow_blur }}px {{ section.settings.card_shadow_spread }}px {{ section.settings.card_shadow_color }};
+    {% endif %}
+    {% if section.settings.enable_hover_effects %}
+    transition: transform {{ section.settings.hover_transition_duration }}ms ease, box-shadow {{ section.settings.hover_transition_duration }}ms ease;
+    {% endif %}
+  }
+
+  {% if section.settings.enable_hover_effects %}
+  .kawaii-drawing-card-{{ section.id }}:hover {
+    transform: translateY(-{{ section.settings.hover_lift }}px) {% if section.settings.hover_scale != 1 %}scale({{ section.settings.hover_scale }}){% endif %};
+    {% if section.settings.hover_shadow_enabled %}
+    box-shadow: {{ section.settings.hover_shadow_x }}px {{ section.settings.hover_shadow_y }}px {{ section.settings.hover_shadow_blur }}px {{ section.settings.hover_shadow_spread }}px {{ section.settings.hover_shadow_color }};
+    {% endif %}
+  }
+  {% endif %}
+
+  .kawaii-drawing-media-wrapper-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: {{ section.settings.card_background }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kawaii-drawing-media-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: {{ section.settings.image_fit }};
+    display: block;
+    transition: transform {{ section.settings.hover_transition_duration }}ms ease;
+  }
+
+  {% if section.settings.enable_hover_effects and section.settings.image_hover_zoom %}
+  .kawaii-drawing-card-{{ section.id }}:hover .kawaii-drawing-media-{{ section.id }} {
+    transform: scale({{ section.settings.image_hover_zoom_scale }});
+  }
+  {% endif %}
+
+  /* Link wrapper */
+  .kawaii-drawing-link-{{ section.id }} {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  /* Placeholder styling */
+  .kawaii-drawing-placeholder-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: {{ section.settings.card_background }};
+  }
+
+  .kawaii-drawing-placeholder-{{ section.id }} svg {
+    width: 50%;
+    height: 50%;
+    opacity: 0.3;
+  }
+
+  /* CTA Button Section */
+  .kawaii-drawings-cta-{{ section.id }} {
+    text-align: center;
+    margin-top: {{ section.settings.cta_margin_top }}px;
+  }
+
+  .kawaii-drawings-btn-{{ section.id }} {
+    display: inline-block;
+    padding: {{ section.settings.btn_padding_y }}px {{ section.settings.btn_padding_x }}px;
+    background-color: {{ section.settings.btn_bg_color }};
+    color: {{ section.settings.btn_text_color }};
+    font-size: {{ section.settings.btn_font_size }}px;
+    font-weight: {{ section.settings.btn_font_weight }};
+    text-decoration: none;
+    border-radius: {{ section.settings.btn_border_radius }}px;
+    border: {{ section.settings.btn_border_width }}px solid {{ section.settings.btn_border_color }};
+    transition: all 0.3s ease;
+    cursor: pointer;
+    {% if section.settings.btn_shadow_enabled %}
+    box-shadow: {{ section.settings.btn_shadow_x }}px {{ section.settings.btn_shadow_y }}px {{ section.settings.btn_shadow_blur }}px {{ section.settings.btn_shadow_color }};
+    {% endif %}
+  }
+
+  .kawaii-drawings-btn-{{ section.id }}:hover {
+    background-color: {{ section.settings.btn_bg_color_hover }};
+    color: {{ section.settings.btn_text_color_hover }};
+    border-color: {{ section.settings.btn_border_color_hover }};
+    transform: translateY(-2px);
+    {% if section.settings.btn_shadow_enabled %}
+    box-shadow: {{ section.settings.btn_shadow_x }}px {{ section.settings.btn_shadow_y | plus: 4 }}px {{ section.settings.btn_shadow_blur | plus: 5 }}px {{ section.settings.btn_shadow_color }};
+    {% endif %}
+  }
+
+  /* Large Desktop */
+  @media (min-width: 1400px) {
+    .kawaii-drawings-grid-{{ section.id }} {
+      gap: {{ section.settings.grid_gap_large }}px;
+    }
+  }
+
+  /* Tablet Landscape */
+  @media (max-width: 1199px) {
+    .kawaii-drawings-section-{{ section.id }} {
+      padding: {{ section.settings.section_padding_top_tablet }}px {{ section.settings.section_padding_side_tablet }}px {{ section.settings.section_padding_bottom_tablet }}px;
+      margin: {{ section.settings.section_margin_top_tablet }}px {{ section.settings.section_margin_side_tablet }}px {{ section.settings.section_margin_bottom_tablet }}px;
+      border-radius: {{ section.settings.section_border_radius_tablet }}px;
+    }
+
+    .kawaii-drawings-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_tablet }}, 1fr);
+      gap: {{ section.settings.grid_gap_tablet }}px;
+    }
+
+    .kawaii-drawings-title-{{ section.id }} {
+      font-size: {{ section.settings.heading_size_tablet }}px;
+      margin-bottom: {{ section.settings.heading_margin_bottom_tablet }}px;
+    }
+
+    .kawaii-drawings-subtitle-{{ section.id }} {
+      font-size: {{ section.settings.subtitle_size_tablet }}px;
+    }
+
+    .kawaii-drawing-card-{{ section.id }} {
+      max-width: {{ section.settings.card_max_width_tablet }}px;
+      border-radius: {{ section.settings.card_border_radius_tablet }}px;
+    }
+
+    .kawaii-drawings-cta-{{ section.id }} {
+      margin-top: {{ section.settings.cta_margin_top_tablet }}px;
+    }
+
+    .kawaii-drawings-btn-{{ section.id }} {
+      font-size: {{ section.settings.btn_font_size_tablet }}px;
+      padding: {{ section.settings.btn_padding_y_tablet }}px {{ section.settings.btn_padding_x_tablet }}px;
+    }
+  }
+
+  /* Tablet Portrait */
+  @media (max-width: 991px) {
+    .kawaii-drawings-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_tablet_portrait }}, 1fr);
+    }
+  }
+
+  /* Mobile Landscape */
+  @media (max-width: 767px) {
+    .kawaii-drawings-section-{{ section.id }} {
+      padding: {{ section.settings.section_padding_top_mobile }}px {{ section.settings.section_padding_side_mobile }}px {{ section.settings.section_padding_bottom_mobile }}px;
+      margin: {{ section.settings.section_margin_top_mobile }}px {{ section.settings.section_margin_side_mobile }}px {{ section.settings.section_margin_bottom_mobile }}px;
+      border-radius: {{ section.settings.section_border_radius_mobile }}px;
+    }
+
+    .kawaii-drawings-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+      gap: {{ section.settings.grid_gap_mobile }}px;
+    }
+
+    .kawaii-drawings-title-{{ section.id }} {
+      font-size: {{ section.settings.heading_size_mobile }}px;
+      margin-bottom: {{ section.settings.heading_margin_bottom_mobile }}px;
+      letter-spacing: {{ section.settings.heading_letter_spacing_mobile }}px;
+    }
+
+    .kawaii-drawings-subtitle-{{ section.id }} {
+      font-size: {{ section.settings.subtitle_size_mobile }}px;
+      margin-bottom: {{ section.settings.subtitle_margin_bottom_mobile }}px;
+    }
+
+    .kawaii-drawing-card-{{ section.id }} {
+      max-width: {{ section.settings.card_max_width_mobile }}px;
+      border-radius: {{ section.settings.card_border_radius_mobile }}px;
+      border-width: {{ section.settings.card_border_width_mobile }}px;
+    }
+
+    .kawaii-drawings-cta-{{ section.id }} {
+      margin-top: {{ section.settings.cta_margin_top_mobile }}px;
+    }
+
+    .kawaii-drawings-btn-{{ section.id }} {
+      font-size: {{ section.settings.btn_font_size_mobile }}px;
+      padding: {{ section.settings.btn_padding_y_mobile }}px {{ section.settings.btn_padding_x_mobile }}px;
+      border-radius: {{ section.settings.btn_border_radius_mobile }}px;
+    }
+  }
+
+  /* Small Mobile */
+  @media (max-width: 479px) {
+    .kawaii-drawings-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_small_mobile }}, 1fr);
+      gap: {{ section.settings.grid_gap_small_mobile }}px;
+    }
+
+    .kawaii-drawings-title-{{ section.id }} {
+      font-size: {{ section.settings.heading_size_small_mobile }}px;
+    }
+
+    .kawaii-drawings-btn-{{ section.id }} {
+      width: {{ section.settings.btn_full_width_mobile | default: false | ternary: '100%', 'auto' }};
+    }
+  }
+
+  /* Image Popup Modal */
+  .kawaii-image-modal-{{ section.id }} {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+  }
+
+  .kawaii-image-modal-{{ section.id }}.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .kawaii-modal-content-{{ section.id }} {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kawaii-modal-image-wrapper-{{ section.id }} {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .kawaii-modal-image-{{ section.id }} {
+    display: block;
+    max-width: 85vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .kawaii-modal-close-{{ section.id }} {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+  }
+
+  .kawaii-modal-close-{{ section.id }}:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+
+  .kawaii-modal-close-{{ section.id }} svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+  }
+
+  /* Navigation arrows */
+  .kawaii-modal-nav-{{ section.id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+  }
+
+  .kawaii-modal-nav-{{ section.id }}:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .kawaii-modal-nav-{{ section.id }} svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+  }
+
+  .kawaii-modal-prev-{{ section.id }} {
+    left: -70px;
+  }
+
+  .kawaii-modal-next-{{ section.id }} {
+    right: -70px;
+  }
+
+  /* Mobile adjustments for modal */
+  @media (max-width: 767px) {
+    .kawaii-modal-content-{{ section.id }} {
+      max-width: 95vw;
+    }
+
+    .kawaii-modal-image-wrapper-{{ section.id }} {
+      border-radius: 12px;
+    }
+
+    .kawaii-modal-image-{{ section.id }} {
+      max-width: 92vw;
+      max-height: 80vh;
+    }
+
+    .kawaii-modal-close-{{ section.id }} {
+      top: -48px;
+      width: 40px;
+      height: 40px;
+    }
+
+    .kawaii-modal-nav-{{ section.id }} {
+      width: 40px;
+      height: 40px;
+    }
+
+    .kawaii-modal-prev-{{ section.id }} {
+      left: 10px;
+    }
+
+    .kawaii-modal-next-{{ section.id }} {
+      right: 10px;
+    }
+  }
+
+  /* Prevent body scroll when modal is open */
+  body.kawaii-modal-open-{{ section.id }} {
+    overflow: hidden;
+  }
+
+  /* Make cards clickable */
+  .kawaii-drawing-card-{{ section.id }} {
+    cursor: pointer;
+  }
+</style>
+
+<section class="kawaii-drawings-section-{{ section.id }}" id="kawaii-drawings-{{ section.id }}">
+  <div class="kawaii-drawings-overlay"></div>
+  <div class="kawaii-drawings-container-{{ section.id }}">
+    {% if section.settings.show_heading and section.settings.heading != blank %}
+      <{{ section.settings.heading_tag }} class="kawaii-drawings-title-{{ section.id }}">
+        {{ section.settings.heading }}
+      </{{ section.settings.heading_tag }}>
+    {% endif %}
+
+    {% if section.settings.show_subtitle and section.settings.subtitle != blank %}
+      <p class="kawaii-drawings-subtitle-{{ section.id }}">{{ section.settings.subtitle }}</p>
+    {% endif %}
+
+    <div class="kawaii-drawings-grid-{{ section.id }}">
+      {% for block in section.blocks %}
+        <div class="kawaii-drawing-card-{{ section.id }}" {{ block.shopify_attributes }}>
+          {% if block.settings.link != blank %}
+            <a href="{{ block.settings.link }}" class="kawaii-drawing-link-{{ section.id }}" {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %} aria-label="{{ block.settings.alt_text | default: 'View drawing' | escape }}">
+          {% endif %}
+
+          <div class="kawaii-drawing-media-wrapper-{{ section.id }}">
+            {% if block.settings.image != blank %}
+              <img
+                src="{{ block.settings.image | image_url: width: 800 }}"
+                srcset="{{ block.settings.image | image_url: width: 400 }} 400w,
+                        {{ block.settings.image | image_url: width: 600 }} 600w,
+                        {{ block.settings.image | image_url: width: 800 }} 800w,
+                        {{ block.settings.image | image_url: width: 1000 }} 1000w"
+                sizes="(max-width: 479px) 90vw, (max-width: 767px) 45vw, (max-width: 991px) 30vw, 350px"
+                alt="{{ block.settings.image.alt | default: block.settings.alt_text | escape }}"
+                class="kawaii-drawing-media-{{ section.id }}"
+                loading="lazy"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+              >
+            {% else %}
+              <div class="kawaii-drawing-placeholder-{{ section.id }}">
+                {{ 'image' | placeholder_svg_tag }}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if block.settings.link != blank %}
+            </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.show_cta and section.settings.cta_text != blank %}
+      <div class="kawaii-drawings-cta-{{ section.id }}">
+        <a href="{{ section.settings.cta_link }}" class="kawaii-drawings-btn-{{ section.id }}" {% if section.settings.cta_open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+          {{ section.settings.cta_text }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Image Popup Modal -->
+  <div class="kawaii-image-modal-{{ section.id }}" id="kawaii-image-modal-{{ section.id }}">
+    <div class="kawaii-modal-content-{{ section.id }}">
+      <button class="kawaii-modal-close-{{ section.id }}" aria-label="Close image">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+      </button>
+      <button class="kawaii-modal-nav-{{ section.id }} kawaii-modal-prev-{{ section.id }}" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </button>
+      <div class="kawaii-modal-image-wrapper-{{ section.id }}">
+        <img class="kawaii-modal-image-{{ section.id }}" src="" alt="">
+      </div>
+      <button class="kawaii-modal-nav-{{ section.id }} kawaii-modal-next-{{ section.id }}" aria-label="Next image">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.getElementById('kawaii-drawings-{{ section.id }}');
+    const modal = document.getElementById('kawaii-image-modal-{{ section.id }}');
+    const modalImage = modal.querySelector('.kawaii-modal-image-{{ section.id }}');
+    const modalClose = modal.querySelector('.kawaii-modal-close-{{ section.id }}');
+    const prevBtn = modal.querySelector('.kawaii-modal-prev-{{ section.id }}');
+    const nextBtn = modal.querySelector('.kawaii-modal-next-{{ section.id }}');
+    const cards = section.querySelectorAll('.kawaii-drawing-card-{{ section.id }}');
+
+    let currentIndex = 0;
+    let images = [];
+
+    // Collect all images
+    cards.forEach(function(card, index) {
+      const img = card.querySelector('.kawaii-drawing-media-{{ section.id }}');
+      if (img) {
+        images.push({
+          src: img.src.replace(/width=\d+/, 'width=1200'),
+          alt: img.alt,
+          index: index
+        });
+      }
+    });
+
+    function openModal(index) {
+      if (images.length === 0) return;
+      currentIndex = index;
+      updateModalImage();
+      modal.style.display = 'flex';
+      document.body.classList.add('kawaii-modal-open-{{ section.id }}');
+      requestAnimationFrame(function() {
+        modal.classList.add('active');
+      });
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      setTimeout(function() {
+        modal.style.display = 'none';
+        document.body.classList.remove('kawaii-modal-open-{{ section.id }}');
+      }, 300);
+    }
+
+    function updateModalImage() {
+      if (images[currentIndex]) {
+        modalImage.src = images[currentIndex].src;
+        modalImage.alt = images[currentIndex].alt;
+      }
+      // Hide nav buttons if only one image
+      if (images.length <= 1) {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+      } else {
+        prevBtn.style.display = 'flex';
+        nextBtn.style.display = 'flex';
+      }
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      updateModalImage();
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % images.length;
+      updateModalImage();
+    }
+
+    // Card click handlers
+    cards.forEach(function(card, index) {
+      card.addEventListener('click', function(e) {
+        // Don't open modal if clicking a link inside the card
+        if (e.target.closest('a')) return;
+        e.preventDefault();
+        openModal(index);
+      });
+    });
+
+    // Close button
+    modalClose.addEventListener('click', function(e) {
+      e.stopPropagation();
+      closeModal();
+    });
+
+    // Nav buttons
+    prevBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      showPrev();
+    });
+
+    nextBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      showNext();
+    });
+
+    // Click outside to close
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+      if (!modal.classList.contains('active')) return;
+
+      if (e.key === 'Escape') {
+        closeModal();
+      } else if (e.key === 'ArrowLeft') {
+        showPrev();
+      } else if (e.key === 'ArrowRight') {
+        showNext();
+      }
+    });
+
+    // Swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    modal.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    modal.addEventListener('touchend', function(e) {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          showNext(); // Swipe left = next
+        } else {
+          showPrev(); // Swipe right = prev
+        }
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Kawaii Follower Drawings",
+  "tag": "section",
+  "class": "section-kawaii-drawings",
+  "settings": [
+    {
+      "type": "header",
+      "content": "=== HEADING SETTINGS ==="
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show section heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading text",
+      "default": "Drawing of Followers"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading HTML tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#C25B78"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" },
+        { "value": "900", "label": "Black" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "italic"
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "UPPERCASE" },
+        { "value": "lowercase", "label": "lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "label": "Heading line height",
+      "default": 1.2
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -2,
+      "max": 10,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing_mobile",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Heading letter spacing (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Heading Size"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_size_tablet",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_size_small_mobile",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Small Mobile",
+      "default": 26
+    },
+    {
+      "type": "header",
+      "content": "Heading Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom_tablet",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom_mobile",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "=== SUBTITLE SETTINGS ==="
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subtitle",
+      "label": "Show subtitle",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle text",
+      "default": "Beautiful artwork from our amazing community!"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#666666"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_weight",
+      "label": "Subtitle weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size (Desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_tablet",
+      "min": 13,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size (Tablet)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "subtitle_margin_bottom",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Subtitle margin bottom (Desktop)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "subtitle_margin_bottom_mobile",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Subtitle margin bottom (Mobile)",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "=== CTA BUTTON ==="
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show CTA button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button text",
+      "default": "Join Us on Instagram"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "cta_open_new_tab",
+      "label": "Open in new tab",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Button Spacing"
+    },
+    {
+      "type": "range",
+      "id": "cta_margin_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin top (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "cta_margin_top_tablet",
+      "min": 15,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin top (Tablet)",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "cta_margin_top_mobile",
+      "min": 15,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin top (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Button Colors"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Background color",
+      "default": "#9CB86B"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color_hover",
+      "label": "Background color (hover)",
+      "default": "#8AA85B"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color_hover",
+      "label": "Text color (hover)",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "Border color",
+      "default": "#9CB86B"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color_hover",
+      "label": "Border color (hover)",
+      "default": "#8AA85B"
+    },
+    {
+      "type": "header",
+      "content": "Button Style"
+    },
+    {
+      "type": "range",
+      "id": "btn_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "btn_font_size_tablet",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Tablet)",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "btn_font_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "btn_font_weight",
+      "label": "Font weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "header",
+      "content": "Button Padding"
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_y",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical (Desktop)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_x",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Horizontal (Desktop)",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_y_tablet",
+      "min": 8,
+      "max": 26,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical (Tablet)",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_x_tablet",
+      "min": 14,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Horizontal (Tablet)",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_y_mobile",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical (Mobile)",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_x_mobile",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Horizontal (Mobile)",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Button Border"
+    },
+    {
+      "type": "range",
+      "id": "btn_border_width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "btn_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius (Desktop)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "btn_border_radius_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius (Mobile)",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Button Shadow"
+    },
+    {
+      "type": "checkbox",
+      "id": "btn_shadow_enabled",
+      "label": "Enable button shadow",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "btn_shadow_x",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow X offset",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "btn_shadow_y",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow Y offset",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "btn_shadow_blur",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow blur",
+      "default": 10
+    },
+    {
+      "type": "color",
+      "id": "btn_shadow_color",
+      "label": "Shadow color",
+      "default": "rgba(0,0,0,0.15)"
+    },
+    {
+      "type": "checkbox",
+      "id": "btn_full_width_mobile",
+      "label": "Full width on mobile",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "=== LAYOUT SETTINGS ==="
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 800,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "label": "Container max width",
+      "default": 1200
+    },
+    {
+      "type": "header",
+      "content": "Columns"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Desktop (1200px+)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Tablet Landscape (992-1199px)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet_portrait",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Tablet Portrait (768-991px)",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile (480-767px)",
+      "options": [
+        { "value": "1", "label": "1 Column" },
+        { "value": "2", "label": "2 Columns" },
+        { "value": "3", "label": "3 Columns" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "columns_small_mobile",
+      "label": "Small Mobile (<480px)",
+      "options": [
+        { "value": "1", "label": "1 Column" },
+        { "value": "2", "label": "2 Columns" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "header",
+      "content": "Grid Gap"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_large",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Large Desktop (1400px+)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_tablet",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_mobile",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_small_mobile",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Small Mobile",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "=== SECTION SPACING ==="
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_side",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Tablet Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_tablet",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_tablet",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "section_padding_side_tablet",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_side_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Desktop Margin"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_side",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Tablet Margin"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_tablet",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_tablet",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_side_tablet",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Margin"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_side_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "=== CARD SETTINGS ==="
+    },
+    {
+      "type": "header",
+      "content": "Card Size"
+    },
+    {
+      "type": "range",
+      "id": "card_max_width",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Max width (Desktop)",
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "card_max_width_tablet",
+      "min": 180,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Max width (Tablet)",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "card_max_width_mobile",
+      "min": 150,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Max width (Mobile)",
+      "default": 320
+    },
+    {
+      "type": "text",
+      "id": "card_aspect_ratio",
+      "label": "Aspect ratio",
+      "info": "e.g., 1/1 for square, 4/3, 3/4, 16/9",
+      "default": "1/1"
+    },
+    {
+      "type": "header",
+      "content": "Card Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Border color",
+      "default": "#5D4E37"
+    },
+    {
+      "type": "header",
+      "content": "Card Border"
+    },
+    {
+      "type": "range",
+      "id": "card_border_width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width (Desktop)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "card_border_width_mobile",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width (Mobile)",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius (Desktop)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius_tablet",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius (Tablet)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius (Mobile)",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Card Shadow"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_shadow_enabled",
+      "label": "Enable card shadow",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_x",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow X offset",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_y",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow Y offset",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_blur",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow blur",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_spread",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow spread",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "card_shadow_color",
+      "label": "Shadow color",
+      "default": "rgba(0,0,0,0.1)"
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "cover", "label": "Cover (fill card)" },
+        { "value": "contain", "label": "Contain (show full image)" },
+        { "value": "fill", "label": "Fill (stretch)" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "header",
+      "content": "=== HOVER EFFECTS ==="
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_effects",
+      "label": "Enable hover effects",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "hover_transition_duration",
+      "min": 100,
+      "max": 800,
+      "step": 50,
+      "unit": "ms",
+      "label": "Transition duration",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "hover_lift",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Lift amount",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "hover_scale",
+      "label": "Scale amount",
+      "options": [
+        { "value": "1", "label": "None (1x)" },
+        { "value": "1.02", "label": "1.02x" },
+        { "value": "1.05", "label": "1.05x" },
+        { "value": "1.08", "label": "1.08x" },
+        { "value": "1.1", "label": "1.1x" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_hover_zoom",
+      "label": "Zoom image on hover",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "image_hover_zoom_scale",
+      "label": "Image zoom scale",
+      "options": [
+        { "value": "1.02", "label": "1.02x (subtle)" },
+        { "value": "1.05", "label": "1.05x" },
+        { "value": "1.08", "label": "1.08x" },
+        { "value": "1.1", "label": "1.1x" },
+        { "value": "1.15", "label": "1.15x" },
+        { "value": "1.2", "label": "1.2x (strong)" }
+      ],
+      "default": "1.05"
+    },
+    {
+      "type": "header",
+      "content": "Hover Shadow"
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_shadow_enabled",
+      "label": "Enable hover shadow",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "hover_shadow_x",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow X offset",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "hover_shadow_y",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow Y offset",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "hover_shadow_blur",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Shadow blur",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "hover_shadow_spread",
+      "min": -20,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow spread",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "hover_shadow_color",
+      "label": "Shadow color",
+      "default": "rgba(0,0,0,0.15)"
+    },
+    {
+      "type": "header",
+      "content": "=== BACKGROUND SETTINGS ==="
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "select",
+      "id": "background_position",
+      "label": "Background position",
+      "options": [
+        { "value": "top left", "label": "Top Left" },
+        { "value": "top center", "label": "Top Center" },
+        { "value": "top right", "label": "Top Right" },
+        { "value": "center left", "label": "Center Left" },
+        { "value": "center center", "label": "Center" },
+        { "value": "center right", "label": "Center Right" },
+        { "value": "bottom left", "label": "Bottom Left" },
+        { "value": "bottom center", "label": "Bottom Center" },
+        { "value": "bottom right", "label": "Bottom Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "background_size",
+      "label": "Background size",
+      "options": [
+        { "value": "cover", "label": "Cover" },
+        { "value": "contain", "label": "Contain" },
+        { "value": "auto", "label": "Auto" },
+        { "value": "100% 100%", "label": "Stretch" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "background_repeat",
+      "label": "Background repeat",
+      "options": [
+        { "value": "no-repeat", "label": "No Repeat" },
+        { "value": "repeat", "label": "Repeat" },
+        { "value": "repeat-x", "label": "Repeat Horizontal" },
+        { "value": "repeat-y", "label": "Repeat Vertical" }
+      ],
+      "default": "no-repeat"
+    },
+    {
+      "type": "header",
+      "content": "Background Overlay"
+    },
+    {
+      "type": "checkbox",
+      "id": "background_overlay_enabled",
+      "label": "Enable background overlay",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background_overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "background_overlay_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Overlay opacity",
+      "default": 0.5
+    },
+    {
+      "type": "header",
+      "content": "Section Border Radius"
+    },
+    {
+      "type": "range",
+      "id": "section_border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_border_radius_tablet",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_border_radius_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "drawing",
+      "name": "Drawing Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Recommended: 800x800px (square)"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt text",
+          "info": "Describe the image for accessibility"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open in new tab",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Follower Drawings",
+      "settings": {
+        "heading": "Drawing of Followers",
+        "show_heading": true,
+        "show_cta": true,
+        "cta_text": "Join Us on Instagram"
+      },
+      "blocks": [
+        {
+          "type": "drawing",
+          "settings": {
+            "alt_text": "Follower drawing 1"
+          }
+        },
+        {
+          "type": "drawing",
+          "settings": {
+            "alt_text": "Follower drawing 2"
+          }
+        },
+        {
+          "type": "drawing",
+          "settings": {
+            "alt_text": "Follower drawing 3"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

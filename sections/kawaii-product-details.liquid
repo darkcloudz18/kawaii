@@ -1,0 +1,259 @@
+{% comment %}
+  Kawaii Product Details Gallery
+  • Displays multiple detail images from product metafields
+  • Supports list.file_reference metafield type (multiple images)
+  • Customizable layout: grid or vertical stack
+  • Optional spacing, shadows, and borders
+  • Perfect for showcasing product features, dimensions, patterns, etc.
+  • PERFORMANCE: Optimized images, lazy loading, GPU acceleration
+{% endcomment %}
+
+<section
+  id="product-details-{{ section.id }}"
+  class="product-details-gallery color-{{ section.settings.color_scheme }}"
+  role="region"
+  aria-label="{{ section.settings.a11y_label | default: 'Product details' }}"
+>
+  {%- style -%}
+  #product-details-{{ section.id }}{
+    --bg-color: {{ section.settings.bg_color }};
+    --img-radius: {{ section.settings.image_radius }}px;
+    --img-shadow: {% if section.settings.image_shadow %}0 8px 24px rgba(0,0,0,0.1){% else %}none{% endif %};
+    --img-border: {{ section.settings.image_border }}px solid {{ section.settings.border_color }};
+
+    background-color: var(--bg-color);
+    position: relative;
+  }
+
+  #product-details-{{ section.id }} .details-wrap{
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding: {{ section.settings.pad_y }}px {{ section.settings.pad_x }}px;
+  }
+
+  #product-details-{{ section.id }} .section-heading{
+    text-align: {{ section.settings.heading_align }};
+    margin: 0 0 {{ section.settings.heading_spacing }}px;
+    font-size: clamp(24px, 3vw, {{ section.settings.heading_size }}px);
+    font-weight: {{ section.settings.heading_weight }};
+    color: {{ section.settings.heading_color }};
+    letter-spacing: -0.3px;
+  }
+
+  /* Layout options */
+  {% if section.settings.layout == 'grid' %}
+  #product-details-{{ section.id }} .images-container{
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+    gap: {{ section.settings.gap }}px;
+    transform: translateZ(0);
+  }
+
+  @media (max-width: 989px){
+    #product-details-{{ section.id }} .images-container{
+      grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+    }
+  }
+  {% else %}
+  #product-details-{{ section.id }} .images-container{
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.gap }}px;
+    max-width: {{ section.settings.stack_max_width }}px;
+    margin: 0 auto;
+    transform: translateZ(0);
+  }
+  {% endif %}
+
+  #product-details-{{ section.id }} .detail-image-wrapper{
+    content-visibility: auto;
+  }
+
+  #product-details-{{ section.id }} .detail-image{
+    position: relative;
+    border-radius: var(--img-radius);
+    overflow: hidden;
+    box-shadow: var(--img-shadow);
+    border: var(--img-border);
+    {% if section.settings.image_bg != blank %}
+      background: {{ section.settings.image_bg }};
+      padding: {{ section.settings.image_padding }}px;
+    {% endif %}
+  }
+
+  #product-details-{{ section.id }} .detail-image img{
+    width: 100%;
+    height: auto;
+    display: block;
+    transform: translateZ(0);
+    {% if section.settings.image_bg != blank %}
+      border-radius: calc(var(--img-radius) - {{ section.settings.image_padding }}px);
+    {% endif %}
+  }
+
+  /* Optional caption */
+  #product-details-{{ section.id }} .image-caption{
+    text-align: center;
+    margin-top: 12px;
+    font-size: {{ section.settings.caption_size }}px;
+    color: {{ section.settings.caption_color }};
+    font-style: italic;
+  }
+
+  /* Empty state */
+  #product-details-{{ section.id }} .empty-state{
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+    font-size: 14px;
+  }
+  {%- endstyle -%}
+
+  <div class="details-wrap">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="section-heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- liquid
+      # Get images from metafield
+      assign detail_images = product.metafields[section.settings.metafield_namespace][section.settings.metafield_key].value
+      assign has_images = false
+
+      if detail_images != blank
+        assign has_images = true
+      endif
+    -%}
+
+    {% if has_images %}
+      <div class="images-container">
+        {%- for image in detail_images -%}
+          <div class="detail-image-wrapper">
+            <div class="detail-image">
+              {%- liquid
+                # Calculate optimal sizes based on layout
+                if section.settings.layout == 'grid'
+                  if section.settings.columns_desktop == 1
+                    assign desktop_size = '1200px'
+                  elsif section.settings.columns_desktop == 2
+                    assign desktop_size = '600px'
+                  elsif section.settings.columns_desktop == 3
+                    assign desktop_size = '400px'
+                  else
+                    assign desktop_size = '300px'
+                  endif
+                else
+                  assign desktop_size = section.settings.stack_max_width | append: 'px'
+                endif
+
+                # Determine loading priority
+                if forloop.index <= 2
+                  assign img_loading = 'eager'
+                  assign img_fetchpriority = 'high'
+                else
+                  assign img_loading = 'lazy'
+                  assign img_fetchpriority = 'auto'
+                endif
+              -%}
+
+              <img
+                src="{{ image | image_url: width: 800 }}"
+                srcset="
+                  {{ image | image_url: width: 400 }} 400w,
+                  {{ image | image_url: width: 600 }} 600w,
+                  {{ image | image_url: width: 800 }} 800w,
+                  {{ image | image_url: width: 1000 }} 1000w,
+                  {{ image | image_url: width: 1200 }} 1200w"
+                sizes="(max-width: 749px) 90vw, (max-width: 989px) 80vw, {{ desktop_size }}"
+                alt="{{ image.alt | default: product.title | escape }}"
+                width="{{ image.width }}"
+                height="{{ image.height }}"
+                loading="{{ img_loading }}"
+                fetchpriority="{{ img_fetchpriority }}"
+                decoding="async">
+            </div>
+            {%- if section.settings.show_captions and image.alt != blank -%}
+              <p class="image-caption">{{ image.alt }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No detail images found. Please add images to the <strong>{{ section.settings.metafield_namespace }}.{{ section.settings.metafield_key }}</strong> metafield.</p>
+        <p style="font-size: 12px; margin-top: 8px;">Metafield type should be: <code>list.file_reference</code></p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Product Gallery",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "a11y_label", "label": "ARIA label", "default": "Product details" },
+
+    { "type": "header", "content": "⚙️ Metafield Setup" },
+    { "type": "paragraph", "content": "Create a metafield with type 'list.file_reference' to store multiple images. Go to Settings > Custom Data > Products to create it." },
+    { "type": "text", "id": "metafield_namespace", "label": "Metafield namespace", "default": "custom", "info": "The namespace of your metafield (e.g., 'custom')" },
+    { "type": "text", "id": "metafield_key", "label": "Metafield key", "default": "detail_images", "info": "The key of your metafield (e.g., 'detail_images')" },
+
+    { "type": "header", "content": "Section Heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Product Details" },
+    { "type": "range", "id": "heading_size", "label": "Heading size (px)", "min": 20, "max": 56, "step": 2, "default": 32 },
+    { "type": "select", "id": "heading_weight", "label": "Heading weight", "default": "700", "options": [
+      { "value": "600", "label": "Semibold (600)" },
+      { "value": "700", "label": "Bold (700)" },
+      { "value": "800", "label": "Extra Bold (800)" }
+    ]},
+    { "type": "select", "id": "heading_align", "label": "Heading alignment", "default": "center", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "right", "label": "Right" }
+    ]},
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#4A4A4A" },
+    { "type": "range", "id": "heading_spacing", "label": "Space below heading (px)", "min": 12, "max": 80, "step": 4, "default": 40 },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "layout", "label": "Layout style", "default": "grid", "options": [
+      { "value": "grid", "label": "Grid (multiple columns)" },
+      { "value": "stack", "label": "Stack (single column)" }
+    ]},
+    { "type": "range", "id": "columns_desktop", "label": "Columns (desktop)", "min": 1, "max": 4, "step": 1, "default": 2, "info": "Only applies to grid layout" },
+    { "type": "select", "id": "columns_mobile", "label": "Columns (mobile)", "default": "1", "info": "Only applies to grid layout", "options": [
+      { "value": "1", "label": "1 column" },
+      { "value": "2", "label": "2 columns" }
+    ]},
+    { "type": "range", "id": "stack_max_width", "label": "Stack max width (px)", "min": 400, "max": 1200, "step": 20, "default": 800, "info": "Only applies to stack layout" },
+    { "type": "range", "id": "gap", "label": "Gap between images (px)", "min": 8, "max": 80, "step": 2, "default": 24 },
+
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "max_width", "label": "Max width (px)", "min": 800, "max": 1600, "step": 20, "default": 1200 },
+    { "type": "range", "id": "pad_x", "label": "Padding X (px)", "min": 0, "max": 80, "step": 2, "default": 40 },
+    { "type": "range", "id": "pad_y", "label": "Padding Y (px)", "min": 12, "max": 160, "step": 4, "default": 60 },
+
+    { "type": "header", "content": "Image Styling" },
+    { "type": "range", "id": "image_radius", "label": "Corner radius (px)", "min": 0, "max": 48, "step": 1, "default": 16 },
+    { "type": "checkbox", "id": "image_shadow", "label": "Enable shadow", "default": true },
+    { "type": "range", "id": "image_border", "label": "Border width (px)", "min": 0, "max": 6, "step": 1, "default": 0 },
+    { "type": "color", "id": "border_color", "label": "Border color", "default": "#DDDDDD" },
+    { "type": "color", "id": "image_bg", "label": "Image background", "info": "Leave empty for no background" },
+    { "type": "range", "id": "image_padding", "label": "Image padding (px)", "min": 0, "max": 40, "step": 2, "default": 0, "info": "Only applies when background is set" },
+
+    { "type": "header", "content": "Captions" },
+    { "type": "checkbox", "id": "show_captions", "label": "Show image captions", "default": false, "info": "Uses image alt text as caption" },
+    { "type": "range", "id": "caption_size", "label": "Caption size (px)", "min": 11, "max": 18, "step": 1, "default": 14 },
+    { "type": "color", "id": "caption_color", "label": "Caption color", "default": "#666666" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#FFFFFF" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Product Gallery"
+    }
+  ]
+}
+{% endschema %}

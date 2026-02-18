@@ -1,0 +1,85 @@
+{% comment %}
+  Renders social icons.
+  Accepts:
+  - class: {String} a class to be added to the <ul> element (optional).
+
+  Usage:
+  {% render 'social-icons',
+    class: 'my-class'
+  %}
+{% endcomment %}
+
+{%- comment -%} Social icons with optional custom uploads {%- endcomment -%}
+<ul class="list-unstyled list-social lo-social" role="list">
+  {%- if settings.social_facebook_link != blank -%}
+    <li class="list-social__item">
+      <a href="{{ settings.social_facebook_link }}" class="list-social__link lo-social__link" target="_blank" rel="noopener" aria-label="Facebook">
+        {%- if settings.social_facebook_icon != blank -%}
+          <img class="lo-social__img" src="{{ settings.social_facebook_icon | image_url }}" alt="Facebook">
+        {%- else -%}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.2h2.4l.36-2.8h-2.76V8.7c0-.81.23-1.36 1.42-1.36h1.52V4.84c-.26-.03-1.16-.11-2.22-.11-2.2 0-3.7 1.34-3.7 3.79v2.11H8.04v2.8h2.48V21h2.98z"/></svg>
+        {%- endif -%}
+      </a>
+    </li>
+  {%- endif -%}
+
+  {%- if settings.social_instagram_link != blank -%}
+    <li class="list-social__item">
+      <a href="{{ settings.social_instagram_link }}" class="list-social__link lo-social__link" target="_blank" rel="noopener" aria-label="Instagram">
+        {%- if settings.social_instagram_icon != blank -%}
+          <img class="lo-social__img" src="{{ settings.social_instagram_icon | image_url }}" alt="Instagram">
+        {%- else -%}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4m0-3.3c-2.56 0-2.88.01-3.89.06-1 .05-1.69.21-2.29.45-.62.24-1.15.56-1.67 1.08-.52.52-.84 1.05-1.08 1.67-.24.6-.4 1.29-.45 2.29C2.06 11.12 2.05 11.44 2.05 14s.01 2.88.06 3.89c.05 1 .21 1.69.45 2.29.24.62.56 1.15 1.08 1.67.52.52 1.05.84 1.67 1.08.6.24 1.29.4 2.29.45 1.01.05 1.33.06 3.89.06s2.88-.01 3.89-.06c1-.05 1.69-.21 2.29-.45.62-.24 1.15-.56 1.67-1.08.52-.52.84-1.05 1.08-1.67.24-.6.4-1.29.45-2.29.05-1.01.06-1.33.06-3.89s-.01-2.88-.06-3.89c-.05-1-.21-1.69-.45-2.29a4.5 4.5 0 0 0-1.08-1.67 4.5 4.5 0 0 0-1.67-1.08c-.6-.24-1.29-.4-2.29-.45C14.88 2.06 14.56 2.05 12 2.05ZM18 5.58a1.18 1.18 0 1 1 0 2.36 1.18 1.18 0 0 1 0-2.36Z"/></svg>
+        {%- endif -%}
+      </a>
+    </li>
+  {%- endif -%}
+
+  {%- if settings.social_youtube_link != blank -%}
+    <li class="list-social__item">
+      <a href="{{ settings.social_youtube_link }}" class="list-social__link lo-social__link" target="_blank" rel="noopener" aria-label="YouTube">
+        {%- if settings.social_youtube_icon != blank -%}
+          <img class="lo-social__img" src="{{ settings.social_youtube_icon | image_url }}" alt="YouTube">
+        {%- else -%}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12s0-3.19-.41-4.68a2.7 2.7 0 0 0-1.9-1.9C17.2 5 12 5 12 5s-5.2 0-7.69.41a2.7 2.7 0 0 0-1.9 1.9C2 8.81 2 12 2 12s0 3.19.41 4.68c.24.84.9 1.5 1.74 1.74C6.8 19 12 19 12 19s5.2 0 7.69-.41a2.7 2.7 0 0 0 1.9-1.9C22 15.19 22 12 22 12ZM10 15.2V8.8l5.2 3.2L10 15.2z"/></svg>
+        {%- endif -%}
+      </a>
+    </li>
+  {%- endif -%}
+
+  {%- if settings.social_tiktok_link != blank -%}
+    <li class="list-social__item">
+      <a href="{{ settings.social_tiktok_link }}" class="list-social__link lo-social__link" target="_blank" rel="noopener" aria-label="TikTok">
+        {%- if settings.social_tiktok_icon != blank -%}
+          <img class="lo-social__img" src="{{ settings.social_tiktok_icon | image_url }}" alt="TikTok">
+        {%- else -%}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 8.5a7.6 7.6 0 0 1-4.6-1.52v6.23A5.71 5.71 0 1 1 9.3 7.76v2.86a2.85 2.85 0 1 0 2 2.72V2h3.2a7.6 7.6 0 0 0 6.5 6.5z"/></svg>
+        {%- endif -%}
+      </a>
+    </li>
+  {%- endif -%}
+
+  {%- if settings.social_snapchat_link != blank -%}
+    <li class="list-social__item">
+      <a href="{{ settings.social_snapchat_link }}" class="list-social__link lo-social__link" target="_blank" rel="noopener" aria-label="Snapchat">
+        {%- if settings.social_snapchat_icon != blank -%}
+          <img class="lo-social__img" src="{{ settings.social_snapchat_icon | image_url }}" alt="Snapchat">
+        {%- else -%}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c2.9 0 5 2 5 4.9 0 1 .1 1.4.6 2 .5.6 1.1.8 1.8 1-.4.8-1.3 1.3-2.2 1.4-.3 1.7-1.4 3.4-4.3 3.6V19h-2v-2.6c-2.8-.2-3.9-1.9-4.2-3.6-.9-.1-1.8-.6-2.2-1.4.7-.2 1.3-.4 1.8-1 .5-.6.6-1 .6-2 0-2.9 2.1-4.9 5-4.9Z"/></svg>
+        {%- endif -%}
+      </a>
+    </li>
+  {%- endif -%}
+
+  {%- if settings.social_webtoon_link != blank -%}
+    <li class="list-social__item">
+      <a href="{{ settings.social_webtoon_link }}" class="list-social__link lo-social__link" target="_blank" rel="noopener" aria-label="Webtoon">
+        {%- if settings.social_webtoon_icon != blank -%}
+         <img class="lo-social__img lo-social__img--webtoon" src="{{ settings.social_webtoon_icon | image_url }}" alt="Webtoon">
+        {%- else -%}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16v8.5C20 17.8 12 22 12 22S4 17.8 4 12.5V4z"/></svg>
+        {%- endif -%}
+      </a>
+    </li>
+  {%- endif -%}
+</ul>

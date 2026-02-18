@@ -1,0 +1,775 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_ECn4Xa": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_mi3Xgx": {
+          "type": "heading",
+          "settings": {
+            "heading": "Bring Cute Little Moments to Life with Kawaii Sprouts Coloring Books!",
+            "heading_size": "h0"
+          }
+        }
+      },
+      "block_order": [
+        "heading_mi3Xgx"
+      ],
+      "custom_css": [
+        ".rich-text__blocks {max-width: 85rem;}",
+        "h2 {padding-bottom: 20px;}",
+        ".rich-text__buttons:hover {border: transparent;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-9888f84f-b517-4095-9d2e-4bf1a431eb2c",
+        "full_width": true,
+        "padding_top": 100,
+        "padding_bottom": 40
+      }
+    },
+    "kawaii_cta_button_BtjccV": {
+      "type": "kawaii-cta-button",
+      "name": "Kawaii CTA Button",
+      "settings": {
+        "btn_text": "Shop Now",
+        "btn_link": "shopify://collections/digital-bundles",
+        "open_new_tab": false,
+        "btn_bg_color": "#b3cc57",
+        "btn_text_color": "#ffffff",
+        "btn_font_size": 16,
+        "mobile_btn_font_size": 18,
+        "btn_font_weight": "400",
+        "btn_radius": 50,
+        "btn_shadow": false,
+        "btn_text_transform": "none",
+        "btn_letter_spacing": 1,
+        "btn_hover_bg": "#f5cfe0",
+        "btn_hover_text": "",
+        "btn_padding_y": 6,
+        "btn_padding_x": 60,
+        "mobile_full_width": false,
+        "mobile_btn_padding_y": 14,
+        "mobile_btn_padding_x": 40,
+        "show_border": false,
+        "border_color": "#c9d99a",
+        "border_offset": 6,
+        "border_offset_x": 0,
+        "alignment": "center",
+        "section_bg": "rgba(0,0,0,0)",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "padding_side": 20,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "mobile_padding_side": 15
+      }
+    },
+    "slideshow_kawaii_jXyE7d": {
+      "type": "slideshow-kawaii",
+      "blocks": {
+        "slide_CHEbRC": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Hero-Desktop_1.jpg",
+            "mobile_image": "shopify://shop_images/Hero-Mobile_1.jpg",
+            "alt": "",
+            "eyebrow": "",
+            "heading": "",
+            "subheading": "",
+            "text_color": "#ffffff",
+            "hide_content": false,
+            "h_align": "center",
+            "v_align": "middle",
+            "link": "",
+            "link_new_tab": false,
+            "link_aria": "",
+            "button_label": "",
+            "button_link": "",
+            "button_new_tab": false,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "slide_f7wTEw": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/KS_Shopify_-_Homepage_Banner_desktop.png",
+            "mobile_image": "shopify://shop_images/KS_Shopify_-_Homepage_Banner_mobile.png",
+            "alt": "",
+            "eyebrow": "",
+            "heading": "",
+            "subheading": "",
+            "text_color": "#ffffff",
+            "hide_content": false,
+            "h_align": "center",
+            "v_align": "middle",
+            "link": "",
+            "link_new_tab": false,
+            "link_aria": "",
+            "button_label": "",
+            "button_link": "",
+            "button_new_tab": false,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "slide_zgR6QD": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Hero-Desktop_2.png",
+            "mobile_image": "shopify://shop_images/Hero-Mobile_2.png",
+            "alt": "",
+            "eyebrow": "",
+            "heading": "",
+            "subheading": "",
+            "text_color": "#ffffff",
+            "hide_content": false,
+            "h_align": "center",
+            "v_align": "middle",
+            "link": "",
+            "link_new_tab": false,
+            "link_aria": "",
+            "button_label": "",
+            "button_link": "",
+            "button_new_tab": false,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "slide_CHEbRC",
+        "slide_f7wTEw",
+        "slide_zgR6QD"
+      ],
+      "custom_css": [
+        ".ks-ss__viewport {padding-block: 30px !important;}"
+      ],
+      "name": "Kawaii Slideshow",
+      "settings": {
+        "color_scheme": "scheme-9888f84f-b517-4095-9d2e-4bf1a431eb2c",
+        "height_desktop": "60vh",
+        "height_mobile": "70vh",
+        "width_desktop": 100,
+        "width_mobile": 90,
+        "mobile_image_fit": "contain",
+        "show_arrows": false,
+        "show_dots": true,
+        "autoplay": true,
+        "interval": 5,
+        "transition": "slide",
+        "content_max": 920,
+        "a11y_label": "Homepage slideshow",
+        "dot_color": "#cccccc",
+        "dot_active_color": "#ab3e5b",
+        "arrow_color": "#333333"
+      }
+    },
+    "kawaii_intro_band_jWA7gD": {
+      "type": "kawaii-intro-band",
+      "custom_css": [
+        "h2 {font-size: 40px; font-weight: 400;}",
+        "section {padding-bottom: 50px;}",
+        "p {font-size: 20px;}"
+      ],
+      "name": "Kawaii Intro Band",
+      "settings": {
+        "color_scheme": "",
+        "desktop_image": "shopify://shop_images/gang_1.png",
+        "image_alt": "Kawaii characters",
+        "img_w_desktop": 1200,
+        "img_h_desktop": 0,
+        "img_w_mobile": 680,
+        "img_h_mobile": 0,
+        "max_width": 1200,
+        "pad_top": 24,
+        "pad_bottom": 24,
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "priority_load": false,
+        "heading": "Hello, Friends!",
+        "text_1": "Coloring isn’t just for kids, it’s for anyone who wants to relax, smile, and spark a little joy. With every page, we bring cozy moments, happy vibes, and a touch of cuteness to your day. Let’s make the world brighter, one color at a time!",
+        "text_2": "",
+        "text_3": "",
+        "heading_color": "#ab3e5b",
+        "text_color": "#4a4a4a"
+      }
+    },
+    "kawaii_physical_coloring_book_yaXe3G": {
+      "type": "kawaii-physical-coloring-book",
+      "blocks": {
+        "slide_aKGdiJ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Mockup.png",
+            "alt": ""
+          }
+        },
+        "slide_TJzkaB": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/KS_PAGE_INDOOR_HOME_8_N_1.png",
+            "alt": ""
+          }
+        },
+        "slide_MR8Hy8": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/KS_NO_CHAR_PEACEFUL_43_N_1_1.png",
+            "alt": ""
+          }
+        },
+        "slide_DPdnCb": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/KS_PAGE_INDOOR_HOME_4_N_1.png",
+            "alt": ""
+          }
+        },
+        "slide_rNKKQL": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/KS_PAGE_OUTDOOR_STREET_19_N_1_1.png",
+            "alt": ""
+          }
+        },
+        "slide_gcthW3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/KS_PAGE_OUTDOOR_GYM_133354_N_1_1.png",
+            "alt": ""
+          }
+        },
+        "slide_Rek9bU": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/KS_PAGE_OUTDOOR_STREET_27_N_1_1.png",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_aKGdiJ",
+        "slide_TJzkaB",
+        "slide_MR8Hy8",
+        "slide_DPdnCb",
+        "slide_rNKKQL",
+        "slide_gcthW3",
+        "slide_Rek9bU"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".cta a {padding: 6px 60px;}"
+      ],
+      "name": "Kawaii Physical Coloring Book",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Physical Coloring Book",
+        "text": "Take a closer look at the Kawaii Sprouts Coloring Book—front and back cover plus sample pages.",
+        "hero_ratio": "16/10",
+        "cta_link": "#",
+        "cta_label": "Buy Now",
+        "accent": "#abce6b",
+        "heading_col": "#8d3649",
+        "text_col": "#333333",
+        "arrow_bg": "#ffffff",
+        "arrow_col": "#c86b73",
+        "btn_bg": "#b3cc57",
+        "btn_col": "#ffffff",
+        "btn_bg_h": "#ab3e5b",
+        "btn_col_h": "#ffffff"
+      }
+    },
+    "kawaii_collection_hero_carousel_gE9TtU": {
+      "type": "kawaii-collection-hero-carousel",
+      "custom_css": [
+        "h2 {font-size: 40px !important; font-weight: 400 !important;}",
+        "a {padding: 6px 60px !important; font-weight: 500 !important;}"
+      ],
+      "name": "Kawaii Collection Hero Carousel",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Physical Coloring Book",
+        "source_collection": "physical-coloring-book",
+        "filter_tag": "",
+        "limit": 8,
+        "show_price": true,
+        "hero_ratio": "16/10",
+        "cta_label": "Buy Now",
+        "accent": "#abce6b",
+        "heading_col": "#ab3e5b",
+        "text_col": "#333333",
+        "arrow_bg": "#ffffff",
+        "arrow_col": "#c86b73",
+        "btn_bg": "#b3cc57",
+        "btn_col": "#ffffff",
+        "btn_bg_h": "#f5cfe0",
+        "btn_col_h": "#ffffff"
+      }
+    },
+    "kawaii_best_seller_bundles_Wp4gDh": {
+      "type": "kawaii-best-seller-bundles",
+      "blocks": {
+        "bundle_kAQPq4": {
+          "type": "bundle",
+          "settings": {
+            "product": "",
+            "ribbon_text": "Bundle 1",
+            "strip_text": "10 DIGITAL COLORING PAGES",
+            "ribbon_bg_override": "",
+            "ribbon_color_override": "",
+            "strip_bg_override": "",
+            "strip_color_override": ""
+          }
+        }
+      },
+      "block_order": [
+        "bundle_kAQPq4"
+      ],
+      "custom_css": [
+        "section {padding-block: 50px;}",
+        "h2 {padding-bottom: 30px; font-size: 40px !important; font-weight: 400 !important;}"
+      ],
+      "name": "Kawaii Best Seller Bundles",
+      "settings": {
+        "color_scheme": "scheme-9888f84f-b517-4095-9d2e-4bf1a431eb2c",
+        "heading": "Best Seller Digital Bundles",
+        "subheading": "",
+        "mode": "collection",
+        "source_collection": "digital-bundles",
+        "filter_tag": "",
+        "source_limit": 4,
+        "auto_ribbon": false,
+        "ribbon_prefix": "Bundle",
+        "ribbon_global": "",
+        "strip_global": "",
+        "cols_desktop": 2,
+        "cols_mobile": 1,
+        "grid_gap": 18,
+        "image_fit": "contain",
+        "tile_bg": "#f5cfe0",
+        "tile_radius": 20,
+        "tile_padding": 28,
+        "image_radius": 25,
+        "ribbon_bg": "#8ac6e7",
+        "ribbon_color": "#ffffff",
+        "strip_bg": "#ff8e9e",
+        "strip_color": "#ffffff",
+        "title_color": "#3c3c3c",
+        "meta_color": "#7a7a7a",
+        "show_vendor": false,
+        "show_price": true,
+        "show_rating": false,
+        "stars_color": "#f6d46b",
+        "price_color": "#3c3c3c",
+        "cta_label": "View More",
+        "cta_link": "shopify://collections/digital-bundles",
+        "cta_bg": "#b3cc57",
+        "cta_color": "#ffffff",
+        "cta_bg_hover": "#f5cfe0",
+        "cta_color_hover": "#ffffff"
+      }
+    },
+    "kawaii_features_ribbon_F3DGNt": {
+      "type": "kawaii-features-ribbon",
+      "blocks": {
+        "feature_aY3fkt": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Box.png",
+            "text": "Free updates on bundles",
+            "url": "",
+            "new_tab": false,
+            "aria_label": ""
+          }
+        },
+        "feature_zTJAXJ": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/palette.png",
+            "text": "Original kawaii characters",
+            "url": "",
+            "new_tab": false,
+            "aria_label": ""
+          }
+        },
+        "feature_K3VGQb": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Earth_Planet.png",
+            "text": "Ships worldwide",
+            "url": "",
+            "new_tab": false,
+            "aria_label": ""
+          }
+        },
+        "feature_twgycH": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Heart.png",
+            "text": "Made for kids & adults",
+            "url": "",
+            "new_tab": false,
+            "aria_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_aY3fkt",
+        "feature_zTJAXJ",
+        "feature_K3VGQb",
+        "feature_twgycH"
+      ],
+      "disabled": true,
+      "name": "Kawaii Features ribbon",
+      "settings": {
+        "color_scheme": "",
+        "bg_color": "rgba(0,0,0,0)",
+        "text_color": "#ffffff",
+        "bg_image_desktop": "shopify://shop_images/gfrgr_1.png",
+        "bg_image_mobile": "shopify://shop_images/Feature_Icons_-_Mobile_Banner.png",
+        "bg_fit": "contain",
+        "bg_position": "center center",
+        "bg_repeat": "no-repeat",
+        "max_width": 1220,
+        "min_height_desktop": 260,
+        "padding_y_desktop": 76,
+        "padding_x_desktop": 40,
+        "gap_desktop": 20,
+        "columns_desktop": 4,
+        "min_height_mobile": 240,
+        "padding_y_mobile": 60,
+        "padding_x_mobile": 22,
+        "gap_mobile": 16,
+        "columns_tablet": 2,
+        "columns_mobile": 1,
+        "force_single_column_small": true,
+        "icon_size_desktop": 36,
+        "icon_size_mobile": 48,
+        "text_size_desktop": 19,
+        "text_size_mobile": 16,
+        "uppercase": false,
+        "text_shadow": false,
+        "corner_radius": 0,
+        "show_inner_shadow": false,
+        "organic_edges": false,
+        "inner_shadow": "",
+        "margin_top": 38,
+        "margin_bottom": 40
+      }
+    },
+    "kawaii_feature_icons_dhwypW": {
+      "type": "kawaii-feature-icons",
+      "blocks": {
+        "feature_hQpazR": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Free_Update_on_Bundles_1.png",
+            "text": "Surprise gifts"
+          }
+        },
+        "feature_NArPdy": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Original_Kawaii_Sprouts_Characters_1.png",
+            "text": "Original kawaii characters"
+          }
+        },
+        "feature_hUXDbP": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Ships_Nationwide_1.png",
+            "text": "Ships worldwide"
+          }
+        },
+        "feature_MWfdRb": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Made_for_Kids_Adults_1.png",
+            "text": "Made for kids & adults"
+          }
+        }
+      },
+      "block_order": [
+        "feature_hQpazR",
+        "feature_NArPdy",
+        "feature_hUXDbP",
+        "feature_MWfdRb"
+      ],
+      "custom_css": [
+        "#kawaii-features-template--17819149992003__kawaii_feature_icons_dhwypW > div > div > div:nth-child(4) > p {padding-left: 5px !important;}"
+      ],
+      "name": "Kawaii Features Icons",
+      "settings": {
+        "show_heading": false,
+        "heading": "Why Choose Us",
+        "heading_color": "#333333",
+        "heading_size": 36,
+        "heading_size_mobile": 28,
+        "heading_margin_bottom": 50,
+        "heading_margin_bottom_mobile": 30,
+        "container_max_width": 1200,
+        "columns_desktop": 4,
+        "columns_tablet": 2,
+        "columns_mobile": "2",
+        "grid_gap": 15,
+        "grid_gap_mobile": 25,
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "section_padding_top_mobile": 40,
+        "section_padding_bottom_mobile": 40,
+        "item_padding": 15,
+        "item_padding_mobile": 10,
+        "icon_size": 150,
+        "icon_size_mobile": 80,
+        "icon_margin_bottom": 20,
+        "icon_margin_bottom_mobile": 15,
+        "text_color": "#ab3e5b",
+        "text_size": 17,
+        "text_size_mobile": 14,
+        "text_weight": "500",
+        "background_color": "#ffffff"
+      }
+    },
+    "kawaii_reviews_grid_kGcbME": {
+      "type": "kawaii-reviews-grid",
+      "blocks": {
+        "review_aqgct3": {
+          "type": "review",
+          "settings": {
+            "name": "Anna Silverman",
+            "rating": 5,
+            "text": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together.",
+            "cta_label": "Read More",
+            "cta_link": "#",
+            "cta_new_tab": false
+          }
+        },
+        "review_cCyeGr": {
+          "type": "review",
+          "settings": {
+            "name": "Anna Silverman",
+            "rating": 5,
+            "text": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together.",
+            "cta_label": "Read More",
+            "cta_link": "#",
+            "cta_new_tab": false
+          }
+        },
+        "review_aQE8jM": {
+          "type": "review",
+          "settings": {
+            "name": "Anna Silverman",
+            "rating": 5,
+            "text": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together.",
+            "cta_label": "Read More",
+            "cta_link": "#",
+            "cta_new_tab": false
+          }
+        },
+        "review_q97HXg": {
+          "type": "review",
+          "settings": {
+            "name": "Anna Silverman",
+            "rating": 5,
+            "text": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together.",
+            "cta_label": "Read More",
+            "cta_link": "#",
+            "cta_new_tab": false
+          }
+        },
+        "review_FDYMfH": {
+          "type": "review",
+          "settings": {
+            "name": "Anna Silverman",
+            "rating": 5,
+            "text": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together.",
+            "cta_label": "Read More",
+            "cta_link": "#",
+            "cta_new_tab": false
+          }
+        },
+        "review_h6ziJb": {
+          "type": "review",
+          "settings": {
+            "name": "Anna Silverman",
+            "rating": 5,
+            "text": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together.",
+            "cta_label": "Read More",
+            "cta_link": "#",
+            "cta_new_tab": false
+          }
+        },
+        "review_VhcyDm": {
+          "type": "review",
+          "settings": {
+            "name": "Anna Silverman",
+            "rating": 5,
+            "text": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together.",
+            "cta_label": "Read More",
+            "cta_link": "#",
+            "cta_new_tab": false
+          }
+        },
+        "review_xYgdxL": {
+          "type": "review",
+          "settings": {
+            "name": "Anna Silverman",
+            "rating": 5,
+            "text": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together.",
+            "cta_label": "Read More",
+            "cta_link": "#",
+            "cta_new_tab": false
+          }
+        },
+        "review_fxnb7f": {
+          "type": "review",
+          "settings": {
+            "name": "Anna Silverman",
+            "rating": 5,
+            "text": "So cute!! The pages are adorable and super relaxing to color. My daughter and I both enjoy it together.",
+            "cta_label": "Read More",
+            "cta_link": "#",
+            "cta_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "review_aqgct3",
+        "review_cCyeGr",
+        "review_aQE8jM",
+        "review_q97HXg",
+        "review_FDYMfH",
+        "review_h6ziJb",
+        "review_VhcyDm",
+        "review_xYgdxL",
+        "review_fxnb7f"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h3 {color: #fff !important;}",
+        "section {padding-block: 50px;}"
+      ],
+      "name": "Kawaii Reviews grid",
+      "settings": {
+        "color_scheme": "",
+        "card_bg": "#ab3e5b",
+        "card_text": "#ffffff",
+        "star_color": "#ebf750",
+        "name_color": "#ffffff",
+        "name_size": 16,
+        "cols_desktop": 4,
+        "cols_tablet": 3,
+        "cols_mobile": 1,
+        "rows_initial": 2,
+        "rows_per_click": 1,
+        "show_view_more": true,
+        "view_more_label": "View More",
+        "view_more_link": "",
+        "view_more_new_tab": false,
+        "view_more_internal": true,
+        "card_btn_bg": "#edbac4",
+        "card_btn_text": "#ffffff",
+        "card_btn_bg_hover": "#d99ca8",
+        "card_btn_text_hover": "#2e2e2e",
+        "card_btn_px": 40,
+        "card_btn_py": 5,
+        "card_btn_radius": 99,
+        "cta_btn_bg": "#ab3e5b",
+        "cta_btn_text": "#ffffff",
+        "cta_btn_bg_hover": "#d99ca8",
+        "cta_btn_text_hover": "#2e2e2e",
+        "cta_btn_px": 40,
+        "cta_btn_py": 5,
+        "cta_btn_radius": 99
+      }
+    },
+    "1761831894556ac7ae": {
+      "type": "apps",
+      "blocks": {
+        "klaviyo_reviews_featured_reviews_carousel_Bpz8Bq": {
+          "type": "shopify://apps/klaviyo-reviews/blocks/featured-reviews-carousel/db20e365-d984-4ac4-9655-e1588d951ca9",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "klaviyo_reviews_featured_reviews_carousel_Bpz8Bq"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "kawaii_newsletter_blob_zrCG8A": {
+      "type": "kawaii-newsletter-blob",
+      "custom_css": [
+        "h2 {font-weight: 400 !important;}"
+      ],
+      "name": "Kawaii Newsletter Blob",
+      "settings": {
+        "background_color": "rgba(0,0,0,0)",
+        "heading": "Join our Sprout Club for Freebies + Updates!",
+        "heading_color": "#ab3e5b",
+        "heading_size": 48,
+        "mobile_heading_size": 24,
+        "subtext": "<p>Coloring isn't just for kids, it's for anyone who wants to relax, smile, and spark a little joy. With every page, the Kawaii Sprouts bring cozy moments, happy vibes, and a touch of cuteness to your day. <br/>Let's make the world brighter, one color at a time!</p>",
+        "subtext_color": "#121212",
+        "subtext_size": 20,
+        "mobile_subtext_size": 20,
+        "form_type": "klaviyo",
+        "klaviyo_embed_code": "<div class=\"klaviyo-form-RYMfhe\"></div>",
+        "klaviyo_form_id": "",
+        "klaviyo_api_key": "",
+        "email_placeholder": "Enter Your Email Here",
+        "button_text": "Color Me In!",
+        "success_message": "Thanks for joining! Check your email for freebies!",
+        "already_subscribed_heading": "You're already subscribed!",
+        "already_subscribed_text": "Thank you for being part of our Sprout Club! 🌱",
+        "already_subscribed_heading_color": "#ffffff",
+        "already_subscribed_text_color": "#ffffff",
+        "already_subscribed_icon_color": "#ffffff",
+        "form_background_color": "#abce6b",
+        "form_border_radius": 30,
+        "input_background_color": "#ffffff",
+        "input_text_color": "#333333",
+        "button_background_color": "#f4c4d4",
+        "button_text_color": "#ffffff",
+        "button_text_size": 18,
+        "section_min_height": 800,
+        "max_width": 1200,
+        "padding_top": 100,
+        "padding_bottom": 150,
+        "mobile_padding_top": 50,
+        "mobile_padding_bottom": 80,
+        "form_margin_top": 0,
+        "form_margin_bottom": 0,
+        "mobile_form_margin_top": 0,
+        "mobile_form_margin_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "rich_text_ECn4Xa",
+    "kawaii_cta_button_BtjccV",
+    "slideshow_kawaii_jXyE7d",
+    "kawaii_intro_band_jWA7gD",
+    "kawaii_physical_coloring_book_yaXe3G",
+    "kawaii_collection_hero_carousel_gE9TtU",
+    "kawaii_best_seller_bundles_Wp4gDh",
+    "kawaii_features_ribbon_F3DGNt",
+    "kawaii_feature_icons_dhwypW",
+    "kawaii_reviews_grid_kGcbME",
+    "1761831894556ac7ae",
+    "kawaii_newsletter_blob_zrCG8A"
+  ]
+}

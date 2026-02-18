@@ -1,0 +1,270 @@
+{% comment %}
+  LO — FAQs (with Search + Category Headings)
+  • Blocks:
+      - group_heading (category title)
+      - faq_item (question + answer)
+    Render order matters: items after a heading belong to that heading until the next heading.
+  • Live search filters questions (and auto-hides empty categories).
+  • Clean, responsive styling; optional dividers; icon rotates on open.
+{% endcomment %}
+
+<section id="lo-faqs-{{ section.id }}" class="lo-faqs color-{{ section.settings.color_scheme }} gradient" role="region" aria-label="{{ section.settings.a11y_label | escape | default: 'Frequently asked questions' }}">
+  {%- style -%}
+  #lo-faqs-{{ section.id }}{
+    --wrap-max: {{ section.settings.max_width }}px;
+    --pad-x: {{ section.settings.pad_x }}px;
+    --pad-y: {{ section.settings.pad_y }}px;
+
+    --heading-color: {{ section.settings.heading_color }};
+    --heading-size: clamp(18px, 2vw, {{ section.settings.heading_size }}px);
+
+    --q-color: {{ section.settings.q_color }};
+    --q-size: clamp(15px, 1.6vw, {{ section.settings.q_size }}px);
+    --a-color: {{ section.settings.a_color }};
+    --a-size: clamp(14px, 1.5vw, {{ section.settings.a_size }}px);
+
+    --divider: {{ section.settings.show_dividers | default: true | json }};
+    --divider-color: {{ section.settings.divider_color }};
+    --radius: {{ section.settings.radius }}px;
+    --search-border: {{ section.settings.search_border_color }};
+    --search-bg: {{ section.settings.search_bg }};
+    --search-fg: {{ section.settings.search_fg }};
+    --accent: {{ section.settings.accent_color }};
+  }
+  #lo-faqs-{{ section.id }} .wrap{
+    max-width: var(--wrap-max);
+    margin: 0 auto;
+    padding: var(--pad-y) var(--pad-x);
+  }
+  /* Search bar */
+  #lo-faqs-{{ section.id }} .search{
+    display: {% if section.settings.enable_search %}flex{% else %}none{% endif %};
+    align-items: center; gap: 10px;
+    margin-bottom: 24px;
+    border: 1px solid var(--search-border);
+    background: var(--search-bg);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+  }
+  #lo-faqs-{{ section.id }} .search input{
+    width: 100%;
+    outline: none;
+    border: none;
+    background: transparent;
+    color: var(--search_fg, var(--search-fg));
+    font-size: 15px;
+  }
+  #lo-faqs-{{ section.id }} .category{
+    margin-top: 28px;
+  }
+  #lo-faqs-{{ section.id }} .category-title{
+    margin: 18px 0 12px;
+    color: var(--heading-color);
+    font-size: var(--heading-size);
+    font-weight: 700;
+  }
+
+  /* FAQ item (details) */
+  #lo-faqs-{{ section.id }} details{
+    border-bottom: calc(var(--divider) * 1px) solid var(--divider-color);
+    padding: 10px 0;
+  }
+  #lo-faqs-{{ section.id }} summary{
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+    color: var(--q-color);
+    font-size: var(--q-size);
+    font-weight: 500;
+  }
+  #lo-faqs-{{ section.id }} summary::-webkit-details-marker{ display: none; }
+  #lo-faqs-{{ section.id }} .q{
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  #lo-faqs-{{ section.id }} .q-icon{
+    flex: 0 0 auto;
+    width: {{ section.settings.icon_size }}px;
+    height: {{ section.settings.icon_size }}px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #lo-faqs-{{ section.id }} .q-icon img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #lo-faqs-{{ section.id }} .icon{
+    flex: 0 0 auto;
+    width: 18px; height: 18px;
+    transition: transform .25s ease;
+  }
+  #lo-faqs-{{ section.id }} details[open] .icon{
+    transform: rotate(180deg);
+  }
+  #lo-faqs-{{ section.id }} .answer{
+    color: var(--a-color);
+    font-size: var(--a-size);
+    line-height: 1.6;
+    margin: 10px 0 6px;
+  }
+  #lo-faqs-{{ section.id }} .hidden { display: none !important; }
+  {%- endstyle -%}
+
+  <div class="wrap">
+    {% if section.settings.enable_search %}
+    <div class="search" aria-label="Search FAQs">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.471 6.471 0 0 0 4.23-1.57l.27.28v.79L20 21.5 21.5 20l-6-6zM4 9.5C4 6.46 6.46 4 9.5 4S15 6.46 15 9.5 12.54 15 9.5 15 4 12.54 4 9.5z"/></svg>
+      <input type="search" placeholder="{{ section.settings.search_placeholder | escape }}" class="input" />
+    </div>
+    {% endif %}
+
+    {%- assign group_index = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+
+      {%- when 'group_heading' -%}
+        {%- assign group_index = group_index | plus: 1 -%}
+        <div class="category" data-group="{{ group_index }}" {{ block.shopify_attributes }}>
+          <h2 class="category-title">{{ block.settings.title | escape }}</h2>
+        </div>
+
+      {%- when 'faq_item' -%}
+        {%- if group_index == 0 -%}
+          {%- assign group_index = 1 -%}
+          <div class="category" data-group="{{ group_index }}">
+            {% if section.settings.default_group_title != blank %}
+              <h2 class="category-title">{{ section.settings.default_group_title | escape }}</h2>
+            {% endif %}
+          </div>
+        {%- endif -%}
+        <details class="faq" data-group="{{ group_index }}" {{ block.shopify_attributes }}>
+          <summary>
+            <span class="q">
+              {%- if block.settings.icon != blank -%}
+                <span class="q-icon">
+                  <img src="{{ block.settings.icon | image_url: width: 64 }}" alt="" loading="lazy">
+                </span>
+              {%- endif -%}
+              {{ block.settings.question }}
+            </span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+            </svg>
+          </summary>
+          <div class="answer rte">{{ block.settings.answer }}</div>
+        </details>
+
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+
+  <script>
+  (function(){
+    const root = document.getElementById('lo-faqs-{{ section.id }}');
+    const input = root.querySelector('.search .input');
+    if(!input) return;
+
+    const categories = Array.from(root.querySelectorAll('.category'));
+    const items = Array.from(root.querySelectorAll('details.faq'));
+
+    function norm(s){ return (s||'').toLowerCase().trim(); }
+
+    function filter(){
+      const q = norm(input.value);
+      let anyShownByGroup = new Map();
+
+      items.forEach(d => {
+        const text = norm(d.textContent);
+        const match = !q || text.indexOf(q) !== -1;
+        d.classList.toggle('hidden', !match);
+        const g = d.getAttribute('data-group');
+        if(match){ anyShownByGroup.set(g, true); }
+      });
+
+      categories.forEach(cat => {
+        const g = cat.getAttribute('data-group');
+        const show = !input.value || anyShownByGroup.get(g);
+        cat.classList.toggle('hidden', !show);
+        // hide following divider space handled by details block styling
+      });
+    }
+    input.addEventListener('input', filter);
+  })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii FAQs",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "a11y_label", "label": "ARIA label", "default": "Frequently asked questions" },
+
+    { "type": "header", "content": "Layout & Theme" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" },
+    { "type": "range", "id": "max_width", "label": "Max width (px)", "min": 700, "max": 1400, "step": 10, "default": 980 },
+    { "type": "range", "id": "pad_x", "label": "Padding X (px)", "min": 0, "max": 48, "step": 2, "default": 16 },
+    { "type": "range", "id": "pad_y", "label": "Padding Y (px)", "min": 12, "max": 120, "step": 4, "default": 40 },
+
+    { "type": "header", "content": "Search" },
+    { "type": "checkbox", "id": "enable_search", "label": "Enable search bar", "default": true },
+    { "type": "text", "id": "search_placeholder", "label": "Placeholder", "default": "Search FAQs…" },
+    { "type": "color", "id": "search_bg", "label": "Search background", "default": "#FFFFFF" },
+    { "type": "color", "id": "search_border_color", "label": "Search border color", "default": "#E7E7E7" },
+    { "type": "color", "id": "search_fg", "label": "Search text color", "default": "#333333" },
+    { "type": "range", "id": "radius", "label": "Search radius (px)", "min": 0, "max": 30, "step": 1, "default": 16 },
+
+    { "type": "header", "content": "Category Headings" },
+    { "type": "text", "id": "default_group_title", "label": "Default heading for items before first heading"},
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#C72C57" },
+    { "type": "range", "id": "heading_size", "label": "Heading size (px)", "min": 16, "max": 42, "step": 1, "default": 28 },
+
+    { "type": "header", "content": "Question Icons" },
+    { "type": "range", "id": "icon_size", "label": "Icon size (px)", "min": 16, "max": 48, "step": 2, "default": 24, "info": "Size of the icon images next to questions" },
+
+    { "type": "header", "content": "Questions & Answers" },
+    { "type": "color", "id": "q_color", "label": "Question color", "default": "#222222" },
+    { "type": "range", "id": "q_size", "label": "Question size (px)", "min": 14, "max": 22, "step": 1, "default": 16 },
+    { "type": "color", "id": "a_color", "label": "Answer color", "default": "#5B5B5B" },
+    { "type": "range", "id": "a_size", "label": "Answer size (px)", "min": 13, "max": 20, "step": 1, "default": 15 },
+    { "type": "checkbox", "id": "show_dividers", "label": "Show dividers between items", "default": true },
+    { "type": "color", "id": "divider_color", "label": "Divider color", "default": "#EDEDED" },
+
+    { "type": "color", "id": "accent_color", "label": "Accent (icon)", "default": "#C72C57" }
+  ],
+  "blocks": [
+    {
+      "type": "group_heading",
+      "name": "Category heading",
+      "limit": 20,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Category Title" }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "limit": 50,
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon image", "info": "Upload a small icon (recommended: 64x64px)" },
+        { "type": "text", "id": "question", "label": "Question", "default": "Sample question?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Your answer goes here.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii FAQs",
+      "blocks": [
+        { "type": "group_heading", "settings": { "title": "Physical Coloring Books" } },
+        { "type": "faq_item", "settings": { "question": "Where can I get a Kawaii Sprouts physical coloring book?", "answer": "<p>Available on our official store and select retailers.</p>" } },
+        { "type": "faq_item", "settings": { "question": "What kind of paper do you use for printing?", "answer": "<p>Premium white paper designed to reduce bleed-through.</p>" } },
+        { "type": "group_heading", "settings": { "title": "Digital Coloring Pages" } },
+        { "type": "faq_item", "settings": { "question": "What file format do your digital pages come in?", "answer": "<p>We deliver high-resolution PDF files.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

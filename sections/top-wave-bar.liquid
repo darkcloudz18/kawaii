@@ -1,0 +1,173 @@
+{% comment %}
+  Top Wave Bar (for Dawn) — v3.1
+  - Uses global theme fonts only (no custom font-family fields)
+  - Place in Header group and drag above the Header.
+{% endcomment %}
+
+{%- assign sid = section.id -%}
+
+{%- assign bg = section.settings.bg_color -%}
+{%- assign wave_color = section.settings.wave_color | default: bg -%}
+{%- assign maxw = section.settings.max_width -%}
+{%- assign pad_y = section.settings.pad_y -%}
+{%- assign pad_y_m = section.settings.pad_y_mobile -%}
+{%- assign text_align = section.settings.text_align -%}
+{%- assign wave_h = section.settings.wave_height -%}
+{%- assign wave_h_m = section.settings.wave_height_mobile -%}
+{%- assign wave_style = section.settings.wave_style -%}
+{%- assign wave_flip = section.settings.wave_flip -%}
+{%- assign show_border = section.settings.show_bottom_border -%}
+{%- assign border_color = section.settings.border_color -%}
+
+<style>
+  #top-wave-{{ sid }}{
+    position: relative;
+    background: {{ bg }};
+    {% if show_border %} box-shadow: inset 0 -1px 0 {{ border_color }}; {% endif %}
+  }
+  #top-wave-{{ sid }} .tw__inner{
+    margin: 0 auto;
+    padding: {{ pad_y }}px 16px;
+    max-width: {% if maxw == 'full' %}100%{% elsif maxw == 'narrow' %}960px{% else %}1200px{% endif %};
+    text-align: {{ text_align }};
+  }
+  @media (max-width: 749px){
+    #top-wave-{{ sid }} .tw__inner{ padding-top: {{ pad_y_m }}px; padding-bottom: {{ pad_y_m }}px; }
+  }
+
+  /* Wave */
+  #top-wave-{{ sid }} .tw__wave{
+    position:absolute; left:0; right:0; bottom:-1px;
+    height: {{ wave_h }}px; pointer-events:none; line-height:0;
+    {% if wave_flip %} transform: scaleY(-1); {% endif %}
+  }
+  #top-wave-{{ sid }} .tw__wave svg{ width:100%; height:100%; display:block; }
+  @media (max-width: 749px){
+    #top-wave-{{ sid }} .tw__wave{ height: {{ wave_h_m }}px; }
+  }
+
+  /* Characters row */
+  #top-wave-{{ sid }} .tw__chars{ margin-top:12px; }
+  #top-wave-{{ sid }} .tw__chars img{ display:inline-block; height: {{ section.settings.characters_height }}px; width:auto; }
+
+  /* Typography — uses global theme fonts */
+  #top-wave-{{ sid }} .tw__heading{
+    margin:0 0 6px;
+    font-family: var(--font-heading-family);
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: {{ section.settings.heading_weight }};
+    line-height: {{ section.settings.heading_lineheight }};
+    letter-spacing: {{ section.settings.heading_letterspace }}em;
+    color: {{ section.settings.heading_color }};
+  }
+  #top-wave-{{ sid }} .tw__sub{
+    margin:0;
+    font-family: var(--font-body-family);
+    font-size: {{ section.settings.sub_size }}px;
+    font-weight: {{ section.settings.sub_weight }};
+    line-height: {{ section.settings.sub_lineheight }};
+    letter-spacing: {{ section.settings.sub_letterspace }}em;
+    color: {{ section.settings.sub_color }};
+    opacity: {{ section.settings.sub_opacity | default: 1 }};
+  }
+  #top-wave-{{ sid }} .tw__cta{ margin-top:10px; }
+</style>
+
+<section id="top-wave-{{ sid }}" class="top-wave-bar color-scheme-1">
+  <div class="tw__inner">
+    {%- if section.settings.heading != blank -%}
+      <h3 class="tw__heading">{{ section.settings.heading }}</h3>
+    {%- endif -%}
+    {%- if section.settings.subtext != blank -%}
+      <p class="tw__sub">{{ section.settings.subtext }}</p>
+    {%- endif -%}
+    {%- if section.settings.show_button and section.settings.button_label != blank -%}
+      <div class="tw__cta">
+        <a class="button" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label }}</a>
+      </div>
+    {%- endif -%}
+    {% comment %} {%- if section.settings.characters_image != blank -%}
+      <div class="tw__chars">
+        {%- render 'image', image: section.settings.characters_image, widths: '200,300,400,600', sizes: '(max-width: 749px) 60vw, 600px', loading: 'lazy' -%}
+      </div>
+    {%- endif -%} {% endcomment %}
+  </div>
+
+  <!-- Wave SVGs -->
+  <div class="tw__wave" aria-hidden="true">
+    {% case wave_style %}
+      {% when 'kawaii_soft' %}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="{{ wave_color }}" d="M0,96 C120,84 240,108 360,96 C480,84 600,108 720,96 C840,84 960,108 1080,96 C1200,84 1320,108 1440,96 L1440,120 L0,120 Z"/>
+        </svg>
+      {% when 'kawaii_deep' %}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="{{ wave_color }}" d="M0,88 C160,128 320,48 480,88 C640,128 800,48 960,88 C1120,128 1280,60 1440,88 L1440,120 L0,120 Z"/>
+        </svg>
+      {% when 'classic' %}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="{{ wave_color }}" d="M0,64L60,69.3C120,75,240,85,360,96C480,107,600,117,720,112C840,107,960,85,1080,74.7C1200,64,1320,64,1380,64L1440,64L1440,120L0,120Z"/>
+        </svg>
+      {% else %} {# soft fallback #}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="{{ wave_color }}" d="M0,80 C180,120 360,20 540,60 C720,100 900,40 1080,70 C1260,100 1380,90 1440,80 L1440,120 L0,120 Z"/>
+        </svg>
+    {% endcase %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Top Wave Bar",
+  "tag": "section",
+  "class": "section top-wave",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Welcome to Kawaii World" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Free printables • Instant downloads • Kid-approved fun" },
+    { "type": "checkbox", "id": "show_button", "label": "Show button", "default": true },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+
+    { "type": "header", "content": "Characters image (optional)" },
+    { "type": "image_picker", "id": "characters_image", "label": "Characters image (PNG)" },
+    { "type": "range", "id": "characters_height", "label": "Characters height (px)", "min": 24, "max": 160, "step": 2, "default": 60 },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "max_width", "label": "Content width", "options": [
+        { "value": "narrow", "label": "Narrow (960px)" },
+        { "value": "standard", "label": "Standard (1200px)" },
+        { "value": "full", "label": "Full width" }
+      ], "default": "standard"
+    },
+    { "type": "select", "id": "text_align", "label": "Text alignment", "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ], "default": "center"
+    },
+    { "type": "range", "id": "pad_y", "label": "Padding (top/bottom, desktop)", "min": 8, "max": 80, "step": 2, "default": 28 },
+    { "type": "range", "id": "pad_y_mobile", "label": "Padding (top/bottom, mobile)", "min": 6, "max": 60, "step": 2, "default": 18 },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#F7C4D9" },
+    { "type": "color", "id": "wave_color", "label": "Wave color (defaults to background)" },
+    { "type": "checkbox", "id": "show_bottom_border", "label": "Show thin bottom border", "default": false },
+    { "type": "color", "id": "border_color", "label": "Border color", "default": "rgba(0,0,0,0.08)" },
+
+    { "type": "header", "content": "Wave" },
+    { "type": "select", "id": "wave_style", "label": "Wave style", "options": [
+        { "value": "kawaii_soft", "label": "Kawaii (soft) — like screenshot" },
+        { "value": "kawaii_deep", "label": "Kawaii (deeper dip)" },
+        { "value": "soft", "label": "Soft" },
+        { "value": "classic", "label": "Classic" }
+      ], "default": "kawaii_soft"
+    },
+    { "type": "checkbox", "id": "wave_flip", "label": "Flip wave vertically", "default": false },
+    { "type": "range", "id": "wave_height", "label": "Wave height (px, desktop)", "min": 24, "max": 160, "step": 4, "default": 72 },
+    { "type": "range", "id": "wave_height_mobile", "label": "Wave height (px, mobile)", "min": 20, "max": 120, "step": 4, "default": 56 }
+  ],
+  "presets": [{ "name": "Top Wave Bar" }]
+}
+{% endschema %}

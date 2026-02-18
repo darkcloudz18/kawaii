@@ -1,0 +1,2108 @@
+{% comment %}
+  Kawaii Animation Memes Section
+  Displays animated memes/videos in a card grid with rounded borders
+  Fully responsive with extensive customization options
+{% endcomment %}
+
+<style>
+  .kawaii-memes-section-{{ section.id }} {
+    padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_side }}px {{ section.settings.section_padding_bottom }}px;
+    margin: {{ section.settings.section_margin_top }}px {{ section.settings.section_margin_side }}px {{ section.settings.section_margin_bottom }}px;
+    background-color: {{ section.settings.background_color }};
+    {% if section.settings.background_image != blank %}
+    background-image: url('{{ section.settings.background_image | image_url: width: 2000 }}');
+    background-size: {{ section.settings.background_size }};
+    background-position: {{ section.settings.background_position }};
+    background-repeat: {{ section.settings.background_repeat }};
+    {% endif %}
+    border-radius: {{ section.settings.section_border_radius }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background overlay for opacity control */
+  {% if section.settings.background_overlay_enabled %}
+  .kawaii-memes-section-{{ section.id }} .kawaii-memes-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: {{ section.settings.background_overlay_color }};
+    opacity: {{ section.settings.background_overlay_opacity }};
+    pointer-events: none;
+    z-index: 0;
+    border-radius: inherit;
+  }
+  {% endif %}
+
+  /* Striped background pattern on sides */
+  {% if section.settings.show_stripes %}
+  .kawaii-memes-section-{{ section.id }}::before,
+  .kawaii-memes-section-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: {{ section.settings.stripe_width }}px;
+    background: repeating-linear-gradient(
+      90deg,
+      {{ section.settings.stripe_color }} 0px,
+      {{ section.settings.stripe_color }} {{ section.settings.stripe_thickness }}px,
+      transparent {{ section.settings.stripe_thickness }}px,
+      transparent {{ section.settings.stripe_spacing }}px
+    );
+    opacity: {{ section.settings.stripe_opacity }};
+    pointer-events: none;
+  }
+
+  .kawaii-memes-section-{{ section.id }}::before {
+    left: 0;
+  }
+
+  .kawaii-memes-section-{{ section.id }}::after {
+    right: 0;
+  }
+  {% endif %}
+
+  .kawaii-memes-container-{{ section.id }} {
+    max-width: {{ section.settings.container_max_width }}px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .kawaii-memes-title-{{ section.id }} {
+    text-align: {{ section.settings.heading_alignment }};
+    font-size: {{ section.settings.heading_size }}px;
+    color: {{ section.settings.heading_color }};
+    margin-bottom: {{ section.settings.heading_margin_bottom }}px;
+    font-weight: {{ section.settings.heading_weight }};
+    line-height: {{ section.settings.heading_line_height }};
+    letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+    {% if section.settings.heading_text_transform != 'none' %}
+    text-transform: {{ section.settings.heading_text_transform }};
+    {% endif %}
+  }
+
+  .kawaii-memes-subtitle-{{ section.id }} {
+    text-align: {{ section.settings.heading_alignment }};
+    font-size: {{ section.settings.subtitle_size }}px;
+    color: {{ section.settings.subtitle_color }};
+    margin-bottom: {{ section.settings.subtitle_margin_bottom }}px;
+    font-weight: {{ section.settings.subtitle_weight }};
+    line-height: 1.5;
+    max-width: 600px;
+    {% if section.settings.heading_alignment == 'center' %}
+    margin-left: auto;
+    margin-right: auto;
+    {% endif %}
+  }
+
+  .kawaii-memes-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+    gap: {{ section.settings.grid_gap }}px;
+    justify-items: center;
+    align-items: stretch;
+  }
+
+  .kawaii-meme-card-{{ section.id }} {
+    background-color: {{ section.settings.card_background }};
+    border: {{ section.settings.card_border_width }}px solid {{ section.settings.card_border_color }};
+    border-radius: {{ section.settings.card_border_radius }}px;
+    overflow: hidden;
+    width: 100%;
+    max-width: {{ section.settings.card_max_width }}px;
+    aspect-ratio: {{ section.settings.card_aspect_ratio }};
+    display: flex;
+    flex-direction: column;
+    {% if section.settings.card_shadow_enabled %}
+    box-shadow: {{ section.settings.card_shadow_x }}px {{ section.settings.card_shadow_y }}px {{ section.settings.card_shadow_blur }}px {{ section.settings.card_shadow_spread }}px {{ section.settings.card_shadow_color }};
+    {% endif %}
+    {% if section.settings.enable_hover_effects %}
+    transition: transform {{ section.settings.hover_transition_duration }}ms ease, box-shadow {{ section.settings.hover_transition_duration }}ms ease;
+    {% endif %}
+  }
+
+  {% if section.settings.enable_hover_effects %}
+  .kawaii-meme-card-{{ section.id }}:hover {
+    transform: translateY(-{{ section.settings.hover_lift }}px){% if section.settings.hover_scale != '1' %} scale({{ section.settings.hover_scale }}){% endif %};
+    {% if section.settings.hover_shadow_enabled %}
+    box-shadow: {{ section.settings.hover_shadow_x }}px {{ section.settings.hover_shadow_y }}px {{ section.settings.hover_shadow_blur }}px {{ section.settings.hover_shadow_spread }}px {{ section.settings.hover_shadow_color }};
+    {% endif %}
+  }
+  {% endif %}
+
+  .kawaii-meme-media-wrapper-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: {{ section.settings.card_background }};
+  }
+
+  .kawaii-meme-media-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: {{ section.settings.image_fit }};
+    display: block;
+    transition: transform {{ section.settings.hover_transition_duration }}ms ease;
+  }
+
+  /* Ensure video elements fill container properly */
+  .kawaii-meme-media-wrapper-{{ section.id }} video {
+    width: 100%;
+    height: 100%;
+    object-fit: {{ section.settings.image_fit }};
+    display: block;
+  }
+
+  .kawaii-meme-media-wrapper-{{ section.id }} iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  {% if section.settings.enable_hover_effects and section.settings.image_hover_zoom %}
+  .kawaii-meme-card-{{ section.id }}:hover .kawaii-meme-media-{{ section.id }} {
+    transform: scale({{ section.settings.image_hover_zoom_scale }});
+  }
+  {% endif %}
+
+  /* Play button overlay for videos */
+  .kawaii-meme-play-overlay-{{ section.id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: {{ section.settings.play_button_size }}px;
+    height: {{ section.settings.play_button_size }}px;
+    background: {{ section.settings.play_button_bg }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, opacity 0.3s ease;
+    {% if section.settings.play_button_always_visible %}
+    opacity: 1;
+    {% else %}
+    opacity: 0;
+    {% endif %}
+  }
+
+  /* Fullscreen button */
+  .kawaii-meme-fullscreen-{{ section.id }} {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, opacity 0.3s ease;
+    opacity: 0;
+    z-index: 10;
+  }
+
+  .kawaii-meme-media-wrapper-{{ section.id }}:hover .kawaii-meme-fullscreen-{{ section.id }} {
+    opacity: 1;
+  }
+
+  .kawaii-meme-fullscreen-{{ section.id }}:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+  }
+
+  .kawaii-meme-fullscreen-{{ section.id }} svg {
+    width: 20px;
+    height: 20px;
+    fill: #ffffff;
+  }
+
+  @media (max-width: 767px) {
+    .kawaii-meme-fullscreen-{{ section.id }} {
+      opacity: 1;
+      width: 36px;
+      height: 36px;
+      bottom: 8px;
+      right: 8px;
+    }
+
+    .kawaii-meme-fullscreen-{{ section.id }} svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  /* Video Modal Popup - Portrait Style */
+  .kawaii-video-modal-{{ section.id }} {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .kawaii-video-modal-{{ section.id }}.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .kawaii-modal-content-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    height: 90vh;
+    max-height: 800px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kawaii-modal-video-wrapper-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 9/16;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .kawaii-modal-video-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+
+  .kawaii-modal-close-{{ section.id }} {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+  }
+
+  .kawaii-modal-close-{{ section.id }}:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+
+  .kawaii-modal-close-{{ section.id }} svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+  }
+
+  /* Mobile adjustments for modal */
+  @media (max-width: 767px) {
+    .kawaii-modal-content-{{ section.id }} {
+      max-width: 90vw;
+      height: 85vh;
+    }
+
+    .kawaii-modal-video-wrapper-{{ section.id }} {
+      border-radius: 12px;
+    }
+
+    .kawaii-modal-close-{{ section.id }} {
+      top: -48px;
+      right: 0;
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  /* Landscape mode on mobile - make video smaller */
+  @media (max-width: 767px) and (orientation: landscape) {
+    .kawaii-modal-content-{{ section.id }} {
+      max-width: 35vh;
+      height: 90vh;
+    }
+  }
+
+  /* Prevent body scroll when modal is open */
+  body.kawaii-modal-open-{{ section.id }} {
+    overflow: hidden;
+  }
+
+  {% unless section.settings.play_button_always_visible %}
+  .kawaii-meme-media-wrapper-{{ section.id }}:hover .kawaii-meme-play-overlay-{{ section.id }} {
+    opacity: 1;
+  }
+  {% endunless %}
+
+  .kawaii-meme-play-overlay-{{ section.id }}:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: {{ section.settings.play_button_bg_hover }};
+  }
+
+  .kawaii-meme-play-overlay-{{ section.id }} svg {
+    width: {{ section.settings.play_icon_size }}px;
+    height: {{ section.settings.play_icon_size }}px;
+    margin-left: {{ section.settings.play_icon_offset }}px;
+    fill: {{ section.settings.play_icon_color }};
+  }
+
+  /* Link wrapper */
+  .kawaii-meme-link-{{ section.id }} {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  /* Placeholder styling */
+  .kawaii-meme-placeholder-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: {{ section.settings.card_background }};
+  }
+
+  .kawaii-meme-placeholder-{{ section.id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  /* Large Desktop */
+  @media (min-width: 1400px) {
+    .kawaii-memes-grid-{{ section.id }} {
+      gap: {{ section.settings.grid_gap_large }}px;
+    }
+  }
+
+  /* Tablet Landscape */
+  @media (max-width: 1199px) {
+    .kawaii-memes-section-{{ section.id }} {
+      padding: {{ section.settings.section_padding_top_tablet }}px {{ section.settings.section_padding_side_tablet }}px {{ section.settings.section_padding_bottom_tablet }}px;
+      margin: {{ section.settings.section_margin_top_tablet }}px {{ section.settings.section_margin_side_tablet }}px {{ section.settings.section_margin_bottom_tablet }}px;
+      border-radius: {{ section.settings.section_border_radius_tablet }}px;
+    }
+
+    {% if section.settings.show_stripes %}
+    .kawaii-memes-section-{{ section.id }}::before,
+    .kawaii-memes-section-{{ section.id }}::after {
+      width: {{ section.settings.stripe_width_tablet }}px;
+    }
+    {% endif %}
+
+    .kawaii-memes-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_tablet }}, 1fr);
+      gap: {{ section.settings.grid_gap_tablet }}px;
+    }
+
+    .kawaii-memes-title-{{ section.id }} {
+      font-size: {{ section.settings.heading_size_tablet }}px;
+      margin-bottom: {{ section.settings.heading_margin_bottom_tablet }}px;
+    }
+
+    .kawaii-memes-subtitle-{{ section.id }} {
+      font-size: {{ section.settings.subtitle_size_tablet }}px;
+    }
+
+    .kawaii-meme-card-{{ section.id }} {
+      max-width: {{ section.settings.card_max_width_tablet }}px;
+      border-radius: {{ section.settings.card_border_radius_tablet }}px;
+    }
+  }
+
+  /* Tablet Portrait */
+  @media (max-width: 991px) {
+    .kawaii-memes-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_tablet_portrait }}, 1fr);
+    }
+  }
+
+  /* Mobile Landscape */
+  @media (max-width: 767px) {
+    .kawaii-memes-section-{{ section.id }} {
+      padding: {{ section.settings.section_padding_top_mobile }}px {{ section.settings.section_padding_side_mobile }}px {{ section.settings.section_padding_bottom_mobile }}px;
+      margin: {{ section.settings.section_margin_top_mobile }}px {{ section.settings.section_margin_side_mobile }}px {{ section.settings.section_margin_bottom_mobile }}px;
+      border-radius: {{ section.settings.section_border_radius_mobile }}px;
+    }
+
+    {% if section.settings.show_stripes %}
+    .kawaii-memes-section-{{ section.id }}::before,
+    .kawaii-memes-section-{{ section.id }}::after {
+      width: {{ section.settings.stripe_width_mobile }}px;
+      opacity: {{ section.settings.stripe_opacity_mobile }};
+    }
+    {% endif %}
+
+    .kawaii-memes-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+      gap: {{ section.settings.grid_gap_mobile }}px;
+    }
+
+    .kawaii-memes-title-{{ section.id }} {
+      font-size: {{ section.settings.heading_size_mobile }}px;
+      margin-bottom: {{ section.settings.heading_margin_bottom_mobile }}px;
+      letter-spacing: {{ section.settings.heading_letter_spacing_mobile }}px;
+    }
+
+    .kawaii-memes-subtitle-{{ section.id }} {
+      font-size: {{ section.settings.subtitle_size_mobile }}px;
+      margin-bottom: {{ section.settings.subtitle_margin_bottom_mobile }}px;
+    }
+
+    .kawaii-meme-card-{{ section.id }} {
+      max-width: {{ section.settings.card_max_width_mobile }}px;
+      border-radius: {{ section.settings.card_border_radius_mobile }}px;
+      border-width: {{ section.settings.card_border_width_mobile }}px;
+    }
+
+    .kawaii-meme-play-overlay-{{ section.id }} {
+      width: {{ section.settings.play_button_size_mobile }}px;
+      height: {{ section.settings.play_button_size_mobile }}px;
+      opacity: 1;
+    }
+
+    .kawaii-meme-play-overlay-{{ section.id }} svg {
+      width: {{ section.settings.play_icon_size_mobile }}px;
+      height: {{ section.settings.play_icon_size_mobile }}px;
+    }
+  }
+
+  /* Small Mobile */
+  @media (max-width: 479px) {
+    {% if section.settings.hide_stripes_small_mobile %}
+    .kawaii-memes-section-{{ section.id }}::before,
+    .kawaii-memes-section-{{ section.id }}::after {
+      display: none;
+    }
+    {% endif %}
+
+    .kawaii-memes-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_small_mobile }}, 1fr);
+      gap: {{ section.settings.grid_gap_small_mobile }}px;
+    }
+
+    .kawaii-memes-title-{{ section.id }} {
+      font-size: {{ section.settings.heading_size_small_mobile }}px;
+    }
+  }
+</style>
+
+<section class="kawaii-memes-section-{{ section.id }}" id="kawaii-memes-{{ section.id }}">
+  {% if section.settings.background_overlay_enabled %}
+    <div class="kawaii-memes-overlay"></div>
+  {% endif %}
+  <div class="kawaii-memes-container-{{ section.id }}">
+    {% if section.settings.show_heading and section.settings.heading != blank %}
+      <{{ section.settings.heading_tag }} class="kawaii-memes-title-{{ section.id }}">
+        {{ section.settings.heading }}
+      </{{ section.settings.heading_tag }}>
+    {% endif %}
+
+    {% if section.settings.show_subtitle and section.settings.subtitle != blank %}
+      <p class="kawaii-memes-subtitle-{{ section.id }}">{{ section.settings.subtitle }}</p>
+    {% endif %}
+
+    <div class="kawaii-memes-grid-{{ section.id }}">
+      {% for block in section.blocks %}
+        <div class="kawaii-meme-card-{{ section.id }}" {{ block.shopify_attributes }}>
+          {% if block.settings.link != blank %}
+            <a href="{{ block.settings.link }}" class="kawaii-meme-link-{{ section.id }}" {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %} aria-label="{{ block.settings.alt_text | default: 'View meme' | escape }}">
+          {% endif %}
+
+          <div class="kawaii-meme-media-wrapper-{{ section.id }}">
+            {% if block.settings.video != blank %}
+              {%- assign video_class = 'kawaii-meme-media-' | append: section.id -%}
+              {%- assign video_autoplay = block.settings.autoplay -%}
+              {%- assign video_loop = block.settings.loop -%}
+              {%- assign video_muted = block.settings.muted -%}
+              {%- assign video_controls = block.settings.show_controls -%}
+              {{ block.settings.video | video_tag: autoplay: video_autoplay, loop: video_loop, muted: video_muted, controls: video_controls, playsinline: true, class: video_class, image_size: '800x' }}
+              {% unless block.settings.autoplay %}
+                <div class="kawaii-meme-play-overlay-{{ section.id }}" role="button" aria-label="Play video">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              {% endunless %}
+              <div class="kawaii-meme-fullscreen-{{ section.id }}" role="button" aria-label="View fullscreen">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                </svg>
+              </div>
+            {% elsif block.settings.video_url != blank %}
+              <video
+                class="kawaii-meme-media-{{ section.id }}"
+                {% if block.settings.autoplay %}autoplay{% endif %}
+                {% if block.settings.loop %}loop{% endif %}
+                {% if block.settings.muted %}muted{% endif %}
+                {% if block.settings.show_controls %}controls{% endif %}
+                playsinline
+              >
+                <source src="{{ block.settings.video_url }}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              {% unless block.settings.autoplay %}
+                <div class="kawaii-meme-play-overlay-{{ section.id }}" role="button" aria-label="Play video">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              {% endunless %}
+              <div class="kawaii-meme-fullscreen-{{ section.id }}" role="button" aria-label="View fullscreen">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                </svg>
+              </div>
+            {% elsif block.settings.external_video_url != blank %}
+              <iframe
+                src="{{ block.settings.external_video_url }}"
+                class="kawaii-meme-media-{{ section.id }}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+                title="{{ block.settings.alt_text | default: 'Video' | escape }}"
+              ></iframe>
+            {% elsif block.settings.image != blank %}
+              <img
+                src="{{ block.settings.image | image_url: width: 800 }}"
+                srcset="{{ block.settings.image | image_url: width: 400 }} 400w,
+                        {{ block.settings.image | image_url: width: 600 }} 600w,
+                        {{ block.settings.image | image_url: width: 800 }} 800w,
+                        {{ block.settings.image | image_url: width: 1000 }} 1000w"
+                sizes="(max-width: 479px) 90vw, (max-width: 767px) 45vw, (max-width: 991px) 30vw, 320px"
+                alt="{{ block.settings.image.alt | default: block.settings.alt_text | escape }}"
+                class="kawaii-meme-media-{{ section.id }}"
+                loading="lazy"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+              >
+            {% else %}
+              <div class="kawaii-meme-placeholder-{{ section.id }}">
+                {{ 'image' | placeholder_svg_tag }}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if block.settings.link != blank %}
+            </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Video Modal Popup -->
+  <div class="kawaii-video-modal-{{ section.id }}" id="kawaii-video-modal-{{ section.id }}">
+    <div class="kawaii-modal-content-{{ section.id }}">
+      <button class="kawaii-modal-close-{{ section.id }}" aria-label="Close video">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+      </button>
+      <div class="kawaii-modal-video-wrapper-{{ section.id }}">
+        <video class="kawaii-modal-video-{{ section.id }}" controls playsinline loop>
+          <source src="" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Video play button functionality
+    const playButtons = document.querySelectorAll('.kawaii-meme-play-overlay-{{ section.id }}');
+
+    playButtons.forEach(function(button) {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const wrapper = this.closest('.kawaii-meme-media-wrapper-{{ section.id }}');
+        const video = wrapper.querySelector('video');
+
+        if (video) {
+          if (video.paused) {
+            // Unmute video when playing (sound on)
+            video.muted = false;
+            video.play();
+            this.style.opacity = '0';
+          } else {
+            video.pause();
+            this.style.opacity = '1';
+          }
+        }
+      });
+    });
+
+    // Show play button when video is paused
+    const videos = document.querySelectorAll('.kawaii-meme-media-wrapper-{{ section.id }} video');
+    videos.forEach(function(video) {
+      const wrapper = video.closest('.kawaii-meme-media-wrapper-{{ section.id }}');
+      const playButton = wrapper.querySelector('.kawaii-meme-play-overlay-{{ section.id }}');
+
+      if (playButton) {
+        video.addEventListener('pause', function() {
+          playButton.style.opacity = '1';
+        });
+
+        video.addEventListener('play', function() {
+          playButton.style.opacity = '0';
+        });
+      }
+    });
+
+    // Portrait Modal Popup functionality
+    const modal = document.getElementById('kawaii-video-modal-{{ section.id }}');
+    const modalVideo = modal.querySelector('.kawaii-modal-video-{{ section.id }}');
+    const modalClose = modal.querySelector('.kawaii-modal-close-{{ section.id }}');
+    const fullscreenButtons = document.querySelectorAll('.kawaii-meme-fullscreen-{{ section.id }}');
+
+    function openModal(videoSrc) {
+      // Set video source
+      modalVideo.querySelector('source').src = videoSrc;
+      modalVideo.load();
+
+      // Unmute the video for modal playback (sound on)
+      modalVideo.muted = false;
+
+      // Show modal
+      modal.style.display = 'flex';
+      document.body.classList.add('kawaii-modal-open-{{ section.id }}');
+
+      // Fade in
+      requestAnimationFrame(function() {
+        modal.classList.add('active');
+        modalVideo.play();
+      });
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      modalVideo.pause();
+      modalVideo.currentTime = 0;
+
+      // Wait for fade out then hide
+      setTimeout(function() {
+        modal.style.display = 'none';
+        document.body.classList.remove('kawaii-modal-open-{{ section.id }}');
+      }, 300);
+    }
+
+    // Fullscreen button opens modal
+    fullscreenButtons.forEach(function(button) {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const wrapper = this.closest('.kawaii-meme-media-wrapper-{{ section.id }}');
+        const video = wrapper.querySelector('video');
+
+        if (video) {
+          // Get video source
+          let videoSrc = '';
+          const source = video.querySelector('source');
+          if (source && source.src) {
+            videoSrc = source.src;
+          } else if (video.src) {
+            videoSrc = video.src;
+          }
+
+          if (videoSrc) {
+            // Pause original video
+            video.pause();
+            openModal(videoSrc);
+          }
+        }
+      });
+    });
+
+    // Close button
+    modalClose.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeModal();
+    });
+
+    // Click outside video to close
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal || e.target.classList.contains('kawaii-modal-content-{{ section.id }}')) {
+        closeModal();
+      }
+    });
+
+    // ESC key to close
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    // Double-tap to open modal on mobile
+    let lastTap = 0;
+    videos.forEach(function(video) {
+      video.addEventListener('touchend', function(e) {
+        const currentTime = new Date().getTime();
+        const tapLength = currentTime - lastTap;
+
+        if (tapLength < 300 && tapLength > 0) {
+          e.preventDefault();
+          // Double tap detected - open modal
+          let videoSrc = '';
+          const source = video.querySelector('source');
+          if (source && source.src) {
+            videoSrc = source.src;
+          } else if (video.src) {
+            videoSrc = video.src;
+          }
+
+          if (videoSrc) {
+            video.pause();
+            openModal(videoSrc);
+          }
+        }
+        lastTap = currentTime;
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Kawaii Animation Memes",
+  "tag": "section",
+  "class": "section-kawaii-memes",
+  "settings": [
+    {
+      "type": "header",
+      "content": "=== HEADING SETTINGS ==="
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show section heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading text",
+      "default": "Funny Animation Memes"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading HTML tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#333333"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" },
+        { "value": "900", "label": "Black" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "UPPERCASE" },
+        { "value": "lowercase", "label": "lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "label": "Heading line height",
+      "default": 1.2
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -2,
+      "max": 10,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing_mobile",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Heading letter spacing (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Heading Size"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "heading_size_tablet",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "heading_size_small_mobile",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Small Mobile",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Heading Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom_tablet",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom_mobile",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "=== SUBTITLE SETTINGS ==="
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subtitle",
+      "label": "Show subtitle",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle text",
+      "default": "Check out our cute kawaii animations!"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#666666"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_weight",
+      "label": "Subtitle weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size (Desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_tablet",
+      "min": 13,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size (Tablet)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "subtitle_margin_bottom",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Subtitle margin bottom (Desktop)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "subtitle_margin_bottom_mobile",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Subtitle margin bottom (Mobile)",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "=== LAYOUT SETTINGS ==="
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 800,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "label": "Container max width",
+      "default": 1200
+    },
+    {
+      "type": "header",
+      "content": "Columns"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Desktop (1200px+)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Tablet Landscape (992-1199px)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet_portrait",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Tablet Portrait (768-991px)",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile (480-767px)",
+      "options": [
+        { "value": "1", "label": "1 Column" },
+        { "value": "2", "label": "2 Columns" },
+        { "value": "3", "label": "3 Columns" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "columns_small_mobile",
+      "label": "Small Mobile (<480px)",
+      "options": [
+        { "value": "1", "label": "1 Column" },
+        { "value": "2", "label": "2 Columns" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "header",
+      "content": "Grid Gap"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_large",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Large Desktop (1400px+)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_tablet",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_mobile",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_small_mobile",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Small Mobile",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "=== SECTION SPACING ==="
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_side",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Tablet Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_tablet",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_tablet",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_side_tablet",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_side_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Desktop Margin"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_side",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Tablet Margin"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_tablet",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_tablet",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_side_tablet",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Margin"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_side_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Left/Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "=== CARD SETTINGS ==="
+    },
+    {
+      "type": "header",
+      "content": "Card Size"
+    },
+    {
+      "type": "range",
+      "id": "card_max_width",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Max width (Desktop)",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "card_max_width_tablet",
+      "min": 180,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Max width (Tablet)",
+      "default": 280
+    },
+    {
+      "type": "range",
+      "id": "card_max_width_mobile",
+      "min": 150,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Max width (Mobile)",
+      "default": 320
+    },
+    {
+      "type": "text",
+      "id": "card_aspect_ratio",
+      "label": "Aspect ratio",
+      "info": "e.g., 9/16 for vertical, 16/9 for horizontal, 1/1 for square, 3/4 for portrait",
+      "default": "9/16"
+    },
+    {
+      "type": "header",
+      "content": "Card Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Background color",
+      "default": "#F5E6D3"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Border color",
+      "default": "#5D4E37"
+    },
+    {
+      "type": "header",
+      "content": "Card Border"
+    },
+    {
+      "type": "range",
+      "id": "card_border_width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width (Desktop)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "card_border_width_mobile",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width (Mobile)",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius (Desktop)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius_tablet",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius (Tablet)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius (Mobile)",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Card Shadow"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_shadow_enabled",
+      "label": "Enable card shadow",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_x",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow X offset",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_y",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow Y offset",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_blur",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow blur",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_spread",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow spread",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "card_shadow_color",
+      "label": "Shadow color",
+      "default": "rgba(0,0,0,0.1)"
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "cover", "label": "Cover (fill card)" },
+        { "value": "contain", "label": "Contain (show full image)" },
+        { "value": "fill", "label": "Fill (stretch)" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "header",
+      "content": "=== HOVER EFFECTS ==="
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_effects",
+      "label": "Enable hover effects",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "hover_transition_duration",
+      "min": 100,
+      "max": 800,
+      "step": 50,
+      "unit": "ms",
+      "label": "Transition duration",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "hover_lift",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Lift amount",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "hover_scale",
+      "label": "Scale amount",
+      "options": [
+        { "value": "1", "label": "None (1x)" },
+        { "value": "1.02", "label": "1.02x" },
+        { "value": "1.05", "label": "1.05x" },
+        { "value": "1.08", "label": "1.08x" },
+        { "value": "1.1", "label": "1.1x" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_hover_zoom",
+      "label": "Zoom image on hover",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "image_hover_zoom_scale",
+      "label": "Image zoom scale",
+      "options": [
+        { "value": "1.02", "label": "1.02x (subtle)" },
+        { "value": "1.05", "label": "1.05x" },
+        { "value": "1.08", "label": "1.08x" },
+        { "value": "1.1", "label": "1.1x" },
+        { "value": "1.15", "label": "1.15x" },
+        { "value": "1.2", "label": "1.2x (strong)" }
+      ],
+      "default": "1.05"
+    },
+    {
+      "type": "header",
+      "content": "Hover Shadow"
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_shadow_enabled",
+      "label": "Enable hover shadow",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "hover_shadow_x",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow X offset",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "hover_shadow_y",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow Y offset",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "hover_shadow_blur",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Shadow blur",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "hover_shadow_spread",
+      "min": -20,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Shadow spread",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "hover_shadow_color",
+      "label": "Shadow color",
+      "default": "rgba(0,0,0,0.15)"
+    },
+    {
+      "type": "header",
+      "content": "=== PLAY BUTTON ==="
+    },
+    {
+      "type": "checkbox",
+      "id": "play_button_always_visible",
+      "label": "Always show play button",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "play_button_size",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Button size (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "play_button_size_mobile",
+      "min": 35,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Button size (Mobile)",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "play_icon_size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon size (Desktop)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "play_icon_size_mobile",
+      "min": 14,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon size (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "play_icon_offset",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "unit": "px",
+      "label": "Icon offset (centering)",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "play_button_bg",
+      "label": "Button background",
+      "default": "rgba(255,255,255,0.9)"
+    },
+    {
+      "type": "color",
+      "id": "play_button_bg_hover",
+      "label": "Button background (hover)",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "play_icon_color",
+      "label": "Icon color",
+      "default": "#5D4E37"
+    },
+    {
+      "type": "header",
+      "content": "=== SECTION BACKGROUND ==="
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "select",
+      "id": "background_size",
+      "label": "Background size",
+      "options": [
+        { "value": "cover", "label": "Cover" },
+        { "value": "contain", "label": "Contain" },
+        { "value": "auto", "label": "Auto" },
+        { "value": "100% 100%", "label": "Stretch" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "background_position",
+      "label": "Background position",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center", "label": "Top" },
+        { "value": "bottom center", "label": "Bottom" },
+        { "value": "left center", "label": "Left" },
+        { "value": "right center", "label": "Right" },
+        { "value": "top left", "label": "Top Left" },
+        { "value": "top right", "label": "Top Right" },
+        { "value": "bottom left", "label": "Bottom Left" },
+        { "value": "bottom right", "label": "Bottom Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "background_repeat",
+      "label": "Background repeat",
+      "options": [
+        { "value": "no-repeat", "label": "No Repeat" },
+        { "value": "repeat", "label": "Repeat" },
+        { "value": "repeat-x", "label": "Repeat Horizontal" },
+        { "value": "repeat-y", "label": "Repeat Vertical" }
+      ],
+      "default": "no-repeat"
+    },
+    {
+      "type": "header",
+      "content": "Background Overlay"
+    },
+    {
+      "type": "checkbox",
+      "id": "background_overlay_enabled",
+      "label": "Enable background overlay",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background_overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "background_overlay_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Overlay opacity",
+      "default": 0.5
+    },
+    {
+      "type": "header",
+      "content": "Section Border Radius"
+    },
+    {
+      "type": "range",
+      "id": "section_border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_border_radius_tablet",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_border_radius_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "=== BACKGROUND STRIPES ==="
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stripes",
+      "label": "Show side stripes",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "stripe_color",
+      "label": "Stripe color",
+      "default": "#E8E0D5"
+    },
+    {
+      "type": "header",
+      "content": "Stripe Dimensions"
+    },
+    {
+      "type": "range",
+      "id": "stripe_width",
+      "min": 50,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Width (Desktop)",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "stripe_width_tablet",
+      "min": 30,
+      "max": 250,
+      "step": 10,
+      "unit": "px",
+      "label": "Width (Tablet)",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "stripe_width_mobile",
+      "min": 20,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "label": "Width (Mobile)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "stripe_thickness",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Stripe thickness",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "stripe_spacing",
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Stripe spacing",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Stripe Opacity"
+    },
+    {
+      "type": "range",
+      "id": "stripe_opacity",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.1,
+      "label": "Desktop",
+      "default": 0.6
+    },
+    {
+      "type": "range",
+      "id": "stripe_opacity_mobile",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.1,
+      "label": "Mobile",
+      "default": 0.4
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_stripes_small_mobile",
+      "label": "Hide stripes on small mobile",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "meme",
+      "name": "Meme Card",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Recommended: 640x1138px (9:16 ratio)"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt text",
+          "info": "Describe the image for accessibility"
+        },
+        {
+          "type": "header",
+          "content": "Video (Shopify Hosted)"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video file (picker)",
+          "info": "If this doesn't work, use the URL field below instead."
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video URL (fallback)",
+          "info": "Go to Settings > Files, click your video, copy the URL and paste here."
+        },
+        {
+          "type": "checkbox",
+          "id": "autoplay",
+          "label": "Autoplay",
+          "default": false,
+          "info": "Video will be muted when autoplaying"
+        },
+        {
+          "type": "checkbox",
+          "id": "loop",
+          "label": "Loop video",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "muted",
+          "label": "Mute video",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_controls",
+          "label": "Show video controls",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "External Video"
+        },
+        {
+          "type": "text",
+          "id": "external_video_url",
+          "label": "YouTube/Vimeo embed URL",
+          "info": "Paste embed URL. Overrides Shopify video."
+        },
+        {
+          "type": "header",
+          "content": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open in new tab",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Animation Memes",
+      "settings": {
+        "heading": "Funny Animation Memes",
+        "show_heading": true
+      },
+      "blocks": [
+        {
+          "type": "meme",
+          "settings": {
+            "alt_text": "Kawaii animation meme 1"
+          }
+        },
+        {
+          "type": "meme",
+          "settings": {
+            "alt_text": "Kawaii animation meme 2"
+          }
+        },
+        {
+          "type": "meme",
+          "settings": {
+            "alt_text": "Kawaii animation meme 3"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,533 @@
+{% comment %}
+  Kawaii Features Icons Section
+  Displays icons with text in a responsive grid layout
+  PERFORMANCE: Optimized images, GPU acceleration, proper sizing
+{% endcomment %}
+
+<style>
+  .kawaii-features-section {
+    padding: {{ section.settings.section_padding_top }}px 20px {{ section.settings.section_padding_bottom }}px;
+    background-color: {{ section.settings.background_color }};
+  }
+
+  .kawaii-features-container {
+    max-width: {{ section.settings.container_max_width }}px;
+    margin: 0 auto;
+  }
+
+  .kawaii-features-title {
+    text-align: center;
+    font-size: {{ section.settings.heading_size }}px;
+    color: {{ section.settings.heading_color }};
+    margin-bottom: {{ section.settings.heading_margin_bottom }}px;
+    font-weight: 700;
+  }
+
+  .kawaii-features-grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+    gap: {{ section.settings.grid_gap }}px;
+    align-items: start;
+    transform: translateZ(0);
+  }
+
+  .kawaii-feature-item {
+    text-align: center;
+    padding: {{ section.settings.item_padding }}px;
+    transition: transform 0.3s ease;
+    content-visibility: auto;
+  }
+
+  .kawaii-feature-item:hover {
+    transform: translateY(-5px);
+  }
+
+  .kawaii-feature-icon-wrapper {
+    margin-bottom: {{ section.settings.icon_margin_bottom }}px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .kawaii-feature-icon {
+    width: {{ section.settings.icon_size }}px;
+    height: {{ section.settings.icon_size }}px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+    transform: translateZ(0);
+  }
+
+  .kawaii-feature-item:hover .kawaii-feature-icon {
+    transform: scale(1.1);
+  }
+
+  .kawaii-feature-text {
+    font-size: {{ section.settings.text_size }}px;
+    color: {{ section.settings.text_color }};
+    line-height: 1.4;
+    font-weight: {{ section.settings.text_weight }};
+  }
+
+  /* Tablet Responsive */
+  @media (max-width: 768px) {
+    .kawaii-features-section {
+      padding: {{ section.settings.section_padding_top_mobile }}px 15px {{ section.settings.section_padding_bottom_mobile }}px;
+    }
+
+    .kawaii-features-grid {
+      grid-template-columns: repeat({{ section.settings.columns_tablet }}, 1fr);
+      gap: {{ section.settings.grid_gap_mobile }}px;
+    }
+
+    .kawaii-features-title {
+      font-size: {{ section.settings.heading_size_mobile }}px;
+      margin-bottom: {{ section.settings.heading_margin_bottom_mobile }}px;
+    }
+
+    .kawaii-feature-icon {
+      width: {{ section.settings.icon_size_mobile }}px;
+      height: {{ section.settings.icon_size_mobile }}px;
+    }
+
+    .kawaii-feature-text {
+      font-size: {{ section.settings.text_size_mobile }}px;
+    }
+
+    .kawaii-feature-icon-wrapper {
+      margin-bottom: {{ section.settings.icon_margin_bottom_mobile }}px;
+    }
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 480px) {
+    .kawaii-features-grid {
+      grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+    }
+
+    .kawaii-feature-item {
+      padding: {{ section.settings.item_padding_mobile }}px;
+    }
+  }
+</style>
+
+<section class="kawaii-features-section" id="kawaii-features-{{ section.id }}">
+  <div class="kawaii-features-container">
+    {% if section.settings.show_heading and section.settings.heading != blank %}
+      <h2 class="kawaii-features-title">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="kawaii-features-grid">
+      {% for block in section.blocks %}
+        <div class="kawaii-feature-item" {{ block.shopify_attributes }}>
+          {% if block.settings.icon != blank %}
+            <div class="kawaii-feature-icon-wrapper">
+              {%- liquid
+                # Calculate icon size for responsive images
+                assign desktop_icon_size = section.settings.icon_size | default: 100
+                assign mobile_icon_size = section.settings.icon_size_mobile | default: 80
+
+                # Determine loading priority (first 4 icons load eagerly)
+                if forloop.index <= 4
+                  assign img_loading = 'eager'
+                  assign img_fetchpriority = 'high'
+                else
+                  assign img_loading = 'lazy'
+                  assign img_fetchpriority = 'auto'
+                endif
+
+                # Calculate 2x size for retina displays
+                assign size_1x = desktop_icon_size
+                assign size_2x = desktop_icon_size | times: 2
+                assign mobile_2x = mobile_icon_size | times: 2
+              -%}
+
+              <img
+                srcset="
+                  {{ block.settings.icon | image_url: width: mobile_icon_size }} {{ mobile_icon_size }}w,
+                  {{ block.settings.icon | image_url: width: mobile_2x }} {{ mobile_2x }}w,
+                  {{ block.settings.icon | image_url: width: desktop_icon_size }} {{ desktop_icon_size }}w,
+                  {{ block.settings.icon | image_url: width: size_2x }} {{ size_2x }}w"
+                sizes="(max-width: 480px) {{ mobile_icon_size }}px, (max-width: 768px) {{ mobile_icon_size }}px, {{ desktop_icon_size }}px"
+                src="{{ block.settings.icon | image_url: width: desktop_icon_size }}"
+                alt="{{ block.settings.text | escape }}"
+                class="kawaii-feature-icon"
+                width="{{ desktop_icon_size }}"
+                height="{{ desktop_icon_size }}"
+                loading="{{ img_loading }}"
+                fetchpriority="{{ img_fetchpriority }}"
+                decoding="async"
+              >
+            </div>
+          {% endif %}
+
+          {% if block.settings.text != blank %}
+            <p class="kawaii-feature-text">{{ block.settings.text }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Features Icons",
+  "tag": "section",
+  "class": "section-kawaii-features",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show section heading",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading text",
+      "default": "Why Choose Us"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop heading size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 18,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile heading size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Heading bottom margin",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom_mobile",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Heading bottom margin (mobile)",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Container max width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "label": "Columns (Desktop)",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Columns (Tablet)",
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Column"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Grid gap (Desktop)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_mobile",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Grid gap (Mobile)",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Section top padding (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Section bottom padding (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Section top padding (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Section bottom padding (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "item_padding",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Item padding (Desktop)",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "item_padding_mobile",
+      "min": 0,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "label": "Item padding (Mobile)",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Icon Settings"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Icon size (Desktop)",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "min": 40,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Icon size (Mobile)",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "icon_margin_bottom",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Icon bottom margin (Desktop)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "icon_margin_bottom_mobile",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Icon bottom margin (Mobile)",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Text Settings"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#E75480"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size (Desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "text_weight",
+      "label": "Text weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon image",
+          "info": "Recommended size: 200x200px"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature text",
+          "default": "Feature description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Features Icons",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Free updates on bundles"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Original kawaii characters"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Ships worldwide"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Made for kids & adults"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

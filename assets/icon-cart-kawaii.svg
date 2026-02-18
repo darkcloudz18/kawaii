@@ -1,0 +1,8 @@
+ <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <defs><style>:root{ --lo-brand-pink:#D8A2A0; }</style></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 6h2.2l1.9 8.2a1.8 1.8 0 0 0 1.8 1.3H17a1.8 1.8 0 0 0 1.8-1.3L20.5 9H7.2" />
+      <circle cx="10" cy="19" r="1.6" fill="currentColor" stroke="none"/>
+      <circle cx="17" cy="19" r="1.6" fill="currentColor" stroke="none"/>
+    </g>
+  </svg>

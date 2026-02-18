@@ -1,0 +1,714 @@
+{% comment %}
+  Kawaii Freebies Grid Section
+  A grid of cards with image and download button
+{% endcomment %}
+
+<section class="kfg-section" id="freebies-grid-{{ section.id }}">
+  <style>
+    .kfg-section {
+      padding: {{ section.settings.padding_top }}px {{ section.settings.padding_horizontal }}px {{ section.settings.padding_bottom }}px;
+      margin: {{ section.settings.margin_top }}px auto {{ section.settings.margin_bottom }}px;
+      background-color: {{ section.settings.bg_color }};
+    }
+
+    .kfg-container {
+      max-width: {{ section.settings.max_width }}px;
+      margin: 0 auto;
+    }
+
+    .kfg-title {
+      font-size: {{ section.settings.title_size }}px;
+      color: {{ section.settings.title_color }};
+      text-align: center;
+      margin-bottom: {{ section.settings.title_spacing }}px;
+      font-weight: 700;
+    }
+
+    .kfg-grid {
+      display: grid;
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+      gap: {{ section.settings.grid_gap }}px;
+    }
+
+    .kfg-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .kfg-card-image-wrapper {
+      position: relative;
+      width: 100%;
+      {% if section.settings.use_fixed_height %}
+        height: {{ section.settings.card_height_desktop }}px;
+        max-height: {{ section.settings.card_max_height_desktop }}px;
+      {% else %}
+        aspect-ratio: {{ section.settings.card_aspect_ratio }};
+      {% endif %}
+      border-radius: {{ section.settings.card_border_radius }}px !important;
+      overflow: hidden !important;
+      margin-bottom: {{ section.settings.button_spacing }}px;
+    }
+
+    .kfg-card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: {{ section.settings.image_fit }};
+      display: block;
+      border-radius: {{ section.settings.card_border_radius }}px !important;
+    }
+
+    .kfg-button {
+      display: inline-block;
+      padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+      background-color: {{ section.settings.button_bg_color }};
+      color: {{ section.settings.button_text_color }};
+      font-size: {{ section.settings.button_font_size }}px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: {{ section.settings.button_border_radius }}px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .kfg-button:visited {
+      background-color: {{ section.settings.button_bg_color }};
+      color: {{ section.settings.button_text_color }};
+    }
+
+    .kfg-button:hover {
+      background-color: {{ section.settings.button_hover_bg_color }};
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .kfg-button:active {
+      transform: translateY(0);
+    }
+
+    /* Tablet */
+    @media screen and (max-width: 989px) {
+      .kfg-grid {
+        grid-template-columns: repeat({{ section.settings.columns_tablet }}, 1fr);
+      }
+
+      .kfg-title {
+        font-size: calc({{ section.settings.title_size }}px * 0.85);
+      }
+    }
+
+    /* Mobile */
+    @media screen and (max-width: 749px) {
+      .kfg-section {
+        padding: {{ section.settings.mobile_padding_top }}px {{ section.settings.mobile_padding_horizontal }}px {{ section.settings.mobile_padding_bottom }}px;
+      }
+
+      .kfg-grid {
+        grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+        gap: {{ section.settings.mobile_grid_gap }}px;
+      }
+
+      .kfg-card-image-wrapper {
+        {% if section.settings.use_fixed_height %}
+          height: {{ section.settings.card_height_mobile }}px;
+          max-height: {{ section.settings.card_max_height_mobile }}px;
+        {% endif %}
+      }
+
+      .kfg-title {
+        font-size: calc({{ section.settings.title_size }}px * 0.7);
+        margin-bottom: {{ section.settings.title_spacing | times: 0.7 }}px;
+      }
+
+      .kfg-button {
+        font-size: calc({{ section.settings.button_font_size }}px * 0.9);
+        padding: {{ section.settings.button_padding_vertical | times: 0.85 }}px {{ section.settings.button_padding_horizontal | times: 0.85 }}px;
+      }
+    }
+  </style>
+
+  <div class="kfg-container">
+    {% if section.settings.section_title != blank %}
+      <h2 class="kfg-title">{{ section.settings.section_title }}</h2>
+    {% endif %}
+
+    <div class="kfg-grid">
+      {%- for block in section.blocks -%}
+        <div class="kfg-card" {{ block.shopify_attributes }}>
+          <div class="kfg-card-image-wrapper">
+            {% if block.settings.card_image != blank %}
+              <img
+                src="{{ block.settings.card_image | image_url: width: 600 }}"
+                srcset="
+                  {{ block.settings.card_image | image_url: width: 400 }} 400w,
+                  {{ block.settings.card_image | image_url: width: 600 }} 600w,
+                  {{ block.settings.card_image | image_url: width: 800 }} 800w,
+                  {{ block.settings.card_image | image_url: width: 1000 }} 1000w"
+                sizes="(max-width: 749px) 95vw, (max-width: 989px) 45vw, 33vw"
+                alt="{{ block.settings.card_title | escape }}"
+                class="kfg-card-image"
+                loading="lazy"
+                width="{{ block.settings.card_image.width }}"
+                height="{{ block.settings.card_image.height }}"
+              >
+            {% endif %}
+          </div>
+
+          {% if block.settings.open_new_tab %}
+            <a
+              href="{{ block.settings.pdf_url }}"
+              class="kfg-button"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="{{ block.settings.button_text }}"
+            >
+              {{ block.settings.button_text }}
+            </a>
+          {% else %}
+            {% liquid
+              if block.settings.download_filename != blank
+                assign final_filename = block.settings.download_filename
+              elsif block.settings.card_title != blank
+                assign final_filename = block.settings.card_title | handleize | append: '.pdf'
+              else
+                assign final_filename = 'freebie.pdf'
+              endif
+            %}
+            <button
+              type="button"
+              class="kfg-button kfg-download-btn"
+              data-url="{{ block.settings.pdf_url }}"
+              data-filename="{{ final_filename }}"
+              aria-label="{{ block.settings.button_text }}"
+            >
+              {{ block.settings.button_text }}
+            </button>
+          {% endif %}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const section = document.getElementById('freebies-grid-{{ section.id }}');
+      if (!section) return;
+
+      section.querySelectorAll('.kfg-download-btn').forEach(function(btn) {
+        btn.addEventListener('click', async function(e) {
+          e.preventDefault();
+
+          const url = this.dataset.url;
+          const filename = this.dataset.filename;
+
+          if (!url) {
+            console.error('No PDF URL provided');
+            return;
+          }
+
+          // Show loading state
+          const originalText = this.textContent;
+          this.textContent = 'Downloading...';
+          this.disabled = true;
+
+          try {
+            // Fetch the file
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Download failed');
+
+            const blob = await response.blob();
+
+            // Create download link
+            const blobUrl = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(blobUrl);
+          } catch (error) {
+            console.error('Download error:', error);
+            // Fallback: open in new tab
+            window.open(url, '_blank');
+          } finally {
+            // Restore button state
+            this.textContent = originalText;
+            this.disabled = false;
+          }
+        });
+      });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Freebies Grid",
+  "tag": "section",
+  "class": "kawaii-freebies-grid",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Title"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Title",
+      "default": "Get Your Freebies Now!"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#B8304F"
+    },
+    {
+      "type": "range",
+      "id": "title_spacing",
+      "label": "Title Bottom Spacing",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Grid - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (Desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Gap Between Cards",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Grid - Tablet"
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns (Tablet)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Grid - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "mobile_grid_gap",
+      "label": "Gap Between Cards (Mobile)",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Card Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_fixed_height",
+      "label": "Use Fixed Height (instead of aspect ratio)",
+      "default": false,
+      "info": "Enable this to set custom card heights. Useful for tall images."
+    },
+    {
+      "type": "select",
+      "id": "card_aspect_ratio",
+      "label": "Card Aspect Ratio",
+      "options": [
+        { "value": "1/1", "label": "Square (1:1)" },
+        { "value": "4/3", "label": "Landscape (4:3)" },
+        { "value": "3/4", "label": "Portrait (3:4)" },
+        { "value": "16/9", "label": "Wide (16:9)" }
+      ],
+      "default": "3/4",
+      "info": "Only applies when 'Use Fixed Height' is disabled"
+    },
+    {
+      "type": "range",
+      "id": "card_height_desktop",
+      "label": "Card Height - Desktop (px)",
+      "min": 200,
+      "max": 800,
+      "step": 20,
+      "default": 500,
+      "unit": "px",
+      "info": "Only applies when 'Use Fixed Height' is enabled"
+    },
+    {
+      "type": "range",
+      "id": "card_max_height_desktop",
+      "label": "Card Max Height - Desktop (px)",
+      "min": 300,
+      "max": 1000,
+      "step": 20,
+      "default": 600,
+      "unit": "px",
+      "info": "Prevents cards from being too tall"
+    },
+    {
+      "type": "range",
+      "id": "card_height_mobile",
+      "label": "Card Height - Mobile (px)",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "default": 400,
+      "unit": "px",
+      "info": "Only applies when 'Use Fixed Height' is enabled"
+    },
+    {
+      "type": "range",
+      "id": "card_max_height_mobile",
+      "label": "Card Max Height - Mobile (px)",
+      "min": 240,
+      "max": 800,
+      "step": 20,
+      "default": 500,
+      "unit": "px",
+      "info": "Prevents cards from being too tall on mobile"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image Fit",
+      "options": [
+        { "value": "cover", "label": "Cover (fills area, may crop)" },
+        { "value": "contain", "label": "Contain (shows full image, may have gaps)" },
+        { "value": "fill", "label": "Fill (stretches to fit)" },
+        { "value": "scale-down", "label": "Scale Down (shrinks if too large)" }
+      ],
+      "default": "contain",
+      "info": "How the image fits inside the card"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "card_placeholder_color",
+      "label": "Card Placeholder Color",
+      "default": "#E8A0B0",
+      "info": "Shown when no image is uploaded"
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "range",
+      "id": "button_spacing",
+      "label": "Space Above Button",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button Font Size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button Padding (Vertical)",
+      "min": 6,
+      "max": 24,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button Padding (Horizontal)",
+      "min": 16,
+      "max": 60,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button Border Radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#9E2A4A"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg_color",
+      "label": "Button Hover Color",
+      "default": "#B8304F"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Padding Left/Right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "label": "Padding Left/Right (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Margin"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Content Width",
+      "min": 600,
+      "max": 1600,
+      "step": 50,
+      "default": 1200,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "freebie_card",
+      "name": "Freebie Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card Title",
+          "default": "Freebie",
+          "info": "Used for accessibility and as the download filename (e.g., Cold Weather Essentials)"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Get This Freebie"
+        },
+        {
+          "type": "text",
+          "id": "pdf_url",
+          "label": "PDF / File URL",
+          "info": "Go to Content → Files in Shopify Admin to upload PDF, then paste the URL here"
+        },
+        {
+          "type": "text",
+          "id": "download_filename",
+          "label": "Download Filename (optional)",
+          "default": "",
+          "info": "Leave blank to use Card Title as filename. Or enter a custom name (e.g., my-freebie.pdf)"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open in new tab instead of download",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Freebies Grid",
+      "settings": {
+        "section_title": "Get Your Freebies Now!"
+      },
+      "blocks": [
+        {
+          "type": "freebie_card",
+          "settings": {
+            "card_title": "Freebie 1",
+            "button_text": "Get This Freebie"
+          }
+        },
+        {
+          "type": "freebie_card",
+          "settings": {
+            "card_title": "Freebie 2",
+            "button_text": "Get This Freebie"
+          }
+        },
+        {
+          "type": "freebie_card",
+          "settings": {
+            "card_title": "Freebie 3",
+            "button_text": "Get This Freebie"
+          }
+        },
+        {
+          "type": "freebie_card",
+          "settings": {
+            "card_title": "Freebie 4",
+            "button_text": "Get This Freebie"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

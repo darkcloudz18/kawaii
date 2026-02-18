@@ -1,0 +1,468 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_Fq9xWC": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_DEYWdp": {
+          "type": "heading",
+          "settings": {
+            "heading": "Happy Birthday, Sprout Friend !",
+            "heading_size": "h0"
+          }
+        }
+      },
+      "block_order": [
+        "heading_DEYWdp"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "kawaii_separator_eQ3zA7": {
+      "type": "kawaii-separator",
+      "name": "Kawaii Separator",
+      "settings": {
+        "color_scheme": "",
+        "full_bleed": true,
+        "line_style": "solid",
+        "line_color": "#000000",
+        "line_opacity": 100,
+        "line_thickness_desktop": 1,
+        "line_thickness_mobile": 1,
+        "line_radius": 100,
+        "line_width_desktop": 90,
+        "line_width_mobile": 100,
+        "custom_width_desktop": "",
+        "custom_width_mobile": "",
+        "alignment": "center",
+        "margin_top_desktop": 8,
+        "margin_bottom_desktop": 24,
+        "margin_top_mobile": 8,
+        "margin_bottom_mobile": 20,
+        "show_label": false,
+        "label_text": "cute things inside",
+        "label_bg": "#ffffff",
+        "label_color": "#333333",
+        "label_size": 14,
+        "label_weight": "700",
+        "label_uppercase": false,
+        "label_letterspace": 0,
+        "label_radius": 12,
+        "label_pad_x": 10,
+        "label_pad_y": 6,
+        "label_gap": 12
+      }
+    },
+    "slideshow_kawaii_Hhzix8": {
+      "type": "slideshow-kawaii",
+      "blocks": {
+        "slide_8tDwry": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Birthday_Flow_Banner_desktop.png",
+            "mobile_image": "shopify://shop_images/Birthday_Flow_Banner_mobile.png",
+            "alt": "",
+            "eyebrow": "",
+            "heading": "",
+            "subheading": "",
+            "text_color": "#ffffff",
+            "hide_content": false,
+            "h_align": "center",
+            "v_align": "middle",
+            "link": "",
+            "link_new_tab": false,
+            "link_aria": "",
+            "button_label": "",
+            "button_link": "",
+            "button_new_tab": false,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "slide_8tDwry"
+      ],
+      "name": "Kawaii Slideshow",
+      "settings": {
+        "color_scheme": "",
+        "height_desktop": "70vh",
+        "height_mobile": "60vh",
+        "width_desktop": 100,
+        "width_mobile": 100,
+        "mobile_image_fit": "contain",
+        "show_arrows": false,
+        "show_dots": false,
+        "autoplay": false,
+        "interval": 5,
+        "transition": "slide",
+        "content_max": 640,
+        "a11y_label": "Homepage slideshow",
+        "dot_color": "#cccccc",
+        "dot_active_color": "#ab3e5b",
+        "arrow_color": "#333333"
+      }
+    },
+    "rich_text_FfcPeG": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_PprgER": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your Special Kawaii Gift Is Ready!",
+            "heading_size": "h1"
+          }
+        },
+        "text_BhdDCw": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Thank you for celebrating your special day with Kawaii Sprouts!<br/><br/>We prepared a super cute PDF surprise just for you, made with lots of love! 🌈💖<br/><br/>Whether you’re here for a little self-care, fun coloring time, or just some extra birthday joy, this free gift is our way of saying…<br/><br/>You deserve all the sweetness today! 🍰✨</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_PprgER",
+        "text_BhdDCw"
+      ],
+      "custom_css": [
+        ".rich-text__buttons a {background-color: #b3cc57;}",
+        ".rich-text__buttons a:hover {background-color: #454545;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "kawaii_info_tMtQC3": {
+      "type": "kawaii-info",
+      "blocks": {
+        "feature_E7GgBh": {
+          "type": "feature",
+          "settings": {
+            "icon": "💕",
+            "text": "A cute Kawaii Sprouts birthday artwork"
+          }
+        },
+        "feature_3c8A7K": {
+          "type": "feature",
+          "settings": {
+            "icon": "🎀",
+            "text": "A special birthday message from the Sprouts"
+          }
+        },
+        "feature_cEAUGM": {
+          "type": "feature",
+          "settings": {
+            "icon": "🌱",
+            "text": "A printable coloring page"
+          }
+        },
+        "feature_ihYLNH": {
+          "type": "feature",
+          "settings": {
+            "icon": "🧁",
+            "text": "And a little surprise note!"
+          }
+        }
+      },
+      "block_order": [
+        "feature_E7GgBh",
+        "feature_3c8A7K",
+        "feature_cEAUGM",
+        "feature_ihYLNH"
+      ],
+      "name": "Kawaii Info Box",
+      "settings": {
+        "title": "What's Inside Your Birthday PDF?",
+        "note": "Note: Everything is printable, giftable, and 100% yours to enjoy.",
+        "title_size": 40,
+        "title_color": "#ffffff",
+        "title_weight": "700",
+        "title_font": "inherit",
+        "title_spacing": 30,
+        "columns_desktop": 2,
+        "features_gap_horizontal": 40,
+        "features_gap_vertical": 20,
+        "features_bottom_spacing": 30,
+        "columns_tablet": 2,
+        "columns_mobile": 1,
+        "mobile_features_gap": 15,
+        "icon_size": 20,
+        "icon_text_gap": 8,
+        "feature_text_size": 20,
+        "feature_text_color": "#ffffff",
+        "feature_text_weight": "400",
+        "note_size": 20,
+        "note_color": "#ffffff",
+        "note_style": "normal",
+        "box_bg_color": "#ab3e5b",
+        "box_border_radius": 24,
+        "box_padding_top": 40,
+        "box_padding_bottom": 40,
+        "box_padding_horizontal": 60,
+        "mobile_box_padding_top": 30,
+        "mobile_box_padding_bottom": 30,
+        "mobile_box_padding_horizontal": 25,
+        "mobile_box_border_radius": 20,
+        "section_padding_top": 40,
+        "section_padding_bottom": 40,
+        "section_padding_horizontal": 20,
+        "mobile_section_padding_top": 30,
+        "mobile_section_padding_bottom": 30,
+        "mobile_section_padding_horizontal": 15,
+        "section_margin_top": 0,
+        "section_margin_bottom": 0,
+        "section_bg_color": "rgba(0,0,0,0)",
+        "max_width": 1100
+      }
+    },
+    "rich_text_rRL7Q4": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_3xT8YG": {
+          "type": "heading",
+          "settings": {
+            "heading": "Claim Your Gift!",
+            "heading_size": "h1"
+          }
+        },
+        "text_db4LnR": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Tap the little gift box below to see your surprise! 🎁✨ <br/>We hope it makes you smile, little sprout! 💛🌱</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_3xT8YG",
+        "text_db4LnR"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "kawaii_gif_download_UxBJfE": {
+      "type": "kawaii-gif-download",
+      "name": "Kawaii Gift Download Button",
+      "settings": {
+        "title": "",
+        "subtitle": "",
+        "button_text": "",
+        "gift_image": "shopify://shop_images/gift-box-GIF_v2.gif",
+        "image_alt": "Gift box - Click to download",
+        "gift_size": 200,
+        "pdf_file": "https://cdn.shopify.com/s/files/1/0656/0959/6995/files/Kawaii_Sprout_Birthday_PDF.pdf?v=1764645537",
+        "download_filename": "Kawaii birthday gift.pdf",
+        "open_new_tab": true,
+        "aria_label": "Download free PDF gift",
+        "enable_sparkles": true,
+        "sparkle_color": "#ffd700",
+        "enable_bounce": true,
+        "title_size": 28,
+        "title_color": "#333333",
+        "subtitle_size": 16,
+        "subtitle_color": "#666666",
+        "button_text_size": 14,
+        "button_text_color": "#ff69b4",
+        "bg_color": "rgba(0,0,0,0)",
+        "max_width": 800,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 20,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "kawaii_info_aB6KWB": {
+      "type": "kawaii-info",
+      "blocks": {
+        "feature_HK4iJG": {
+          "type": "feature",
+          "settings": {
+            "icon": "🌱",
+            "text": "Animation funny memes"
+          }
+        },
+        "feature_q6WP8U": {
+          "type": "feature",
+          "settings": {
+            "icon": "🎨",
+            "text": "Behind-the-scenes art"
+          }
+        },
+        "feature_PVkxhG": {
+          "type": "feature",
+          "settings": {
+            "icon": "💖",
+            "text": "Relatable memes"
+          }
+        },
+        "feature_mxDYUr": {
+          "type": "feature",
+          "settings": {
+            "icon": "🎂",
+            "text": "Drawing of followers as Sprouts"
+          }
+        },
+        "feature_9f8KxJ": {
+          "type": "feature",
+          "settings": {
+            "icon": "🎉",
+            "text": "Fun growing community"
+          }
+        },
+        "feature_7irNNU": {
+          "type": "feature",
+          "settings": {
+            "icon": "🌱",
+            "text": "And many more!"
+          }
+        }
+      },
+      "block_order": [
+        "feature_HK4iJG",
+        "feature_q6WP8U",
+        "feature_PVkxhG",
+        "feature_mxDYUr",
+        "feature_9f8KxJ",
+        "feature_7irNNU"
+      ],
+      "name": "Kawaii Info Box",
+      "settings": {
+        "title": "Want More Kawaii Fun?",
+        "note": "Tap the button to visit our Instagram, see you there!",
+        "title_size": 40,
+        "title_color": "#ffffff",
+        "title_weight": "700",
+        "title_font": "inherit",
+        "title_spacing": 30,
+        "columns_desktop": 2,
+        "features_gap_horizontal": 40,
+        "features_gap_vertical": 20,
+        "features_bottom_spacing": 30,
+        "columns_tablet": 2,
+        "columns_mobile": 1,
+        "mobile_features_gap": 15,
+        "icon_size": 20,
+        "icon_text_gap": 8,
+        "feature_text_size": 20,
+        "feature_text_color": "#ffffff",
+        "feature_text_weight": "400",
+        "note_size": 20,
+        "note_color": "#ffffff",
+        "note_style": "normal",
+        "box_bg_color": "#ab3e5b",
+        "box_border_radius": 24,
+        "box_padding_top": 40,
+        "box_padding_bottom": 40,
+        "box_padding_horizontal": 60,
+        "mobile_box_padding_top": 30,
+        "mobile_box_padding_bottom": 30,
+        "mobile_box_padding_horizontal": 25,
+        "mobile_box_border_radius": 20,
+        "section_padding_top": 40,
+        "section_padding_bottom": 40,
+        "section_padding_horizontal": 20,
+        "mobile_section_padding_top": 30,
+        "mobile_section_padding_bottom": 30,
+        "mobile_section_padding_horizontal": 15,
+        "section_margin_top": 0,
+        "section_margin_bottom": 0,
+        "section_bg_color": "rgba(0,0,0,0)",
+        "max_width": 1100
+      }
+    },
+    "rich_text_TPHUyG": {
+      "type": "rich-text",
+      "blocks": {
+        "button_CDTGGx": {
+          "type": "button",
+          "settings": {
+            "button_label": "Join Now",
+            "button_link": "https://www.instagram.com/kawaii.sprouts/",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        },
+        "heading_E9jN8B": {
+          "type": "heading",
+          "settings": {
+            "heading": "Thank You for Being Here",
+            "heading_size": "h1"
+          }
+        },
+        "text_9cV7Lm": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Wishing you a birthday full of sweetness, colors, and kawaii moments!<br/><br/><br/>— The Kawaii Sprouts Team 🌱💕</p>"
+          }
+        }
+      },
+      "block_order": [
+        "button_CDTGGx",
+        "heading_E9jN8B",
+        "text_9cV7Lm"
+      ],
+      "custom_css": [
+        "p {font-size: 20px;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-9888f84f-b517-4095-9d2e-4bf1a431eb2c",
+        "full_width": true,
+        "padding_top": 60,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_Fq9xWC",
+    "kawaii_separator_eQ3zA7",
+    "slideshow_kawaii_Hhzix8",
+    "rich_text_FfcPeG",
+    "kawaii_info_tMtQC3",
+    "rich_text_rRL7Q4",
+    "kawaii_gif_download_UxBJfE",
+    "kawaii_info_aB6KWB",
+    "rich_text_TPHUyG"
+  ]
+}

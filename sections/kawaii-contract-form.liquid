@@ -1,0 +1,575 @@
+{% comment %}
+  Kawaii Sprout Contact Form Section
+  Wavy design with customizable background images for desktop and mobile
+{% endcomment %}
+
+<style>
+  .sprout-contact-section {
+    padding: 60px 20px;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 600px;
+  }
+
+  .sprout-contact-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: {{ section.settings.max_width }}px;
+    background: linear-gradient(135deg, #B8D178 0%, #A8C968 100%);
+    {% if section.settings.background_image_desktop != blank %}
+      background-image: url('{{ section.settings.background_image_desktop | img_url: 'master' }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {% endif %}
+    border-radius: {{ section.settings.border_radius_top }}px {{ section.settings.border_radius_top }}px {{ section.settings.border_radius_bottom }}px {{ section.settings.border_radius_bottom }}px;
+    padding: {{ section.settings.padding_top }}px {{ section.settings.padding_horizontal }}px {{ section.settings.padding_bottom }}px {{ section.settings.padding_horizontal }}px;
+  }
+
+  .sprout-contact-title {
+    text-align: center;
+    color: {{ section.settings.title_color }};
+    font-size: {{ section.settings.title_size }}px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .sprout-form-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .sprout-form-field {
+    margin-bottom: 20px;
+  }
+
+  .sprout-form-field input[type="text"],
+  .sprout-form-field input[type="email"],
+  .sprout-form-field textarea {
+    width: 100%;
+    padding: 20px 30px;
+    border: none;
+    border-radius: {{ section.settings.input_border_radius }}px;
+    background-color: {{ section.settings.input_background_color }};
+    font-size: 16px;
+    color: {{ section.settings.input_text_color }};
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  .sprout-form-field textarea {
+    min-height: {{ section.settings.textarea_height }}px;
+    resize: none;
+    padding: 25px 30px;
+  }
+
+  .sprout-form-field input::placeholder,
+  .sprout-form-field textarea::placeholder {
+    color: {{ section.settings.placeholder_color }};
+    font-size: 16px;
+  }
+
+  .sprout-form-field input:focus,
+  .sprout-form-field textarea:focus {
+    outline: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .sprout-submit-wrapper {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .sprout-submit-btn {
+    background: {{ section.settings.button_background_color }};
+    color: {{ section.settings.button_text_color }};
+    border: none;
+    padding: 6px 60px;
+    border-radius: {{ section.settings.button_border_radius }}px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(161, 88, 118, 0.3);
+    text-transform: none;
+  }
+
+  .sprout-submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(161, 88, 118, 0.4);
+    background: {{ section.settings.button_hover_color }};
+    color: #AB3E5B;
+  }
+
+  .sprout-submit-btn:active {
+    transform: translateY(-1px);
+  }
+
+  /* Success and Error Messages */
+  .sprout-form-message {
+    text-align: center;
+    padding: 20px;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .sprout-form-message.success {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #AB3E5B;
+    border: 2px solid #AB3E5B;
+  }
+
+  .sprout-form-message.error {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #c33;
+    border: 2px solid #c33;
+  }
+
+  /* Mobile Responsive Design */
+  @media (max-width: 768px) {
+    .sprout-contact-section {
+      padding: 20px 10px;
+    }
+
+    .sprout-contact-wrapper {
+      {% if section.settings.background_image_mobile != blank %}
+        background-image: url('{{ section.settings.background_image_mobile | img_url: 'master' }}') !important;
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+      {% endif %}
+      padding: {{ section.settings.mobile_padding_top }}px {{ section.settings.mobile_padding_horizontal }}px {{ section.settings.mobile_padding_bottom }}px {{ section.settings.mobile_padding_horizontal }}px;
+      border-radius: {{ section.settings.mobile_border_radius_top }}px {{ section.settings.mobile_border_radius_top }}px {{ section.settings.mobile_border_radius_bottom }}px {{ section.settings.mobile_border_radius_bottom }}px;
+    }
+
+    .sprout-contact-title {
+      font-size: {{ section.settings.mobile_title_size }}px;
+      margin-bottom: 30px;
+    }
+
+    .sprout-form-field input[type="text"],
+    .sprout-form-field input[type="email"],
+    .sprout-form-field textarea {
+      padding: 16px 24px;
+      font-size: 15px;
+    }
+
+    .sprout-form-field textarea {
+      min-height: 150px;
+      padding: 20px 24px;
+    }
+
+    .sprout-submit-btn {
+      padding: 16px 50px;
+      font-size: 16px;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .sprout-contact-section {
+      padding: 15px 10px;
+    }
+
+    .sprout-contact-wrapper {
+      padding: 40px 20px;
+    }
+
+    .sprout-contact-title {
+      font-size: 24px;
+    }
+    .sprout-form-container {
+        padding: 30px;
+    }
+  }
+</style>
+
+<section class="sprout-contact-section" id="sprout-contact-{{ section.id }}">
+  <div class="sprout-contact-wrapper">
+    {% if section.settings.show_title %}
+      <h2 class="sprout-contact-title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    <div class="sprout-form-container">
+      {% form 'contact' %}
+        {% comment %} Success Message {% endcomment %}
+        {% if form.posted_successfully? %}
+          <div class="sprout-form-message success">
+            {{ section.settings.success_message }}
+          </div>
+        {% endif %}
+
+        {% comment %} Error Messages {% endcomment %}
+        {% if form.errors %}
+          <div class="sprout-form-message error">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+        {% comment %} Name Field {% endcomment %}
+        <div class="sprout-form-field">
+          <input
+            type="text"
+            id="ContactForm-name-{{ section.id }}"
+            name="contact[name]"
+            placeholder="{{ section.settings.name_placeholder }}"
+            value="{% if form.name %}{{ form.name }}{% endif %}"
+            required
+          >
+        </div>
+
+        {% comment %} Email Field {% endcomment %}
+        <div class="sprout-form-field">
+          <input
+            type="email"
+            id="ContactForm-email-{{ section.id }}"
+            name="contact[email]"
+            placeholder="{{ section.settings.email_placeholder }}"
+            value="{% if form.email %}{{ form.email }}{% endif %}"
+            required
+            autocomplete="email"
+          >
+        </div>
+
+        {% comment %} Subject Field {% endcomment %}
+        <div class="sprout-form-field">
+          <input
+            type="text"
+            id="ContactForm-subject-{{ section.id }}"
+            name="contact[subject]"
+            placeholder="{{ section.settings.subject_placeholder }}"
+            value="{% if form.subject %}{{ form.subject }}{% endif %}"
+          >
+        </div>
+
+        {% comment %} Message Field {% endcomment %}
+        <div class="sprout-form-field">
+          <textarea
+            id="ContactForm-message-{{ section.id }}"
+            name="contact[body]"
+            placeholder="{{ section.settings.message_placeholder }}"
+            required
+          >{% if form.body %}{{ form.body }}{% endif %}</textarea>
+        </div>
+
+        {% comment %} Submit Button {% endcomment %}
+        <div class="sprout-submit-wrapper">
+          <button type="submit" class="sprout-submit-btn">
+            {{ section.settings.button_text }}
+          </button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "KawaiiContact Form",
+  "tag": "section",
+  "class": "section-sprout-contact",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Get In Touch"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "label": "Name field placeholder",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email field placeholder",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "subject_placeholder",
+      "label": "Subject field placeholder",
+      "default": "Subject"
+    },
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "label": "Message field placeholder",
+      "default": "Message"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Submit button text",
+      "default": "Send My Sprout Mail"
+    },
+    {
+      "type": "textarea",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thank you for sending us your note! We'll get back to you as soon as possible. 💕 - Kawaii Sprouts Team"
+    },
+    {
+      "type": "header",
+      "content": "Background Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_desktop",
+      "label": "Desktop background image",
+      "info": "Recommended size: 1400x800px. Will override gradient if uploaded."
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Mobile background image",
+      "info": "Recommended size: 800x1000px. Will override desktop image on mobile."
+    },
+    {
+      "type": "header",
+      "content": "Desktop Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 800,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Left/Right padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "border_radius_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Top border radius",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "border_radius_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom border radius",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile left/right padding",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_border_radius_top",
+      "min": 0,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile top border radius",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_border_radius_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile bottom border radius",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_background_color",
+      "label": "Input background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Input text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "placeholder_color",
+      "label": "Placeholder text color",
+      "default": "#CCCCCC"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button background color",
+      "default": "#A15876"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button hover color",
+      "default": "#8B4A63"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop title size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "mobile_title_size",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile title size",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Form Styling"
+    },
+    {
+      "type": "range",
+      "id": "input_border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Input field border radius",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "textarea_height",
+      "min": 120,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Message field height",
+      "default": 180
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Contact Form"
+    }
+  ]
+}
+{% endschema %}

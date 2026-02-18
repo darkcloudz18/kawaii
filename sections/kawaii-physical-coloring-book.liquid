@@ -1,0 +1,248 @@
+{% comment %}
+Physical Coloring Book — hero carousel with thumbnails + CTA
+- Works in Dawn and most Online Store 2.0 themes
+- Slides come from section blocks
+- Thumbnails sync with the hero
+{% endcomment %}
+
+<section id="pcb-{{ section.id }}" class="pcb color-{{ section.settings.color_scheme }}">
+  {%- style -%}
+  #pcb-{{ section.id }}{
+    --gap: clamp(10px,2vw,20px);
+    --thumb-size: 92px;
+    --arrow-size: 44px;
+    --arrow-bg: {{ section.settings.arrow_bg }};
+    --arrow-col: {{ section.settings.arrow_col }};
+    --btn-bg: {{ section.settings.btn_bg }};
+    --btn-col: {{ section.settings.btn_col }};
+    --btn-bg-h: {{ section.settings.btn_bg_h }};
+    --btn-col-h: {{ section.settings.btn_col_h }};
+    --heading-col: {{ section.settings.heading_col }};
+    --text-col: {{ section.settings.text_col }};
+  }
+  #pcb-{{ section.id }} .wrap{max-width: var(--page-width,1200px); margin: 0 auto; padding: clamp(14px,4vw,28px);}
+  #pcb-{{ section.id }} .heading{margin:0 0 .8rem; text-align:center; color:var(--heading-col); font-weight:800; font-size: clamp(22px,3vw,34px);}
+  #pcb-{{ section.id }} .slider{
+    position:relative; margin: clamp(8px,2vw,16px) auto; 
+  }
+  #pcb-{{ section.id }} .track{
+    display:flex; gap: var(--gap);
+    overflow-x:auto; scroll-snap-type: x mandatory; scroll-behavior:smooth;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  #pcb-{{ section.id }} .track::-webkit-scrollbar{display:none;}
+  #pcb-{{ section.id }} .slide{
+    flex: 0 0 100%; scroll-snap-align:center; display:flex; justify-content:center; align-items:center;
+  }
+  #pcb-{{ section.id }} .slide .frame{
+    width: clamp(260px, 70vw, 820px); /* responsive hero */
+    aspect-ratio: {{ section.settings.hero_ratio }};
+    display:flex; justify-content:center; align-items:center;
+  }
+  #pcb-{{ section.id }} img.hero{
+    width:100%; height:100%; object-fit: contain; display:block;
+  }
+  /* arrows */
+  #pcb-{{ section.id }} .nav{
+    position:absolute; inset:0; pointer-events:none;
+  }
+  #pcb-{{ section.id }} .btn{
+    pointer-events:auto; position:absolute; top:50%; transform: translateY(-50%);
+    width: var(--arrow-size); height: var(--arrow-size); border-radius: 999px;
+    display:grid; place-items:center; border:1px solid rgba(0,0,0,.08);
+    background: var(--arrow-bg); color: var(--arrow-col);
+    transition: transform .08s ease, background .18s ease, opacity .18s ease;
+  }
+  #pcb-{{ section.id }} .btn:hover{ transform: translateY(-50%) scale(1.03); }
+  #pcb-{{ section.id }} .btn.prev{ left: -6px; }
+  #pcb-{{ section.id }} .btn.next{ right: -6px; }
+  @media (max-width: 740px){
+    #pcb-{{ section.id }} .btn.prev{ left: 6px; }
+    #pcb-{{ section.id }} .btn.next{ right: 6px; }
+  }
+
+  /* thumbs */
+  #pcb-{{ section.id }} .thumbs{
+    margin-top: clamp(10px,2vw,18px);
+    display:flex; gap: 10px; justify-content:center; flex-wrap: wrap;
+  }
+  #pcb-{{ section.id }} .thumb{
+    width: var(--thumb-size); height: var(--thumb-size); border-radius: 10px; overflow:hidden;
+    border:2px solid transparent; cursor:pointer; background:#fff;
+  }
+  #pcb-{{ section.id }} .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  #pcb-{{ section.id }} .thumb[aria-current="true"]{ border-color: {{ section.settings.accent }}; }
+
+  /* copy + CTA */
+  #pcb-{{ section.id }} .copy{ margin: clamp(8px,2vw,16px) auto 0; text-align:center; color: var(--text-col); max-width: 840px; }
+  #pcb-{{ section.id }} .cta{
+    margin-top: clamp(10px,2.4vw,20px); text-align:center;
+  }
+  #pcb-{{ section.id }} .cta a{
+    display:inline-block; padding: 12px 22px; border-radius: 999px; font-weight:800; text-decoration:none;
+    background: var(--btn-bg); color: var(--btn-col);
+    transition: background .18s ease, color .18s ease, transform .06s ease;
+  }
+  #pcb-{{ section.id }} .cta a:hover{ background: var(--btn-bg-h); color: var(--btn-col-h); transform: translateY(-1px); }
+  {%- endstyle -%}
+
+  <div class="wrap">
+    {% if section.settings.heading != blank %}
+      <h2 class="heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="slider">
+      <div class="track" id="pcb-track-{{ section.id }}">
+        {% for block in section.blocks %}
+          <div class="slide" id="pcb-slide-{{ section.id }}-{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <div class="frame">
+              {% if block.settings.image != blank %}
+                <img
+                  class="hero"
+                  src="{{ block.settings.image | image_url: width: 1600 }}"
+                  alt="{{ block.settings.alt | escape }}"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  loading="lazy">
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if section.blocks.size > 1 %}
+        <div class="nav">
+          <button type="button" class="btn prev" aria-label="Previous" data-dir="-1">
+            &#10094;
+          </button>
+          <button type="button" class="btn next" aria-label="Next" data-dir="1">
+            &#10095;
+          </button>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if section.blocks.size > 1 %}
+      <div class="thumbs" id="pcb-thumbs-{{ section.id }}">
+        {% for block in section.blocks %}
+          <button class="thumb" type="button" data-index="{{ forloop.index0 }}" aria-current="{% if forloop.index0 == 0 %}true{% else %}false{% endif %}">
+            {% if block.settings.thumb != blank %}
+              <img src="{{ block.settings.thumb | image_url: width: 180, height: 180 }}" alt="" loading="lazy">
+            {% else %}
+              {% assign fallback = block.settings.image %}
+              {% if fallback %}
+                <img src="{{ fallback | image_url: width: 180, height: 180 }}" alt="" loading="lazy">
+              {% endif %}
+            {% endif %}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.text != blank %}
+      <p class="copy">{{ section.settings.text }}</p>
+    {% endif %}
+
+    {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+      <div class="cta">
+        <a href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+  (() => {
+    const root = document.getElementById('pcb-{{ section.id }}');
+    const track = document.getElementById('pcb-track-{{ section.id }}');
+    const thumbs = document.getElementById('pcb-thumbs-{{ section.id }}');
+    const slides = [...track.querySelectorAll('.slide')];
+    let index = 0;
+
+    function goTo(i){
+      index = Math.max(0, Math.min(i, slides.length - 1));
+      const target = slides[index];
+      target?.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      if(thumbs){
+        thumbs.querySelectorAll('.thumb').forEach((t, k) => t.setAttribute('aria-current', k===index ? 'true' : 'false'));
+      }
+    }
+
+    root.querySelectorAll('.btn').forEach(btn=>{
+      btn.addEventListener('click', () => goTo(index + (btn.dataset.dir === '1' ? 1 : -1)));
+    });
+
+    if(thumbs){
+      thumbs.addEventListener('click', (e)=>{
+        const b = e.target.closest('.thumb'); if(!b) return;
+        goTo(parseInt(b.dataset.index,10));
+      });
+    }
+
+    // update active on manual scroll
+    let ticking = false;
+    track.addEventListener('scroll', () => {
+      if (!ticking){
+        window.requestAnimationFrame(() => {
+          const mid = track.scrollLeft + track.clientWidth/2;
+          let best = 0, bestDist = Infinity;
+          slides.forEach((s, i) => {
+            const rectLeft = s.offsetLeft + s.clientWidth/2;
+            const d = Math.abs(mid - rectLeft);
+            if (d < bestDist){ bestDist = d; best = i; }
+          });
+          if(best !== index){ index = best; if(thumbs){
+            thumbs.querySelectorAll('.thumb').forEach((t, k) => t.setAttribute('aria-current', k===index ? 'true' : 'false'));
+          }}
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, {passive:true});
+  })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Physical",
+  "class": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Physical Coloring Book" },
+    { "type": "textarea", "id": "text", "label": "Short description", "default": "Take a closer look at the Kawaii Sprouts Coloring Book—front and back cover plus sample pages." },
+    { "type": "select", "id": "hero_ratio", "label": "Hero image ratio", "default": "16/10",
+      "options": [
+        { "value": "1/1", "label": "Square" },
+        { "value": "4/3", "label": "4:3" },
+        { "value": "16/10", "label": "16:10" },
+        { "value": "16/9", "label": "16:9" }
+      ]
+    },
+    { "type": "url", "id": "cta_link", "label": "Buy button link" },
+    { "type": "text", "id": "cta_label", "label": "Buy button label", "default": "Buy Now" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "accent", "label": "Accent (thumb active)", "default": "#ABCE6B" },
+    { "type": "color", "id": "heading_col", "label": "Heading color", "default": "#8D3649" },
+    { "type": "color", "id": "text_col", "label": "Text color", "default": "#333333" },
+    { "type": "color", "id": "arrow_bg", "label": "Arrow background", "default": "#ffffff" },
+    { "type": "color", "id": "arrow_col", "label": "Arrow icon", "default": "#C86B73" },
+    { "type": "color", "id": "btn_bg", "label": "Button background", "default": "#B7D571" },
+    { "type": "color", "id": "btn_col", "label": "Button text", "default": "#1c1c1c" },
+    { "type": "color", "id": "btn_bg_h", "label": "Button background (hover)", "default": "#A4C660" },
+    { "type": "color", "id": "btn_col_h", "label": "Button text (hover)", "default": "#1c1c1c" }
+  ],
+  "blocks": [
+    { "type": "slide", "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Hero image" },
+        { "type": "image_picker", "id": "thumb", "label": "Thumbnail (optional)" },
+        { "type": "text", "id": "alt", "label": "Alt text" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Kawaii Physical Coloring Book", "blocks": [ { "type": "slide" }, { "type": "slide" }, { "type": "slide" } ] }
+  ]
+}
+{% endschema %}

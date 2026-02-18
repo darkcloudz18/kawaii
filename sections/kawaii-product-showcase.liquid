@@ -1,0 +1,340 @@
+{% comment %}
+  Kawaii Product Showcase
+  • Tilted product image on left with optional decorative pattern background
+  • Text content on right with branding, title, subtitle
+  • Optional badge/callout element
+  • Decorative sparkles/stars
+  • Fully responsive with customizable colors and spacing
+{% endcomment %}
+
+<section
+  id="kawaii-showcase-{{ section.id }}"
+  class="kawaii-showcase color-{{ section.settings.color_scheme }}"
+  role="region"
+  aria-label="{{ section.settings.a11y_label | default: 'Product showcase' }}"
+>
+  {%- style -%}
+  #kawaii-showcase-{{ section.id }}{
+    --bg-color: {{ section.settings.bg_color }};
+    --pattern-color: {{ section.settings.pattern_color }};
+    --title-color: {{ section.settings.title_color }};
+    --text-color: {{ section.settings.text_color }};
+    --badge-bg: {{ section.settings.badge_bg }};
+    --badge-border: {{ section.settings.badge_border }};
+    --badge-text: {{ section.settings.badge_text }};
+    --sparkle-color: {{ section.settings.sparkle_color }};
+
+    background-color: var(--bg-color);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #kawaii-showcase-{{ section.id }} .showcase-wrap{
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding: {{ section.settings.pad_y }}px {{ section.settings.pad_x }}px;
+    position: relative;
+  }
+
+  #kawaii-showcase-{{ section.id }} .showcase-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: {{ section.settings.gap }}px;
+    align-items: center;
+  }
+
+  /* Product image side */
+  #kawaii-showcase-{{ section.id }} .product-side{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Decorative pattern background */
+  {% if section.settings.show_pattern %}
+  #kawaii-showcase-{{ section.id }} .pattern-bg{
+    position: absolute;
+    width: clamp(200px, 35vw, 280px);
+    height: clamp(200px, 35vw, 280px);
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        var(--pattern-color) 10px,
+        var(--pattern-color) 20px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        var(--pattern-color) 10px,
+        var(--pattern-color) 20px
+      );
+    background-color: {{ section.settings.pattern_bg }};
+    border-radius: 16px;
+    transform: rotate(-12deg);
+    top: 50%;
+    left: 20%;
+    margin-top: -100px;
+    z-index: 1;
+  }
+  {% endif %}
+
+  /* Product image */
+  #kawaii-showcase-{{ section.id }} .product-image{
+    position: relative;
+    z-index: 2;
+    max-width: clamp(280px, 45vw, 420px);
+    transform: rotate({{ section.settings.image_rotation }}deg);
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+  }
+
+  #kawaii-showcase-{{ section.id }} .product-image img{
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Text content side */
+  #kawaii-showcase-{{ section.id }} .content-side{
+    position: relative;
+    z-index: 3;
+  }
+
+  #kawaii-showcase-{{ section.id }} .brand-text{
+    font-size: clamp(14px, 1.3vw, 18px);
+    color: var(--text-color);
+    margin: 0 0 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  #kawaii-showcase-{{ section.id }} .main-title{
+    font-size: clamp(42px, 5.5vw, {{ section.settings.title_size }}px);
+    font-weight: {{ section.settings.title_weight }};
+    color: var(--title-color);
+    margin: 0 0 8px;
+    line-height: 1;
+    letter-spacing: {{ section.settings.title_spacing }}px;
+    {% if section.settings.title_outline %}
+      -webkit-text-stroke: 2px var(--title-color);
+      -webkit-text-fill-color: transparent;
+      paint-order: stroke fill;
+    {% endif %}
+  }
+
+  #kawaii-showcase-{{ section.id }} .subtitle{
+    font-size: clamp(14px, 1.4vw, {{ section.settings.subtitle_size }}px);
+    color: var(--text-color);
+    margin: 0 0 20px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* Badge */
+  {% if section.settings.show_badge %}
+  #kawaii-showcase-{{ section.id }} .badge{
+    display: inline-block;
+    background: var(--badge-bg);
+    border: 3px solid var(--badge-border);
+    border-radius: 50%;
+    width: clamp(90px, 12vw, 120px);
+    height: clamp(90px, 12vw, 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 12px;
+    transform: rotate(-8deg);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-top: 12px;
+  }
+
+  #kawaii-showcase-{{ section.id }} .badge-number{
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    color: var(--badge-text);
+    line-height: 1;
+    margin: 0;
+  }
+
+  #kawaii-showcase-{{ section.id }} .badge-label{
+    font-size: clamp(11px, 1.2vw, 14px);
+    color: var(--badge-text);
+    font-weight: 600;
+    margin: 4px 0 0;
+  }
+  {% endif %}
+
+  /* Sparkles */
+  {% if section.settings.show_sparkles %}
+  #kawaii-showcase-{{ section.id }} .sparkle{
+    position: absolute;
+    color: var(--sparkle-color);
+    font-size: clamp(16px, 2vw, 24px);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  #kawaii-showcase-{{ section.id }} .sparkle-1{ top: 10%; left: 15%; }
+  #kawaii-showcase-{{ section.id }} .sparkle-2{ top: 15%; right: 25%; }
+  #kawaii-showcase-{{ section.id }} .sparkle-3{ top: 50%; right: 15%; }
+  #kawaii-showcase-{{ section.id }} .sparkle-4{ bottom: 20%; left: 20%; }
+  #kawaii-showcase-{{ section.id }} .sparkle-5{ bottom: 15%; right: 30%; }
+  #kawaii-showcase-{{ section.id }} .sparkle-6{ top: 30%; left: 10%; }
+  {% endif %}
+
+  /* Responsive */
+  @media (max-width: 989px){
+    #kawaii-showcase-{{ section.id }} .showcase-grid{
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    #kawaii-showcase-{{ section.id }} .product-image{
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    #kawaii-showcase-{{ section.id }} .content-side{
+      text-align: center;
+    }
+
+    #kawaii-showcase-{{ section.id }} .badge{
+      margin: 20px auto 0;
+    }
+
+    {% if section.settings.show_pattern %}
+    #kawaii-showcase-{{ section.id }} .pattern-bg{
+      left: 50%;
+      margin-left: -100px;
+    }
+    {% endif %}
+  }
+  {%- endstyle -%}
+
+  <div class="showcase-wrap">
+    <!-- Sparkles -->
+    {% if section.settings.show_sparkles %}
+      <span class="sparkle sparkle-1">{{ section.settings.sparkle_icon }}</span>
+      <span class="sparkle sparkle-2">{{ section.settings.sparkle_icon }}</span>
+      <span class="sparkle sparkle-3">{{ section.settings.sparkle_icon }}</span>
+      <span class="sparkle sparkle-4">{{ section.settings.sparkle_icon }}</span>
+      <span class="sparkle sparkle-5">{{ section.settings.sparkle_icon }}</span>
+      <span class="sparkle sparkle-6">{{ section.settings.sparkle_icon }}</span>
+    {% endif %}
+
+    <div class="showcase-grid">
+      <!-- Left: Product Image -->
+      <div class="product-side">
+        {% if section.settings.show_pattern %}
+          <div class="pattern-bg"></div>
+        {% endif %}
+
+        <div class="product-image">
+          {%- if section.settings.product_image != blank -%}
+            {{ section.settings.product_image
+              | image_url: width: 1200
+              | image_tag:
+                widths: '400,600,800,1000,1200',
+                alt: section.settings.image_alt | escape
+            }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Right: Text Content -->
+      <div class="content-side">
+        {%- if section.settings.brand_text != blank -%}
+          <p class="brand-text">{{ section.settings.brand_text }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.main_title != blank -%}
+          <h2 class="main-title">{{ section.settings.main_title }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.subtitle != blank -%}
+          <p class="subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+
+        {% if section.settings.show_badge and section.settings.badge_number != blank %}
+          <div class="badge">
+            <div class="badge-number">{{ section.settings.badge_number }}</div>
+            <div class="badge-label">{{ section.settings.badge_label }}</div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kawaii Product Showcase",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "a11y_label", "label": "ARIA label", "default": "Product showcase" },
+
+    { "type": "header", "content": "Background" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#FFF9F0" },
+    { "type": "color", "id": "sparkle_color", "label": "Sparkle color", "default": "#F4D19B" },
+    { "type": "checkbox", "id": "show_sparkles", "label": "Show sparkles", "default": true },
+    { "type": "text", "id": "sparkle_icon", "label": "Sparkle icon", "default": "✦", "info": "Use ✦, ✧, *, or any emoji" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Max width (px)", "min": 800, "max": 1600, "step": 20, "default": 1200 },
+    { "type": "range", "id": "gap", "label": "Column gap (px)", "min": 20, "max": 120, "step": 4, "default": 60 },
+    { "type": "range", "id": "pad_x", "label": "Padding X (px)", "min": 0, "max": 80, "step": 2, "default": 40 },
+    { "type": "range", "id": "pad_y", "label": "Padding Y (px)", "min": 12, "max": 160, "step": 4, "default": 80 },
+
+    { "type": "header", "content": "Product Image" },
+    { "type": "image_picker", "id": "product_image", "label": "Product image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Product" },
+    { "type": "range", "id": "image_rotation", "label": "Image rotation (degrees)", "min": -45, "max": 45, "step": 1, "default": -8 },
+
+    { "type": "header", "content": "Decorative Pattern" },
+    { "type": "checkbox", "id": "show_pattern", "label": "Show pattern background", "default": true },
+    { "type": "color", "id": "pattern_bg", "label": "Pattern background", "default": "#FFC9DC" },
+    { "type": "color", "id": "pattern_color", "label": "Pattern lines color", "default": "#FFFFFF" },
+
+    { "type": "header", "content": "Text Content" },
+    { "type": "text", "id": "brand_text", "label": "Brand text", "default": "CocoWyo × Penguin Random House" },
+    { "type": "text", "id": "main_title", "label": "Main title", "default": "COZY DAYS" },
+    { "type": "range", "id": "title_size", "label": "Title size (px)", "min": 32, "max": 96, "step": 2, "default": 72 },
+    { "type": "select", "id": "title_weight", "label": "Title weight", "default": "800", "options": [
+      { "value": "700", "label": "Bold (700)" },
+      { "value": "800", "label": "Extra Bold (800)" },
+      { "value": "900", "label": "Black (900)" }
+    ]},
+    { "type": "range", "id": "title_spacing", "label": "Title letter spacing (px)", "min": -2, "max": 8, "step": 0.5, "default": 2 },
+    { "type": "checkbox", "id": "title_outline", "label": "Outline title text", "default": true },
+    { "type": "color", "id": "title_color", "label": "Title color", "default": "#6B3E2E" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "CUTE & COMFY COLORING BOOK" },
+    { "type": "range", "id": "subtitle_size", "label": "Subtitle size (px)", "min": 12, "max": 24, "step": 1, "default": 16 },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#5B4636" },
+
+    { "type": "header", "content": "Badge" },
+    { "type": "checkbox", "id": "show_badge", "label": "Show badge", "default": true },
+    { "type": "text", "id": "badge_number", "label": "Badge number", "default": "45" },
+    { "type": "text", "id": "badge_label", "label": "Badge label", "default": "Coloring\nPages" },
+    { "type": "color", "id": "badge_bg", "label": "Badge background", "default": "#FFF5F7" },
+    { "type": "color", "id": "badge_border", "label": "Badge border", "default": "#C97B8E" },
+    { "type": "color", "id": "badge_text", "label": "Badge text color", "default": "#6B3E2E" },
+
+    { "type": "header", "content": "Theme" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" }
+  ],
+  "presets": [
+    {
+      "name": "Kawaii Product Showcase",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}
